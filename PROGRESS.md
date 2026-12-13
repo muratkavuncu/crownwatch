@@ -1,6 +1,20 @@
 # Crownwatch
 
-## What's new · Keşif rehberi
+## What's new · Ejderha ve birlikler
+
+- [x] 20. dalganın ejderhasını baştan çizdim. Kanatları, kuyruğu ve pençeleri uçuşta farklı ritimlerle salınıyor. Başını eğip çenesini açtığında alev ağzından çıkıyor. Küçük ekranlarda kanatları için can çubuğunun altında yer açtım.
+- [x] Askerler, kurt binicisi, dev ve Kara Kral yeni yüzleri, zırhları ve pelerinleriyle keşif rehberinde ve savaşta aynı görünüyor. Komutanlar ve seçkin birlikler artık boylarından da ayırt edilebiliyor.
+- [x] Adımları ve koçbaşının tekerleklerini alınan yola bağladım. Saldırılar hazırlık, vuruş ve toparlanma boyunca kesintisiz ilerliyor. Vurulan birlik kısa bir tepki verirken savaş ve sayaçlar devam ediyor.
+- [x] Dağları ve bulutları sadeleştirdim. Çimenleri, taşları, hava efektlerini ve isabet parlamalarını azalttım.
+
+### Doğrulama · 13 Aralık 2026
+
+- `7937b5b` ile `CONFIG` aynı. Standard ve Veteran seferleri 30. dalgada zaferle bitti. Aynı kararlar ve aynı rastgele sayı dizisiyle zorluk başına 32 kontrol noktası önceki sürümle eşleşti.
+- Edge’de 9 düşman türünü 0,25×, 1×, 2× ve 3× hızlarda toplam 480 kare boyunca çalıştırdım. Kalkmış kanatları, ateş anını, komutanları ve keşif portrelerini ayrıca kontrol ettim.
+- 568 × 220 ile 1440 × 900 arasında dokuz ekran boyutunda rehber kontrolleri geçti. Eski 15. dalga kaydını yükleme, zafer, 31. dalgada sonsuz moda dönüş, yenilgi, tekrar deneme, azaltılmış hareket, arka plana geçme ve ses kontrolleri geçti.
+- Bu güncellemenin planlanan işleri tamamlandı. Fiziksel iPhone’da Safari performansı ölçülmedi.
+
+## Keşif rehberi
 
 **Dalga numarasına** veya **kitaba** dokun. Oyun durur ve **Scouts** açılır. Mola sırasında soldaki dalga özetine dokunursan sıradaki birlikleri görürsün. Oklarla dalgalar arasında gez, bir düşmana dokunarak başlangıç canını, vuruş gücünü, zırhını, altın ödülünü ve ona karşı öneriyi incele. Bu bilgi dalganın başlangıç kadrosunu gösterir. Kralın savaş sırasında çağırdığı iki muhafız ayrıca açıklanır.
 
