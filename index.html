@@ -207,6 +207,8 @@ const CONFIG={
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
+// Build label for bug reports: the page's own last-modified date (the deploy date on GitHub Pages).
+const BUILD=(()=>{let d=new Date(document.lastModified);return isNaN(d)?'':'Build '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0},dmg:{},runs:[]};
 let courtDirty=false;
 try{
@@ -4377,7 +4379,9 @@ class UI{
  this.button(...slot(2),this.resetUntil>this.clock?'Tips reset  ✓':two?'Reset tips':'Reset tutorial tips',()=>{
  prefs.tips=0;storePrefs();this.tipWave=0;this.eventKey=-1;this.resetUntil=performance.now()+1600;this.wake(this.resetUntil)
  },'plain',15);
- if(!small)type(muted?'All audio muted. Tap the speaker to turn sound on.':'Sound may be muted when your iPhone is in Silent Mode.',half,h-17,14,U.soft,w-30)
+ if(!small)type(muted?'All audio muted. Tap the speaker to turn sound on.':'Sound may be muted when your iPhone is in Silent Mode.',half,h-17,14,U.soft,w-(BUILD&&w>=700?300:30));
+ if(BUILD&&(small||w>=700))type(BUILD,small?half:w-16,small?top-7:h-17,small?11:13,U.soft,140,small?'center':'right');
+ else if(BUILD)type(BUILD,w-16,top-8,11,U.soft,120,'right')
  }
  volume(k,value){
  prefs[k]=clamp(value,0,100);storePrefs();sound.sync();

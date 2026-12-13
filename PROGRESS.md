@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Ayarlarda sürüm etiketi (Claude)
+
+- [x] Ayarlar ekranında "Build 2026-12-14" etiketi var. Arkadaşın bir hata bildirirse hangi sürümü oynadığını söyleyebilir.
+- [x] Tarih, sayfanın `document.lastModified` değerinden otomatik alınıyor. GitHub Pages'te bu yayın tarihi oluyor. Böylece her güncellemede elle değiştirmek gerekmiyor.
+- [x] Geniş ekranlarda etiket sağ alt köşede, ses notunun yanında duruyor. Dar ekranlarda paneller ile kapatma düğmesinin arasında, sağda duruyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında etiket hiçbir şeyle çakışmadı. Konsolda hata yok.
+
 ## Duraklatma ekranında günlük görevler (Claude)
 
 - [x] Liste bittiği için üç yeni madde eklendi:
