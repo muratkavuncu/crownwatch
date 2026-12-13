@@ -40,7 +40,7 @@ const ENEMY_IDLE_BOB_PX=1.6;    // breathing bob while standing at the gate
 const ENEMY_IDLE_BOB_HZ=1.1;    // breathing speed, cycles per second
 const ENEMY_STOP_SETTLE_MS=280; // squash that eases out when an enemy stops at the gate
 const ENEMY_STOP_SQUASH=.04;
-const WINDUP_MS=610,BOW_SNAP_MS=62,BOW_RELOAD_MS=175,BOW_FLIGHT_MS=138;
+const WINDUP_MS=610,BOW_SNAP_MS=62,BOW_RELOAD_MS=234,BOW_FLIGHT_MS=138;
 const WEAPON_RECOIL_MS=240;     // full weapon kick-and-return time per shot (was 200)
 const WEAPON_KICK_SHARE=.16;    // share of that time spent snapping back; the rest eases forward
 const WEAPON_RETURN_OVERSHOOT=1.6; // ease-out-back overshoot when the weapon returns
@@ -253,7 +253,7 @@ function livery(id,slot){
  const name=id+'-livery-'+variant,original=atlas.get(id);
  if(!atlas.has(name))paint(name,original.width/2,original.height/2,(w,h)=>{
  put(id);ctx.globalCompositeOperation='source-atop';
- ctx.globalAlpha=slot?id.startsWith('keepStage')?.215:.42:.79;
+ ctx.globalAlpha=slot?(id.startsWith('keepStage')||id.startsWith('carriage'))?.215:.42:.79;
  let p=C.regalia[variant][2];box(0,0,w,h,wash(0,0,w,h,p[0],p[1],p[2]));
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
  if(slot===1)return;
@@ -593,6 +593,7 @@ class Weapon{
  constructor(){this.cd=0;this.angle=.28;this.recoil=0}
  tick(dt){this.cd-=dt;this.recoil=Math.max(0,this.recoil-dt*1000/WEAPON_RECOIL_MS);
  let targets=game.enemies.filter(e=>e.hp>0&&e.x-C.wall<=val('range')).sort((a,b)=>(a.x-a.r)-(b.x-b.r));
+ trackMount(this,targets[0]);
  if(!targets.length)return;
  this.angle=Math.atan2(targets[0].y-26*targets[0].z-266,targets[0].x-156);
  if(this.cd>0)return;
@@ -651,6 +652,7 @@ this.travel=0;
  let dx=(e?e.x:205)-this.x,dy=(e?e.y-e.z*26:400)-this.y,d=Math.hypot(dx,dy),step=dt*(this.hostile?C.enemyShot:C.tiers[this.t][5]);
  this.travel+=step;this.offset=-this.arc*Math.sin(Math.PI*this.travel/(this.travel+d));this.angle=Math.atan2(dy,dx);
  this.path.push([this.x,this.y+this.offset]);if(this.path.length>ARROW_TRAIL_POINTS)this.path.shift();
+ if(!this.hostile)advanceFlight(this,e,Math.max(0,d-step));
  if(d>step){this.x+=dx*step/d;this.y+=dy*step/d;return}
  this.dead=true;
  if(!e){game.tower.hurt(this.damage,this.t===3?'dragon':'archer');return}
@@ -1070,23 +1072,43 @@ function rampart(t){
  shape('M'+start+' 315 H'+endX+' V475 L'+(endX+6)+' 502 V529 H'+(start-4)+' V502 L'+start+' 472Z',wash(start,0,w,0,...(d<0?[stone[2],stone[1],stone[0]]:[stone[1],stone[2],stone[3]])),dark,3);
  for(let y of [362,406,450])line('#30223f49',2,start,y,endX,y);
  box(start-6,514,w+14,23,grad(514,24,stone[1],stone[2],stone[3]),3,dark,3);
- if(t>0)box(start-3,334,w+6,9,grad(334,9,...edge),2,dark,2);
+
  end()
  }
- // Side merlons and the recessed center form the weapon socket.
- const top=[253,247,244,255,242][t];
- shape('M18 322 L12 305 V'+top+' H54 V277 H78 V262 H178 V277 H202 V'+top+' H244 V305 L238 322Z',face,dark,4);
- for(let x of [12,202]){
- box(x,top,42,9,grad(top,9,stone[0],stone[1]),2,dark,2.5);
- if(t>=2)box(x+6,top+14,30,5,stone[3],2);
+// The gate arch repeats in the brackets supporting the curved lookout.
+ for(let dir of [-1,1]){
+ local(128,0);ctx.scale(dir,1);
+ shape('M64 309 H111 L106 334 L95 347 H74 L68 333Z',grad(316,32,stone[0],stone[1],stone[3]),dark,3);
+ shape('M73 323 H103 L98 332 H76Z','#2c1a3748');
+ box(64,337,42,9,grad(337,9,...edge),2,dark,2);
+ line(stone[0],2.5,72,352,72,467);
+ if(t>0)line(stone[3]+'85',2.5,76,356,76,461);
+ end()
  }
- box(11,283,234,29,grad(283,29,stone[2],stone[3]),2,dark,3);
- box(11,284,234,5,grad(284,5,...edge),1);
- box(18,313,220,10,grad(313,10,stone[0],stone[2]),2,dark,2);
- for(let x of [42,214]){
- shape('M'+(x-17)+' 313 h34 l-5 18 h-24Z',grad(312,19,stone[1],stone[2]),dark,2);
- if(t>=3){jewel(x,300,11,dark);jewel(x,300,7,t===4?'#72f9ff':'#ffb239')}
+ // Recess the right side to keep a clear silhouette at the steepest aim.
+ shape('M11 292 V247 H50 V263 H73 V255 H105 V264 H166 V258 H197 V269 H231 L242 277 V296Z',face,dark,3.6);
+ box(9,242,43,10,grad(242,10,stone[0],stone[1]),2,dark,2.4);
+ box(17,252,28,7,stone[3]+'85',1);
+ box(72,250,34,9,grad(250,9,stone[0],stone[2]),1,dark,2);
+ // Rounded gallery, with a continuous sunlit lip and a shadow below it.
+ shape('M10 279 Q129 266 246 279 L239 317 Q130 340 17 317Z',grad(273,55,stone[0],stone[1],stone[2],stone[3]),dark,3.5);
+ shape('M16 302 Q128 316 240 302 V314 Q129 336 16 314Z',grad(305,22,stone[2],stone[3]));
+ stroke('M19 313 Q128 333 237 313',stone[0]+'b8',2.8);
+ shape('M9 273 Q128 286 247 273 L246 285 Q128 302 10 285Z',grad(272,22,...edge),dark,3.2);
+ stroke('M13 275 Q128 289 243 275','#fff4beaa',2.3);
+ for(const dir of [-1,1]){
+ local(128,0);ctx.scale(dir,1);
+ shape('M67 293 L117 287 L111 310 L69 316Z',wash(70,301,43,8,stone[3],stone[2]),dark,2.3);
+ stroke('M73 300 L105 296 M76 308 L99 305',stone[1],2.4);
+ if(t>1)medal(93,301,10,forgeGlow[t]);
+ end()
  }
+ shape('M49 289 Q128 302 207 289 L192 315 Q128 328 64 315Z',grad(290,34,'#29192c','#493452','#201b32'),dark,2);
+ stroke('M63 313 Q128 326 193 313',edge[1],2.7);
+ // Keystone above the oak doors and little arch stones on the window sills.
+ for(const x of [79,177])box(x-15,408,30,7,grad(408,7,...edge),2,dark,1.8);
+ shape('M116 438 Q128 434 140 438 L135 458 H121Z',grad(437,20,...edge),dark,2);
+ jewel(128,445,4,stone[3])
 }
 function strongholdArt(){
 // The defensive upgrades are also visible on the gate and the footings.
@@ -1140,7 +1162,7 @@ function gateDetails(t,portrait=false,level=game.up.level){
  if(!portrait)light('runeGlow3',128,443,.78,.41+(reduced()?0:.16*sin(clock*3)))
  }
 }
-function drawCarriage(t){put('carriage'+t,0,176)}
+function drawCarriage(t){put(livery('carriage'+t,1),0,142)}
 function stronghold(t,level){
  put(livery('keepStage'+t,1),0,201);
  gateDetails(t,false,level);
@@ -1148,37 +1170,39 @@ function stronghold(t,level){
  let prev=C.tiers[t][1],next=C.tiers[t+1]?.[1];
  let point=next?clamp((weaponPoints(level)-prev)/(next-prev)):1;
  for(let i=-2;i<=2;i++){
- let x=128+i*24,y=301,fill=clamp(point*5-i-2);
- jewel(x,y,6.6,midnight);jewel(x,y,4.2,'#695871');
- if(fill>0)jewel(x,y,2.8+fill*2.2,fill<1?'#ffa940':'#fff699')
+ let x=128+i*24,y=307-i*i*.78,fill=clamp(point*5-i-2);
+ jewel(x,y,7.8,'#120f22');jewel(x,y,5.5,'#77687d');jewel(x,y,3.8,'#322542');
+ if(fill>0)jewel(x,y,3.3+fill*2.6,fill<1?'#ffa940':forgeGlow[t])
  }
- if(t>=3)for(let x of [42,214])light(t===4?'aura':'heat',x,300,.59,.46+.14*sin(clock*4+x))
+ if(t>=3)for(let x of [35,221])light(t===4?'aura':'heat',x,300,.59,.46+.14*sin(clock*4+x))
 }
 function menuRun(){return resume&&!ui.confirm?resume:game}
 function fortress(menu){
  const up=menu?menuRun().up:game.up,t=up.tier;
- if(menu)local(4,t>=2?2:-29,t>=2?1.44:1.51);else{local(0,0);let k=reduced()?0:Math.max(0,weaponKick(game.tower.weapon.recoil)),q=(performance.now()-towerBounceAt)/TOWER_BOUNCE_MS;
+ if(menu)local(4,t>=2?2:-29,t>=2?1.44:1.51);else{local(0,0);local(0,0);let k=reduced()?0:Math.max(0,weaponKick(game.tower.weapon.recoil)),q=(performance.now()-towerBounceAt)/TOWER_BOUNCE_MS;
  // Upgrade bounce: squash, stretch, settle.
  let b=reduced()||q>=1?0:TOWER_BOUNCE_SQUASH*(1-q)*cos(q*TAU*1.25);
  ctx.translate(133,540);ctx.scale(1+k*TOWER_RECOIL_SQUASH*.5+b*.5,1-k*TOWER_RECOIL_SQUASH-b);ctx.translate(-133,-540)}
  stamp('shadow',133,540,2.94,0,.9,1.68);
- const mast=t===4?196:9;
- const mastY=menu?116:t===4?102:106;
- put('mast',mast,mastY,32,276-mastY);
- put(livery('flag'+Math.floor(clock*10)%8,0),mast+17,mastY+10,t===2?41:t===4?52:62,t===2?28:35);
+ const mast=10;
+ const mastY=menu?116:103;
+ put('mast',mast,mastY,32,246-mastY);
+ put(livery('flag'+Math.floor(clock*10)%8,0),mast+17,mastY+10,t===2?38:t===4?41:55,t===2?28:34);
  put(livery('tower',1),0,262);
  let night=lighting()[1],hp=game.tower.hp/val('hp');
  if(night){ctx.globalAlpha=night;put('lit',0,262);ctx.globalAlpha=1;for(let x of [79,177])light('heat',x,389,1.1,night*.75)}
  stronghold(t,up.level);
  if(hp<.72)put('crack0',0,262);
  if(hp<.42)put('crack1',0,262);
- drawWeapon(t,menu);
  put(livery('drape'+Math.floor(clock*8)%8,0),92,315);
  stamp('tierPlaque'+t,128,390);
  for(let x of [73,183]){stamp('sconce',x,463,.81);fireAt(x,454,.67)}
  if(hp<.55)fireAt(205,359,1.46,true);
  if(hp<.28){fireAt(46,363,2,true);fireAt(155,494,1,true)}
  if(up.level.moat)stamp('spikes',263,525);
+ // Keep the pivot and newly released sprite in the same world transform.
+ if(!menu)end();
+ drawWeapon(t,menu);
  if(game.active('rally'))light('shine',152,252,1.82,.54);
  if(!menu&&ui.reveal&&!ui.sheet){
  if(ui.reveal<0)ui.reveal=ui.clock;
@@ -1198,11 +1222,11 @@ function fortress(menu){
 // The five silhouettes share a single pivot on the roof. Full-size artwork
 // also feeds the small armory portraits, including the moving fire bowl.
 const roof=[
- {x:132,y:199,tip:91,scale:1,tilt:.45},
- {x:134,y:198,tip:109,scale:1,tilt:.42},
- {x:145,y:190,tip:136,scale:1,tilt:.37},
- {x:134,y:213,tip:92,scale:1,tilt:0},
- {x:148,y:197,tip:136,scale:1,tilt:.38}
+ {x:172,y:190,tip:91,tilt:.718},
+ {x:172,y:194,tip:109,tilt:.704},
+ {x:174,y:196,tip:136,tilt:.685},
+ {x:148,y:219,tip:89,tilt:.29},
+ {x:182,y:203,tip:122,tilt:.595}
 ];
 const midnight='#21182c',pearl=['#fffde5','#d1f7ff','#739ac5','#2d446b','#13152c'],
  gilt=['#fff6a1','#ffc64e','#e0731b','#733219'],oak=['#ffe299','#ec8a32','#9d3b16','#42172a'],
@@ -1298,17 +1322,36 @@ function armory(){
  cut('haloDeck'+t,t,300,210,()=>{
  ctx.scale(1,.7);haze(0,0,148,'#31284c3e');haze(-24,-21,110,forgeGlow[t]+'73')
  });
-// A broad shoe sits inside the parapet, directly above the gate.
- paint('carriage'+t,256,122,()=>{
- ctx.translate(0,-176);
- const stone=frontPal[t],edge=trimFor(t),{x,y}=roof[t],w=42+t*4;
- const a=128-w,b=128+w;
- shape('M'+a+' 283 L'+(x-18)+' '+(y+10)+' Q'+x+' '+(y-14)+' '+(x+18)+' '+(y+10)+' L'+b+' 283Z',wash(a,0,w*2,0,...stone),midnight,4);
- shape('M'+(x-3)+' '+(y+12)+' L'+(x+15)+' '+(y+12)+' L'+(b-4)+' 281 H'+(x+3)+'Z','#2b1b405c');
- line('#fff2bdac',3,a+6,278,x-14,y+16);
- box(a-8,270,2*w+16,14,grad(270,14,...edge),4,midnight,3);
- oval(x,y+6,19,19,midnight);oval(x,y+6,15,15,grad(y-7,31,...edge));
- if(t>=2)for(let side of [a+5,b-5])bolt(side,276,3.6)
+// The upper dais grows out of the parapet, with a recessed arch and a
+ // round socket behind the moving centre. Heraldry also tints this section.
+ paint('carriage'+t,256,156,()=>{
+ ctx.translate(0,-142);
+ const stone=frontPal[t],edge=trimFor(t),{x,y}=roof[t];
+ const r=t===2||t===4?35:30;
+ const l=59-t*2,b=221+t*3;
+ const arch='M'+l+' 276 Q'+(x-57)+' 258 '+(x-r)+' '+(y+8)+
+ ' A'+r+' '+r+' 0 1 1 '+(x+r)+' '+(y+8)+' Q'+(x+r+1)+' 252 '+b+' 276Z';
+ shape(arch,wash(l,193,b-l,62,...stone),midnight,4);
+ stroke('M'+(l+10)+' 271 Q'+(x-51)+' 252 '+(x-r+4)+' '+(y+7),stone[0],3);
+ local(x,y);
+ const h=272-y;
+ shape('M-51 '+h+' Q-31 '+(h-11)+' -24 26 L21 26 Q22 '+(h-11)+' 34 '+h+'Z',
+ grad(24,h-22,'#291c35','#412939',stone[3]),midnight,2.6);
+ shape('M-18 '+h+' V'+(h-18)+' Q-16 '+(h-34)+' -4 '+(h-39)+' Q10 '+(h-34)+' 11 '+(h-18)+' V'+h+'Z',
+ grad(h-39,39,stone[2],stone[0]),midnight,2.4);
+ line('#27163066',3,-7,h-23,-7,h-5);
+ oval(0,0,r,r,midnight);
+ oval(0,0,r-3,r-3,grad(-r,2*r,...edge));
+ oval(0,0,r-9,r-9,midnight);
+ oval(0,0,r-13,r-13,grad(-18,39,stone[2],stone[3]));
+ for(let i=0;i<8;i++){
+ let a=PI*(i+.5)/4;
+ oval(cos(a)*(r-6),sin(a)*(r-6),2,2,'#493145')
+ }
+ end();
+ shape('M'+(l+2)+' 263 H'+(b-7)+' L'+b+' 276 Q141 285 '+(l-9)+' 276Z',grad(263,17,...edge),midnight,3);
+ line('#ffefb299',2,l+5,266,b-8,266);
+ for(let cx of [l+8,b-15])bolt(cx,271,3.6)
  });
  if(t<3){
  cut('dart'+t,t,300,48,dartArt);
@@ -1406,17 +1449,17 @@ function weaponMotion(t,w,quiet){
  const tension=clamp(u/.88),draw=tension*tension*(3-2*tension);
  const age=w.recoil>0?(1-w.recoil)*WEAPON_RECOIL_MS+acc*1000:Infinity;
  const periodMs=period*1000;
- const snap=Math.min(BOW_SNAP_MS,periodMs*.2),reload=Math.min(BOW_RELOAD_MS,periodMs*.38);
+ const snap=(mounts.get(w)?.snap||snapTime(t))*1000,reload=Math.min(BOW_RELOAD_MS,periodMs*.58);
  const free=clamp((age-snap)/(reload-snap));
- let pull=.16+.84*draw;
- if(age<snap)pull=.5+.5*cos(PI*age/snap);
+ let pull=.3+.7*draw;
+ if(age<snap)pull=snapPull(age,snap);
  else if(free<1)pull=free*pull-(quiet?0:.135*sin(free*TAU)*(1-free));
- return {pull,loaded:ease((free-.24)/.76)}
+ return {pull,loaded:ease((free-.60)/.40)}
 }
 function drawBow(t,pull,loaded){
  const b=bowArt[t],shift=b.flex*(.55-pull),height=1-.095*pull;
  const tip=b.x+shift,y=b.y*height;
- const tail=b.x+b.flex*.55+(b.tail-b.x-b.flex*.55)*pull;
+ const tail=b.tail+nock(t,pull);
  const thread=pull>.86?'#fff69e':t===2?'#ffda75':'#fff8c9';
  for(let d of [-1,1]){
  line(midnight,t===2?7:5,tip,y*d,tail,b.track);
@@ -1426,14 +1469,14 @@ function drawBow(t,pull,loaded){
  put('bowHalf'+t,-50,-108);end()
  }
  stamp('rig'+t,0,0);
+ if(t===2)medal(-9,8,15,'#ed3813');
+ else if(t===1)medal(8,5,10,'#3acbff');
+ else medal(0,10,10,'#ff6822');
  if(loaded>0)stamp('dart'+t,tail-b.tail,b.track,1,0,loaded)
 }
 function weaponBody(t,recoil,time,preview=false,motion=null){
  if(t<3){
  drawBow(t,motion?.pull??1,motion?.loaded??1);
- if(t===2)medal(-9,8,16,'#ed3813');
- else if(t===1)medal(8,4,10,'#3acbff');
- else bolt(0,7,6);
  return
  }
  stamp('rig'+t,0,0);
@@ -1452,35 +1495,167 @@ function weaponBody(t,recoil,time,preview=false,motion=null){
  }
  }
 }
-// Art coordinates are independent of the original flight and collision data.
-function roofAngle(t,w){return t===3?0:clamp((w.angle-.19)*.58+.08,-.08,roof[t].tilt)}
-// 1 right after a shot, 0 at rest. Snap back fast, then ease forward with a small overshoot.
+// The mount, loaded sprite and first flight sample all use this coordinate
+// system. Tracking is cosmetic. Saved Weapon.angle still belongs to the simulation.
+const mounts=new WeakMap(),visualFlights=new WeakMap();
+function aimHeight(e){
+ // The dragon's painted chest follows a gentler bob than its simulation point.
+ if(e.kind==='dragon'&&!sheets.dragon)return e.y+DRAGON_DROP-(e.y-365)*.56-34*e.z*dragonScale();
+ return e.y-e.z*26
+}
+function targetTilt(t,e){
+ if(!e)return t===3?0:-.055;
+ const p=roof[t],dx=e.x-p.x,dy=aimHeight(e)-p.y;
+ // Leave room for the arc on longer flights. The sling releases above the hub.
+ if(t===3)return clamp(Math.atan2(dy+89,dx)-.49,-.07,p.tilt);
+ const lift=t<3 ? .11+.31*clamp(dx/695) : .086;
+ return clamp(Math.atan2(dy,dx)-lift,-.17,p.tilt)
+}
+function trackMount(w,target){
+ const t=game.up.tier;
+ if(!target){
+ // Turn towards approaching units before the first volley.
+ let nearest=C.wall+val('range')+180;
+ for(const e of game.enemies)if(e.hp>0&&e.x<nearest){nearest=e.x;target=e}
+ }
+ const tilt=targetTilt(t,target);
+ let m=mounts.get(w);
+ if(!m||m.t!==t){
+ m={t,prev:tilt,tilt,lock:0,snap:0};
+ mounts.set(w,m)
+ }
+ m.prev=m.tilt;
+ if(game.time>=m.lock)m.tilt+=clamp(tilt-m.tilt,-.049,.049);
+ return m
+}
+function mountAngle(t,w){
+ const m=mounts.get(w);
+ if(!m||m.t!==t){
+ let first=null;
+ for(const e of game.enemies)if(e.hp>0&&(!first||e.x-e.r<first.x-first.r))first=e;
+ return targetTilt(t,first)
+ }
+ return m.prev+(m.tilt-m.prev)*clamp(acc/C.dt)
+}
+function snapTime(t){return t<3?Math.min(BOW_SNAP_MS/1000,volleyInterval(t)*.2):0}
+function snapPull(age,snap){return .5+.5*cos(PI*clamp(age/snap))}
+function nock(t,pull){
+ const b=bowArt[t];
+ return (b.x+b.flex*.55-b.tail)*(1-pull)
+}
+function releasePose(t,angle){
+ const p=roof[t],dx=t<3?0:p.tip,dy=t<3?bowArt[t].track:t===3?-89:0;
+ const ux=cos(angle),uy=sin(angle);
+ return {x:p.x+ux*dx-uy*dy,y:p.y+uy*dx+ux*dy,ux,uy,angle}
+}
+// Recoil stays on the same axis and starts once the string clears the arrow.
+function kickAge(t,w){
+ if(!w.recoil)return Infinity;
+ const m=mounts.get(w);
+ return (1-w.recoil)*WEAPON_RECOIL_MS/1000+acc-(m?.t===t?m.snap:0)
+}
 function weaponKick(r){
  let u=1-r;
  return u<WEAPON_KICK_SHARE?easeOutCubic(u/WEAPON_KICK_SHARE):1-easeOutBack((u-WEAPON_KICK_SHARE)/(1-WEAPON_KICK_SHARE),WEAPON_RETURN_OVERSHOOT)
 }
 function drawWeapon(t,menu){
- let w=game.tower.weapon,p=roof[t],time=reduced()?0:clock;
- let recoil=menu||reduced()?0:w.recoil,draw=weaponKick(recoil),angle=menu?(t===3?0:-.07):roofAngle(t,w);
- let px=p.x,py=p.y;
- stamp('haloDeck'+t,px,py,1,0,.96);
+ const w=game.tower.weapon,p=roof[t],quiet=reduced(),time=quiet?0:clock;
+ const angle=menu?(t===3?0:-.07):mountAngle(t,w);
+ const motion=menu?null:weaponMotion(t,w,quiet),charge=motion?.charge||0;
+ const age=kickAge(t,w);
+ const recoil=menu||quiet||age<0?0:clamp(1-age*1000/WEAPON_RECOIL_MS);
+ const draw=weaponKick(recoil);
+ stamp('haloDeck'+t,p.x,p.y,1,0,.96);
  drawCarriage(t);
- // Drawing the weapon is an essential action cue in both motion settings.
- const motion=menu?null:weaponMotion(t,w,reduced()),charge=motion?.charge||0;
- const sling=t===3 ? .45*charge : 0;
- local(px,py,p.scale,angle+sling+(t===3?.09:-.045)*draw);
+ local(p.x,p.y,1,angle+(t===3 ? .45*charge : 0));
  ctx.translate(-draw*(6+t*2)-(t===4?17*charge:0),0);
  weaponBody(t,recoil,time,false,motion);
- if(recoil>.08)light(t===4?'aura':t===3?'heat':'shine',p.tip,t===3?-88:0,1.65*recoil,.84*recoil);
+ if(recoil>.08)light(t===4?'aura':t===3?'heat':'shine',p.tip,t===3?-89:t<3?bowArt[t].track:0,1.46*recoil,.78*recoil);
  end()
 }
-const visualFlights=new WeakMap();
 function launchArt(s,target,lane=0){
- let t=s.t,p=roof[t],a=roofAngle(t,game.tower.weapon),q=t===3?-89:t<3?bowArt[t].track:0;
- let dx=p.x+cos(a)*p.tip-sin(a)*q-s.x,dy=p.y+sin(a)*p.tip+cos(a)*q-s.y;
- let length=Math.max(1,Math.hypot(target.x-s.x,target.y-target.z*26-s.y));
- const spread=lane-(val('multi')-1)*.5;
- visualFlights.set(s,{dx,dy,length,angle:a,step:C.tiers[t][5]*C.dt,spread})
+ const w=game.tower.weapon,t=s.t;
+ const m=mounts.get(w)?.t===t?mounts.get(w):trackMount(w,target);
+ if(!lane){
+ // One pose per volley, even when the individual targets are far apart.
+ m.prev=m.tilt;
+ m.snap=snapTime(t);
+ m.lock=game.time+Math.max(m.snap,.063)
+ }
+ initFlight(s,target,lane,m.tilt,m.snap)
+}
+function initFlight(s,target,lane,angle,snap){
+ const t=s.t,v=releasePose(t,angle);
+ v.snap=snap;v.id=target.id;
+ v.lane=lane;v.spread=lane-(val('multi')-1)*.5;
+ v.step=C.tiers[t][5]*C.dt;
+ v.run=t<3?nock(t,0):0;
+ v.start=0;
+ v.trail=new Float32Array(2*(ARROW_TRAIL_POINTS+2));
+ v.trail[0]=v.x;v.trail[1]=v.y;v.count=1;
+ visualFlights.set(s,v);return v
+}
+// No display state is written to saves. Reconstruct the recent samples from
+// distance on load, including for pre-update runs suspended during a release.
+function restoreFlights(){
+ const w=game.tower.weapon;
+ let first=null;
+ for(const e of game.enemies)if(e.hp>0&&(!first||e.x-e.r<first.x-first.r))first=e;
+ const m=trackMount(w,first);
+ const volleys=new Map();
+ for(const s of game.shots){
+ if(s.hostile||s.seen.length)continue;
+ const target=game.enemies.find(e=>e.id===s.target);
+ if(!target)continue;
+ const key=s.t+'_'+s.travel;
+ let volley=volleys.get(key);
+ if(!volley){
+ volley={angle:targetTilt(s.t,target),lane:0};
+ volleys.set(key,volley)
+ }
+ const snap=snapTime(s.t);
+ const v=initFlight(s,target,volley.lane++,volley.angle,snap);
+ const age=s.travel/v.step*C.dt;
+ if(s.t===m.t&&age<.08){
+ m.prev=m.tilt=volley.angle;m.snap=snap;m.lock=game.time+Math.max(0,.08-age)
+ }
+ const left=Math.hypot(target.x-s.x,target.y-target.z*26-s.y);
+ const tail=Math.min(ARROW_TRAIL_POINTS+1,Math.round(s.travel/v.step)-1);
+ for(let i=tail;i>=0;i--)advanceFlight(s,target,left+i*v.step,s.travel-i*v.step)
+ }
+}
+// Each cosmetic curve begins tangent to the mounted sprite. Travel and
+// remaining distance come from the real projectile, so the hit tick is unchanged.
+function advanceFlight(s,e,remaining,distance=s.travel){
+ const v=visualFlights.get(s);
+ if(!v||s.hostile)return;
+ const h=v.trail,age=distance/v.step*C.dt;
+ const tx=e.x,ty=aimHeight(e);
+ if(e.id!==v.id&&age>v.snap){
+ // Redirect from the last visible point after piercing or losing the target.
+ const j=2*(v.count-1);
+ v.x=h[j];v.y=h[j+1];v.run=0;v.start=distance-v.step;
+ v.angle=Math.atan2(ty-v.y,tx-v.x);
+ v.ux=cos(v.angle);v.uy=sin(v.angle);v.id=e.id;v.spread=0
+ }
+ let x,y;
+ if(age<=v.snap){
+ const shift=nock(s.t,snapPull(age,v.snap));
+ x=v.x+v.ux*shift;y=v.y+v.uy*shift
+ }else{
+ const travel=Math.max(.001,distance-(v.start||v.step*v.snap/C.dt));
+ const u=travel/(travel+remaining),bend=u*(1-u);
+ const ox=v.x+v.ux*v.run,oy=v.y+v.uy*v.run;
+ const dx=tx-ox,dy=ty-oy,d=Math.hypot(dx,dy)||1;
+ const along=d*bend,fan=16*bend*bend*v.spread*(s.t===4?20:11);
+ // Approach with the arrowhead, rather than driving half the shaft past the unit.
+ const inset=s.t<3 ? Math.min(d*.2,roof[s.t].tip*(1-bowArt[s.t].shrink)*.78) : 0;
+ const reach=u*u*(1-inset/d);
+ x=ox+dx*reach+v.ux*along;
+ y=oy+dy*reach+v.uy*along-fan
+ }
+ if(v.count===ARROW_TRAIL_POINTS+2){h.copyWithin(0,2);v.count--}
+ const j=2*v.count++;h[j]=x;h[j+1]=y
 }
 // Reserve wing clearance under the boss bar on short landscape displays.
 function dragonScale(){return DRAGON_SIZE-(compact ? .14*clamp((328-H)/108) : 0)}
@@ -1490,7 +1665,7 @@ function exhaleArt(s,from){
  const size=dragonScale()*C.enemies.dragon[7];
  // Only the drawn origin changes. The hit calculation stays in world space.
  const dx=18-82*size,dy=DRAGON_DROP-(from.y-365)*.56-23*size+26*from.z;
- visualFlights.set(s,{dx,dy,length:Math.max(1,Math.hypot(205-s.x,400-s.y)),step:C.enemyShot*C.dt,breath:true})
+ visualFlights.set(s,{dx,dy,length:Math.max(1,Math.hypot(205-s.x,400-s.y)),step:C.enemyShot*C.dt})
 }
 function shotWeight(v,distance){
  return 1-clamp(distance/v.length)
@@ -2134,7 +2309,23 @@ function fireAt(x,y,s,smoking=false){
 // Reuse the same scratch strip across shots. The save stores each sample
 // before movement but with the following offset. Line the two up for drawing.
 const traceX=new Float32Array(ARROW_TRAIL_POINTS+1),traceY=new Float32Array(ARROW_TRAIL_POINTS+1);
+function sampleFlight(s,v){
+ const h=v.trail,n=Math.min(ARROW_TRAIL_POINTS,v.count-1),f=clamp(acc/C.dt);
+ for(let i=0;i<=n;i++){
+ const j=(v.count-1-n+i)*2,k=Math.max(0,j-2);
+ traceX[i]=h[k]+(h[j]-h[k])*f;
+ traceY[i]=h[k+1]+(h[j+1]-h[k+1])*f
+ }
+ const age=Math.max(0,s.travel/v.step-1+f)*C.dt;
+ // Match the actual string even between two simulation ticks.
+ if(age<=v.snap&&v.snap&&!v.start){
+ const shift=nock(s.t,snapPull(age,v.snap));
+ traceX[n]=v.x+v.ux*shift;traceY[n]=v.y+v.uy*shift
+ }
+ return n
+}
 function flightTrace(s,v){
+ if(v?.trail)return sampleFlight(s,v);
  const path=s.path,n=Math.min(path.length,ARROW_TRAIL_POINTS),start=path.length-n;
  const step=v?.step??(s.hostile?C.enemyShot:C.tiers[s.t][5])*C.dt;
  const dy=step*sin(s.angle||0),frac=clamp(acc/C.dt);
@@ -2148,10 +2339,8 @@ function flightTrace(s,v){
  else y=path[j][1]-(n>1?path[1][1]-path[0][1]-dy:0);
  if(v){
  const a=shotWeight(v,dist);
- if(v.breath)y=.12*y+.88*(s.y-dy*(n-i));
- x+=v.dx*a;y+=v.dy*a;
- // Separate overlapping shots in midair, with no shift at either endpoint.
- if(v.spread)y-=v.spread*(s.t===4?18:9)*sin(PI*a)
+ y=.12*y+.88*(s.y-dy*(n-i));
+ x+=v.dx*a;y+=v.dy*a
  }
  traceX[i]=i?lastX+(x-lastX)*frac:x;
  traceY[i]=i?lastY+(y-lastY)*frac:y;
@@ -2196,7 +2385,11 @@ function drawRibbon(n,width,palette,short,opacity){
 function drawShot(s){
  const v=visualFlights.get(s),n=flightTrace(s,v),x=traceX[n],y=traceY[n];
  const deltaX=x-traceX[Math.max(0,n-2)],deltaY=y-traceY[Math.max(0,n-2)];
- const angle=Math.abs(deltaX)+Math.abs(deltaY)>.001?Math.atan2(deltaY,deltaX):v?.angle??s.angle??0;
+ const age=v?.trail ? Math.max(0,s.travel/v.step-1+clamp(acc/C.dt))*C.dt : Infinity;
+ const locked=v?.trail&&age<=v.snap+C.dt;
+ const angle=locked?v.angle:Math.abs(deltaX)+Math.abs(deltaY)>.001?Math.atan2(deltaY,deltaX):v?.angle??s.angle??0;
+ // A volley is one sprite until the paths diverge.
+ if(locked&&v.lane)return;
  const t=s.t,quiet=reduced(),crowded=game.shots.length>(compact?3:5);
  const flame=t===3||(!s.hostile&&t<3&&(val('fire')||game.relic('ember')));
  const magic=t===4,palette=trailPal[flame?3:t===-1?5:t];
@@ -2204,8 +2397,8 @@ function drawShot(s){
  const phase=(Math.floor(anim)%8+8)%8;
  const strength=quiet ? .38 : crowded ? .56 : 1;
  const scale=crowded ? .74 : 1;
- const emerge=clamp(s.travel/123);
- if(n&&!quiet){
+ const emerge=v?.trail ? clamp((age-v.snap)*C.tiers[t][5]/123) : clamp(s.travel/123);
+ if(n&&!quiet&&emerge>0){
  const w=magic?12:t===3?8:flame?7:t===2?6:ARROW_TRAIL_WIDTH;
  // Keep the narrow end of the wake visible past the fletching.
  const back=t>=0&&t<3 ? 31*emerge : 0;
@@ -2224,24 +2417,24 @@ function drawShot(s){
  if(game.oath&&!s.hostile)light('runeGlow'+game.oath.school,x,y,1.17,.48*strength,angle,.6);
  if(t<3){
  // The nocked sprite becomes the flying arrow, then aligns to the arc.
- const dist=v?Math.min(v.length*.6,C.tiers[t][5]*BOW_FLIGHT_MS/1000):0;
- const u=v?clamp((s.travel-v.step*(1-clamp(acc/C.dt)))/dist):1,p=u*u*(3-2*u);
- const sx=1-p*bowArt[t].shrink,heading=v?v.angle+(angle-v.angle)*p:angle;
- const tip=roof[t].tip*sx*p;
- local(x,y,1,heading);
+ const u=v?clamp((age-v.snap)*1000/BOW_FLIGHT_MS):1,p=u*u*(3-2*u);
+ const sx=1-p*bowArt[t].shrink;
+ const tip=roof[t].tip*sx;
+ local(x,y,1,angle);
  if(flame){
  light('heat',tip-9,0,1.33,.78*strength);
  stamp('comet'+phase,tip-13-41*emerge,0,.73*emerge,0,.97,crowded ? .56 : .79);
  }else light(t===1?'aura':'shine',tip-12,0,.92,.57*strength,0,.46);
  if(p===1)stamp('flight'+t,0,0,1,0,1,crowded ? .82 : 1);
- else stamp('dart'+t,tip-roof[t].tip*sx,0,sx,0,1,1-p*(crowded ? .295 : .14));
+ else stamp('dart'+t,0,0,sx,0,1,1-p*(crowded ? .295 : .14));
  if(!quiet&&p>.3){
  const shimmer=.32+.11*cos(anim*.5);
  stamp('gleam',tip-9,-3,s.crit ? .74 : shimmer,.11,.92)
  }
  end();return
  }
- local(x,y,scale*(s.hostile ? .78 : 1),angle);
+ const bodyScale=magic ? .5+.5*easeOutCubic(emerge) : s.hostile ? .78 : 1;
+ local(x,y,scale*bodyScale,angle);
  if(t===3){
  light('heat',-17,0,1.85,.88*strength,0,1.08);
  stamp('comet'+phase,-57*emerge,0,emerge,0,.97,.45+.55*emerge);
@@ -2259,7 +2452,7 @@ function drawShot(s){
 // Separate artwork from the damage roll and merge coincident volleys.
 function shotImpact(s,e){
  if(reduced())return;
- const tier=s.t,x=e.x,y=e.y-26*e.z;
+ const tier=s.t,x=e.x,y=aimHeight(e);
  const type=tier===3?'blast':tier===4?'spell':'strike';
  for(let i=flourishes.length-1;i>=0;i--){
  const o=flourishes[i];
@@ -2902,7 +3095,9 @@ function save(){
 }
 function start(data,veteran=false,hero=0,school=0){
  game=new Game();game.veteran=veteran;if(validRun(data)){let d=JSON.parse(JSON.stringify(data));Object.assign(game,d);
- for(let [o,k] of [[game.tower,Tower],[game.tower.weapon,Weapon],[game.up,UpgradeSystem],[game.wave,WaveManager],...game.enemies.map(e=>[e,Enemy]),...game.shots.map(s=>[s,Projectile])])Object.setPrototypeOf(o,k.prototype)}
+ for(let [o,k] of [[game.tower,Tower],[game.tower.weapon,Weapon],[game.up,UpgradeSystem],[game.wave,WaveManager],...game.enemies.map(e=>[e,Enemy]),...game.shots.map(s=>[s,Projectile])])Object.setPrototypeOf(o,k.prototype);
+ restoreFlights()
+ }
  else enlist(hero,school);
  acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
 }

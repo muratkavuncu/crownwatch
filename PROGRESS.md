@@ -1,6 +1,18 @@
 # Crownwatch
 
-## What's new · Atışlar
+## What's new · Kule ve atış hizası
+
+- [x] Silah hedefi takip ediyor. Ok, kirişle birlikte ileri gidiyor. Her kademede atışın ilk noktası ve yönü silahın çiziminden geliyor. Çoklu atışlar aynı çizgide başlıyor.
+- [x] Üst platformu, kemerli kaideyi ve döner bağlantıyı birlikte tasarladım. Kademeye göre renk değiştiren taşlar, kapı kemeri ve ilerleme göstergesiyle aynı malzeme ve renkleri kullanıyor. Sağ kenarı alçalttım, böylece aşağı dönen silahın ucu da açıkta kalıyor.
+- [x] İlk ok kirişten ayrılana kadar ikinci ok görünmüyor. Oyun bir atış sırasında kaydedilirse atışın izini mevcut kayıt verilerinden yeniden çiziyorum.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Beş kademede, normal ve yüksek atış hızlarında, hareket azaltma açık ve kapalıyken kurt binicisi, şövalye, okçu ve ejderha üzerinde 80 çoklu atışı sınadım. Başlangıç noktası, yön ve kiriş hizası için 816 ölçümde en büyük konum farkı 0,001 pikselden azdı. 400 atışı kayıt yükledikten sonra yeniden çizdim.
+- [x] Önceki sürüme göre Normal ve Veteran seferlerinin 32'şer kontrol noktası eşleşti. CONFIG ve kayıt biçimi aynı kaldı. Eski kayıtta 15. dalgadan devam etmeyi, zaferi, 31. dalgayı ve yenilgiyi kontrol ettim.
+- [x] Edge'de masaüstünde, 844×390 telefon görünümünde ve 568×240 küçük ekranda tasarımı kontrol ettim. Dört oyun hızında dokuz farklı düşmanla yapılan çizim testi geçti. Fiziksel iPhone testi yapılmadı.
+
+## Atışlar
 
 - [x] Yay, arbalet ve balista oklarını renkleri ve siluetleriyle ayırdım. Mancınık alev izli bir kor, büyülü top turkuaz bir kristal fırlatıyor. Oklar ekrandaki kavise göre yön değiştiriyor.
 - [x] Atış izleri silahın ucundan itibaren uzuyor. Çoklu atışlar havada açılıyor. Aynı yere ulaşan atışlar tek bir efektle gösteriliyor, her atışın hasarı ayrı hesaplanıyor.
