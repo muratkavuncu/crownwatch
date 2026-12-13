@@ -150,7 +150,9 @@ const CONFIG={
  assault:{waves:[7,14,18,24,27,29],health:2,speed:1.5,interval:.7},
  bossPosition:.55,phase:{threshold:.5,warning:2.6,charge:1.65,breath:4.8,guards:2,spacing:62,
  names:{ogre:'Ogre Warlord',dragon:'Dragon',king:'Dark King'},
- tells:{ogre:'Charge',dragon:'Firestorm',king:'Royal guard'}},
+ tells:{ogre:'Charge',dragon:'Firestorm',king:'Royal guard'},
+ // One-line counsel shown when each boss arrives.
+ counsel:{ogre:'Charges at half health  ·  Frost Bell slows the charge',dragon:'Firestorm at half health  ·  Rally to finish it fast',king:'Calls a royal guard at half health  ·  save your Strike for him'}},
  milestones:[5,10,15,20,25],choices:3,
  relics:{ // name, emblem, multiplier or bonus, description, seal school (offered only with that seal)
  fang:['Wolf Fang','power',.17,'17% more shot damage'],
@@ -3944,6 +3946,12 @@ class UI{
  let captain=game.enemies.find(captainAlive);
  if(captain){this.captainBar(captain,y,s);return}
  let boss=game.enemies.find(isBoss);
+ // After the arrival flourish, counsel for this boss sits under its bar for a few seconds.
+ if(boss&&this.bossId===boss.id&&this.clock-this.bossAt>1700&&this.clock-this.bossAt<6500){
+ let cw=Math.min(W*(.98-this.keepMargin),(compact?470:640)),cx=Math.max(W*this.keepMargin,(W-cw)/2),cy=y+58*s;
+ box(cx,cy,cw,(compact?26:32),'#0b1524e0',7,U.line);
+ type(C.phase.counsel[boss.kind],cx+cw/2,cy+(compact?13:16),compact?13:16,U.text,cw-20);this.wake(this.bossAt+6500)
+ }
  if(boss){
  let p=C.phase,h=clamp(boss.hp/boss.max),tell=p.tells[boss.kind],width=Math.min(W*(.98-this.keepMargin),478*s),x=Math.max(W*this.keepMargin,(W-width)/2);
  let t=boss.phase===1?tell+' in '+boss.alarm.toFixed(1)+'s':boss.phase===2?tell+' unleashed':tell+' at half HP';

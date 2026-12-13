@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Boss tavsiyesi (Claude)
+
+- [x] Boss gelince, giriş animasyonu bittikten sonra boss çubuğunun hemen altında yaklaşık 5 saniye boyunca tek satırlık bir tavsiye görünüyor:
+  - Ogre Warlord: "Charges at half health · Frost Bell slows the charge"
+  - Dragon: "Firestorm at half health · Rally to finish it fast"
+  - Dark King: "Calls a royal guard at half health · save your Strike for him"
+- [x] Tavsiyeler `C.phase.counsel` içinde duruyor. Oyun dengesi değişmedi.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Simülasyonda Ogre 10. dalgada, Dark King 30. dalgada doğdu. İkisinde de tavsiye çubuğun altında göründü ve 6,5 saniyeden sonra kayboldu.
+- [x] İlk denemede tavsiye çubuğun arkasında kalıyordu; kutu çubuğun altına taşındı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında metin sığdı. Konsolda hata yok.
+
 ## İlerlemeyi silme (Claude)
 
 - [x] Royal court'taki Records sekmesinin sol altına "Erase progress" butonu eklendi. Ayarlar sağ sütunu zaten dolu olduğu için buton oraya konmadı. Silinen veriler de bu sayfada gösteriliyor.
