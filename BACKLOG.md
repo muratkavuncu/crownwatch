@@ -49,7 +49,7 @@ Work loop rules:
 - [x] (14cdef0) Build label in Settings: a small "Build 2026-12-14" line, so a friend reporting a bug can say which version they played.
 - [x] (2a7377c) Lifetime ability uses on Records: total Rally, Frost Bell and Strike uses across runs, from the per-run counts.
 - [x] (738f9d0) Counter hint in the upgrade shop: during a break, mark one upgrade that best answers the next wave (from scouts(n)), e.g. Piercing before a shield wave, Range before archers or a dragon, Fire rate before wolf riders, Damage before knights. Show a small "Next wave" tag on that upgrade card, only when the player can afford it or is close. No balance change.
-- [ ] Unspent gold nudge: if a break ends with gold above three times the cheapest affordable upgrade, show a one-line hint once per campaign ("Gold left unspent: upgrades work between waves"). Stored in the tips bitmask.
+- [x] (5c8ef20) Unspent gold nudge: if a break ends with gold above three times the cheapest affordable upgrade, show a one-line hint once per campaign ("Gold left unspent: upgrades work between waves"). Stored in the tips bitmask.
 - [ ] Desktop upgrade keys: during a break with the upgrade sheet open, keys Q/W/E/R… buy the upgrade cards in screen order, with the key letter drawn on each card at w≥700. Add the row to the key help.
 
 ## Parked
