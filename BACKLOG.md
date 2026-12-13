@@ -43,7 +43,7 @@ Work loop rules:
 - [x] (072fa44) Number keys 1/2/3 set game speed on a keyboard, listed in the keyboard help overlay.
 - [x] (15eec29) Copy result: add the top two damage sources (e.g. "Arrows 48% · Seals 19%") to the shared text.
 - [x] (f60f548) Run time: show the battle time of the run (mm:ss) on the result/pause screen and in the copied result, so players can compare runs.
-- [ ] Lifetime damage by source on the Records tab: add each run's damage-by-source to court records and show the overall shares, so long-term play style is visible.
+- [x] (04f65d8) Lifetime damage by source on the Records tab: add each run's damage-by-source to court records and show the overall shares, so long-term play style is visible.
 - [ ] Ability use counts on the result screen hint: count Rally, Frost Bell and Strike casts per run and add them to the copied result.
 
 ## Parked
