@@ -25,7 +25,10 @@ Work loop rules:
 - [x] (5bcc509) Personal records page in the Royal court: best wave per mode, best Endless wave, highest hit, most relics in one run, total kills. Track these as new fields in the existing save, with validation.
 - [x] (4193da0) New record callout: on the victory/defeat screen, mark any stat that beat its Records value (gold "New record" tag beside the row), so the Records tab pays off right away.
 - [x] (bb807ff) Keyboard strike on desktop (F, since S is slow motion): press S to strike the foe nearest the gate, with the same cooldown and message as tapping. Mention it in the Relics guide page.
-- [ ] Victories and play time in Records: count campaign wins per mode and total minutes played (from the fixed-step tick, not wall clock), validated like the other record fields.
+- [x] (4f6b87d) Victories and play time in Records: count campaign wins per mode and total minutes played (from the fixed-step tick, not wall clock), validated like the other record fields.
+- [ ] Undo a mis-tapped upgrade: for 3 s after buying an upgrade, show "Undo" on that card and refund in full. On phones the upgrade grid is dense and a wrong tap costs a wave's gold.
+- [ ] Run history in Records: keep the last 5 finished campaigns (mode, seal, wave reached, won/lost, relics) in the court save, validated on load, shown under the records.
+- [ ] Play offline / add to home screen: a web app manifest and a small service worker that caches index.html and assets, so a friend's phone can install the game and play without signal. This needs two small extra files next to index.html; check that GitHub Pages serves them.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
