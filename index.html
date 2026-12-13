@@ -3774,7 +3774,14 @@ class UI{
  // A first campaign starts at once with the default commander and seal. Choices open from the second.
  const first=!best&&!veteranBest&&!resume;
  this.button(l+bw-w,by,w,bh,this.confirm?'Start over':'Start Campaign',first?()=>{start(null,this.hard,0,0);this.message('Commanders and seals unlock after this campaign')}:()=>this.plan=true,'cta',compact?19:25);
- if(!small)type(this.confirm?info:(this.hard?veteranBest:best)?'Best wave  '+((this.hard?veteranBest:best)>C.last?C.last+'   ◆   Endless '+(this.hard?veteranBest:best):(this.hard?veteranBest:best)):'Automatic fire   ◆   Upgrade between and during waves',x,y+h-20,compact?13:17,U.gold,bw)
+ // Daily quests at a glance: count done, and the next goal when there is room.
+ refreshDay();
+ let done=[0,1,2].filter(i=>court.progress[i]>=goal(i)[1]).length,next=[0,1,2].find(i=>court.progress[i]<goal(i)[1]);
+ let quests=done===3?'Daily quests done ✓':'Quests '+done+'/3',top=this.hard?veteranBest:best;
+ let fresh=!top&&court.progress.every(v=>!v);
+ let footer=fresh?'Automatic fire   ◆   Upgrade between and during waves':top?'Best wave  '+(top>C.last?C.last+'   ◆   Endless '+top:top)+'   ◆   '+quests
+ :quests+(next===undefined?'':'   ·   '+goal(next)[2]+'  '+court.progress[next]+'/'+goal(next)[1]);
+ if(!small)type(this.confirm?info:footer,x,y+h-20,compact?13:17,U.gold,bw)
  }else{
  type((resume.veteran?'Veteran':'Standard')+'   ◆   '+(resume.state==='won'?'Victory':'Wave '+resume.wave.num+(resume.wave.endless?'  ∞':' / 30')),x,y+(small?20:30),compact?17:21,U.gold,bw);
  this.button(l,y+(small?39:57),bw,r+5,'Continue',()=>start(resume),'cta',compact?19:26);

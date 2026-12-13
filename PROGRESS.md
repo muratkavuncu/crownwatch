@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Ana menüde günlük görevler (Claude)
+
+- [x] Ana menünün alt satırı artık günlük görevleri de gösteriyor:
+  - Rekoru olan oyuncu: "Best wave 30 ◆ Endless 36 ◆ Quests 1/3".
+  - Rekoru olmayan ama görevde ilerlemesi olan oyuncu: "Quests 1/3 · Use 4 abilities 3/4". Burada sıradaki görevin adı ve ilerlemesi de yazıyor.
+  - Üç görev de bittiyse: "Daily quests done ✓".
+- [x] Hiç ilerlemesi olmayan yeni oyuncu eskisi gibi "Automatic fire ◆ Upgrade between and during waves" tanıtım satırını görüyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Üç durum denendi: yeni oyuncu, görevde ilerlemesi olan oyuncu, rekoru olan oyuncu. Her biri doğru metni gösterdi.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında satır sığdı. Konsolda hata yok.
+
 ## Kısayol paneli (Claude)
 
 - [x] Klavyede ? ya da H tuşuna basınca bütün kısayolları gösteren bir panel açılıyor:
