@@ -20,7 +20,7 @@ Work loop rules:
 - [x] (7f7ab01) Guide book entries for new systems: add short pages for relics (what each does), Endless modifiers, Aim and tap-to-strike, so the book matches the game.
 - [x] (3df6a31) Haptics on Android: a short `navigator.vibrate` on keep hits, boss arrival and execute, with a settings toggle. Skip silently where it is unsupported (iOS Safari).
 - [x] (e1017ad) Share a run: on the victory/defeat screen, a "Copy result" button that puts a short text on the clipboard (mode, wave reached, seal, relics, best hit, the game link). Players already share by sending the link; this gives them something to brag with.
-- [ ] Strike discoverability: the wave 7 hint is text only. The first time strike is ready in a campaign, pulse a small crosshair over the nearest foe for 2 s, so players learn by seeing it. Shown once, stored in prefs.
+- [x] (14f28f1) Strike discoverability: the wave 7 hint is text only. The first time strike is ready in a campaign, pulse a small crosshair over the nearest foe for 2 s, so players learn by seeing it. Shown once, stored in prefs.
 - [ ] Settings touch size on small phones: with six rows the right-hand buttons are 37 px tall at 568×320, under the 44 px touch guideline. Use two columns for the toggles on short screens.
 - [ ] Personal records page in the Royal court: best wave per mode, best Endless wave, highest hit, most relics in one run, total kills. Track these as new fields in the existing save, with validation.
 
