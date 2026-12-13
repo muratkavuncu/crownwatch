@@ -366,7 +366,7 @@ class Tower{
  hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
- constructor(){this.veteran=false;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
+ constructor(){this.veteran=false;this.aim=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
  relic(k){return this.relics.includes(k)?C.relics[k][2]:0}
  draft(){
  let pool=Object.keys(C.relics).filter(k=>!this.relics.includes(k)&&(C.relics[k][4]===undefined||C.relics[k][4]===this.oath?.school));
@@ -617,10 +617,17 @@ function volleyInterval(t){
  let stand=game.tower.hp<=val('hp')*C.relicRules.stand?1+game.relic('stand'):1;
  return 1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1)*stand)
 }
+// Target priority the player cycles in the header. First is the original rule: nearest the gate, counting reach.
+const aims=[
+ {name:'First',order:(a,b)=>(a.x-a.r)-(b.x-b.r)},
+ {name:'Strong',order:(a,b)=>b.hp-a.hp||(a.x-a.r)-(b.x-b.r)},
+ {name:'Fast',order:(a,b)=>b.v*(b.haste||1)-a.v*(a.haste||1)||(a.x-a.r)-(b.x-b.r)}
+];
+const aimNotes=['Closest to the gate','Highest health first','Fastest foes first'];
 class Weapon{
  constructor(){this.cd=0;this.angle=.28;this.recoil=0}
  tick(dt){this.cd-=dt;this.recoil=Math.max(0,this.recoil-dt*1000/WEAPON_RECOIL_MS);
- let targets=game.enemies.filter(e=>e.hp>0&&e.x-C.wall<=val('range')).sort((a,b)=>(a.x-a.r)-(b.x-b.r));
+ let targets=game.enemies.filter(e=>e.hp>0&&e.x-C.wall<=val('range')).sort(aims[game.aim]?.order??aims[0].order);
  trackMount(this,targets[0]);
  if(!targets.length)return;
  this.angle=Math.atan2(targets[0].y-26*targets[0].z-266,targets[0].x-156);
@@ -3249,6 +3256,7 @@ function start(data,veteran=false,hero=0,school=0){
  restoreFlights()
  }
  else enlist(hero,school);
+ if(!Number.isInteger(game.aim)||!aims[game.aim])game.aim=0;
  acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
 }
 setInterval(save,3000);
@@ -3567,7 +3575,8 @@ class UI{
  this.screen='';this.clock=0;this.down=null;this.reset();
  // Keep handlers for the always-visible controls out of the render loop.
  this.control={
- speed:[1,2,3].map(n=>()=>speed=n),cycle:()=>{speed=speed%3+1},pause:()=>paused=true,skip:()=>{this.callReward=game.wave.skip()},
+ speed:[1,2,3].map(n=>()=>speed=n),cycle:()=>{speed=speed%3+1},
+ aim:()=>{game.aim=(game.aim+1)%aims.length;this.message('Target   ◆   '+aimNotes[game.aim])},pause:()=>paused=true,skip:()=>{this.callReward=game.wave.skip()},
  info:()=>{this.info=!this.info;this.tip=null},help:()=>this.openGuide(),slow:()=>{slowMo=!slowMo},
  inspect:()=>this.inspectKeep(),shop:()=>{this.sheet=true;this.selected=null;this.notice=''},
  tab:groups.map((_,i)=>()=>{this.tip=this.selected=null;this.notice='';this.tab=i}),
@@ -3663,7 +3672,9 @@ class UI{
  let by=a+r+(small?28:38),bh=compact?small?44:51:60;
  if(this.confirm)this.button(l,by,bw*.33,bh,'Cancel',()=>this.confirm=false);
  let w=this.confirm?bw*.64:bw;
- this.button(l+bw-w,by,w,bh,this.confirm?'Start over':'Start Campaign',()=>this.plan=true,'cta',compact?19:25);
+ // A first campaign starts at once with the default commander and seal. Choices open from the second.
+ const first=!best&&!veteranBest&&!resume;
+ this.button(l+bw-w,by,w,bh,this.confirm?'Start over':'Start Campaign',first?()=>{start(null,this.hard,0,0);this.message('Commanders and seals unlock after this campaign')}:()=>this.plan=true,'cta',compact?19:25);
  if(!small)type(this.confirm?info:(this.hard?veteranBest:best)?'Best wave  '+(this.hard?veteranBest:best):'Automatic fire   ◆   Upgrade between and during waves',x,y+h-20,compact?13:17,U.gold,bw)
  }else{
  type((resume.veteran?'Veteran':'Standard')+'   ◆   '+(resume.state==='won'?'Victory':'Wave '+resume.wave.num+(resume.wave.endless?'  ∞':' / 30')),x,y+(small?20:30),compact?17:21,U.gold,bw);
@@ -3709,7 +3720,8 @@ class UI{
  header(){
  let mobile=compact,bar=mobile?53:83,m=mobile?44:58,gap=mobile?6:10;
  box(0,0,W,bar,U.ink);put('wood',0,bar-5,W,5);rule(0,bar-5,W,U.gold);
- let right=W-(m+gap)*2-(mobile?4:10),s=mobile?1:1.4,y=(bar-m-3)/2;
+ let aw=mobile?104:150,right=W-(m+gap)*2-(mobile?4:10),s=mobile?1:1.4,y=(bar-m-3)/2;
+ right-=aw+gap;
  let left=mobile?right:right-108,wave=left*.32,ww=game.wave;
  if(left>430)emblem(mobile?'flag':'book',mobile?19:40,bar/2-1,mobile?.76:1.13);
  let x=wave/2+(left>430?17*s:0);
@@ -3719,8 +3731,9 @@ class UI{
  this.vitality(wave+4,bar*.5-17*s-2,left*.42,34*s,left*.74+10,left*.26-10);
  if(!mobile)this.button(right-97,y,86,m,'Info',this.control.info,this.info?'on':'plain',19);
  // One button cycles 1× → 2× → 3×. Sound lives in the pause menu.
- this.button(right,y,m,m,speed+'×',this.control.cycle,speed>1?'on':'plain',mobile?17:22,null,'speed');
- this.button(right+m+gap,y,m,m,'',this.control.pause,'plain',16,'pause')
+ this.button(right,y,aw,m,'Aim · '+aims[game.aim].name,this.control.aim,game.aim?'on':'plain',mobile?14:18,null,'aim');
+ this.button(right+aw+gap,y,m,m,speed+'×',this.control.cycle,speed>1?'on':'plain',mobile?17:22,null,'speed');
+ this.button(right+aw+m+2*gap,y,m,m,'',this.control.pause,'plain',16,'pause')
  }
  battle(){
  this.header();
@@ -4478,6 +4491,7 @@ canvas.onpointerleave=()=>{mx=my=-1;ui.wake(performance.now()+20)};
 window.onkeydown=e=>{
  if(!e.repeat)sound.init();
  if(e.code==='KeyS'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.slow();ui.draw();return}
+ if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}
  if(ui.plan&&e.code==='Escape'){if(ui.sealing)ui.sealing=false;else ui.plan=false;ui.draw();return}

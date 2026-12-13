@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Hedef seçimi ve ilk sefer (Claude)
+
+- [x] Üst çubuktaki "Aim" butonu kulenin hedefini değiştiriyor. Masaüstünde T tuşu da aynı işi yapıyor. Seçim kayıtta saklanıyor.
+  - First (varsayılan): kapıya en yakın düşman. Eskisiyle aynı kural, bu yüzden denge değişmedi.
+  - Strong: canı en yüksek düşman (koçbaşı, yüzbaşı, boss).
+  - Fast: en hızlı düşman (kurt binicileri, hızlı elitler).
+- [x] İlk seferde komutan ve mühür ekranları atlanıyor. Oyun King Aldric ve Ember ile hemen başlıyor, ekranda "Commanders and seals unlock after this campaign" yazıyor. İkinci seferden itibaren seçim ekranları açılıyor. Daha önce oynamış oyuncular için bir şey değişmedi.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Hedef seçimi militia (yakın), şövalye (güçlü) ve kurt (hızlı) ile test edildi. First militia'yı, Strong şövalyeyi, Fast kurdu seçti. Buton 0→1→2→0 sırasıyla dönüyor.
+- [x] Kayıt yüklenince hedef modu korunuyor. Geçersiz bir değer First'e dönüyor.
+- [x] Kaydı olmayan yeni oyuncuda "Start Campaign" doğrudan savaşı başlatıyor. Sonraki seferde seçim ekranları geliyor.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında üst çubuk sığıyor. Konsolda hata yok. Fiziksel iPhone testi yapılmadı.
+
 ## Arayüz düzeni (Claude)
 
 - [x] Telefonda kartın altındaki fiyat çubuğuna dokununca geliştirme anında satın alınıyor. Kartın kendisine dokunmak eskisi gibi ayrıntıyı gösteriyor.
