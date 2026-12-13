@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Titreşim (Claude)
+
+- [x] Tarayıcı destekliyorsa (Android Chrome) oyun kısa titreşimler veriyor:
+  - Kale darbe alınca 18 ms.
+  - Boss gelince üç parçalı bir titreşim.
+  - Headsman's Axe infazında 12 ms.
+- [x] Art arda iki titreşim arasında en az 120 ms bekleniyor; çok sık titreşim olmuyor.
+- [x] Ayarlara "Vibration" seçeneği eklendi. Bu satır yalnızca titreşimi destekleyen tarayıcılarda görünüyor; iPhone Safari'de görünmüyor ve orada hiçbir şey olmuyor.
+- [x] Sağdaki ayar butonları altı satıra sığacak şekilde satır yüksekliğine göre küçülüyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] `navigator.vibrate` sahte bir fonksiyonla izlendi. Kale darbesinde 18, infazda 12 çağrısı görüldü.
+- [x] Ayarlar ekranı altı satırla 568×320, 844×390 ve 1440×900 boyutlarında sığdı. Konsolda hata yok.
+- [ ] Gerçek bir Android telefonda henüz denenmedi.
+
 ## Rehber kitapta Relics sayfası (Claude)
 
 - [x] Rehber kitaba dördüncü bir sekme eklendi: "Relics".

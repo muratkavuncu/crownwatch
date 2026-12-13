@@ -365,7 +365,7 @@ class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
  tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);game.strikeCd=Math.max(0,(game.strikeCd||0)-dt);
  let on=lastStand();if(on&&!standOn)ui.message('Last Stand   ◆   volleys +'+Math.round(game.relic('stand')*100)+'%');standOn=on}
- hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
+ hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');buzz(18);pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
  constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
@@ -497,7 +497,7 @@ class Enemy{
  if(this.cover&&!dot&&!penetrates&&game.enemies.some(a=>a.id===this.cover&&a.hp>0))n*=1-C.tactics.block;
  if(!dot&&this.chilled>game.time)n*=1+game.relic('shatter');
  this.hp-=n;
- if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;addArt('slash',this.x,this.y-34*this.z,.32,{z:this.z});sound.play('chop')}
+ if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;addArt('slash',this.x,this.y-34*this.z,.32,{z:this.z});sound.play('chop');buzz(12)}
  if(dot&&this.hp>0&&(!this.nextTickLabel||game.time>=this.nextTickLabel)){
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
@@ -618,7 +618,7 @@ class WaveManager{
  if(this.rest){this.rest-=dt;if(this.rest<=0){this.begin();sound.play('horn')}return}
  if(this.left){this.timer-=dt;if(this.timer<=0){
  let kind=unitAt(this.num,this.total,this.left,this.roster);
- if(C.bosses.includes(kind)){sound.play('arrival',kind);shake=12}let unit=new Enemy(kind);promote(unit,this.num,this.left,this.total);endlessMod(this.num)?.[2]?.(unit);
+ if(C.bosses.includes(kind)){sound.play('arrival',kind);shake=12;buzz([60,40,90])}let unit=new Enemy(kind);promote(unit,this.num,this.left,this.total);endlessMod(this.num)?.[2]?.(unit);
  if(this.num===1)unit.x=Math.min(C.spawn,C.wall+C.upgrades.range[5]+C.openingGap*(1+this.total-this.left));
  game.enemies.push(unit);this.left--;this.timer=Math.max(C.minInterval,(C.interval-C.intervalDecay*this.num)*(C.assault.waves.includes(this.num)?C.assault.interval:1))}
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
@@ -2790,16 +2790,20 @@ function damageLabel(enemy,n,crit){
 // Preferences and tutorial history never enter the v1 campaign object.
 const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const settingsKey='crownwatch_preferences';
-const prefs={music:35,effects:75,shake:true,reduce:null,tips:0,large:false,safe:false};
+const prefs={music:35,effects:75,shake:true,reduce:null,tips:0,large:false,safe:false,buzz:true};
 try{
  const d=JSON.parse(localStorage.getItem(settingsKey));
  for(let k of ['music','effects'])if(Number.isFinite(d?.[k]))prefs[k]=clamp(d[k],0,100);
- for(let k of ['shake','reduce','large','safe'])if(typeof d?.[k]==='boolean')prefs[k]=d[k];
+ for(let k of ['shake','reduce','large','safe','buzz'])if(typeof d?.[k]==='boolean')prefs[k]=d[k];
  if(Number.isInteger(d?.tips))prefs.tips=d.tips
 }catch{}
 // Colour-safe palette (Okabe–Ito): damage, crit, keep damage and the four seal schools stay apart for red–green colour blindness.
 const safeColors={dmg:'#ffffff',crit:'#56b4e9',hurt:'#e69f00',schools:['#e69f00','#56b4e9','#cc79a7','#f0e442']};
 const baseSchools=C.schools.map(s=>s.color);
+// Haptics: short vibrations where the browser supports them (Android Chrome). iOS Safari has no vibrate, so nothing happens there.
+const canBuzz=typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';
+let buzzAt=0;
+function buzz(ms){if(!canBuzz||!prefs.buzz)return;let t=performance.now();if(t-buzzAt<120)return;buzzAt=t;try{navigator.vibrate(ms)}catch{}}
 function applyPalette(){C.schools.forEach((s,i)=>s.color=prefs.safe?safeColors.schools[i]:baseSchools[i])}
 applyPalette();
 function reduced(){return prefs.reduce??!!motionQuery?.matches}
@@ -4215,12 +4219,13 @@ class UI{
  let at=x+8+(ww-16)*prefs[k]/100;
  oval(at,cy,11,11,U.ink);oval(at,cy,9,9,U.gold);oval(at,cy,4,4,U.brown)
  }
- let x=half+18,bw=half-40;row=height/5;
- this.button(x,top+row*3.5-22,bw,44,'Larger text    '+(prefs.large?'On':'Off'),()=>{prefs.large=!prefs.large;storePrefs()},prefs.large?'on':'plain',15);
- this.button(x,top+row*4.5-22,bw,44,'Colour-safe    '+(prefs.safe?'On':'Off'),()=>{prefs.safe=!prefs.safe;applyPalette();storePrefs()},prefs.safe?'on':'plain',15);
- this.button(x,top+row*.5-22,bw,44,'Screen shake    '+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
- this.button(x,top+row*1.5-22,bw,44,'Reduced motion    '+(reduced()?'On':'Off'),()=>{prefs.reduce=!reduced();storePrefs()},reduced()?'on':'plain',15);
- this.button(x,top+row*2.5-22,bw,44,this.resetUntil>this.clock?'Tips reset  ✓':'Reset tutorial tips',()=>{
+ let x=half+18,bw=half-40;row=height/(canBuzz?6:5);const bh=Math.min(44,row-6);
+ if(canBuzz)this.button(x,top+row*5.5-bh/2,bw,bh,'Vibration    '+(prefs.buzz?'On':'Off'),()=>{prefs.buzz=!prefs.buzz;storePrefs();buzz(30)},prefs.buzz?'on':'plain',15);
+ this.button(x,top+row*3.5-bh/2,bw,bh,'Larger text    '+(prefs.large?'On':'Off'),()=>{prefs.large=!prefs.large;storePrefs()},prefs.large?'on':'plain',15);
+ this.button(x,top+row*4.5-bh/2,bw,bh,'Colour-safe    '+(prefs.safe?'On':'Off'),()=>{prefs.safe=!prefs.safe;applyPalette();storePrefs()},prefs.safe?'on':'plain',15);
+ this.button(x,top+row*.5-bh/2,bw,bh,'Screen shake    '+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
+ this.button(x,top+row*1.5-bh/2,bw,bh,'Reduced motion    '+(reduced()?'On':'Off'),()=>{prefs.reduce=!reduced();storePrefs()},reduced()?'on':'plain',15);
+ this.button(x,top+row*2.5-bh/2,bw,bh,this.resetUntil>this.clock?'Tips reset  ✓':'Reset tutorial tips',()=>{
  prefs.tips=0;storePrefs();this.tipWave=0;this.eventKey=-1;this.resetUntil=performance.now()+1600;this.wake(this.resetUntil)
  },'plain',15);
  if(!small)type(muted?'All audio muted. Tap the speaker to turn sound on.':'Sound may be muted when your iPhone is in Silent Mode.',half,h-17,14,U.soft,w-30)
