@@ -22,7 +22,10 @@ Work loop rules:
 - [x] (e1017ad) Share a run: on the victory/defeat screen, a "Copy result" button that puts a short text on the clipboard (mode, wave reached, seal, relics, best hit, the game link). Players already share by sending the link; this gives them something to brag with.
 - [x] (14f28f1) Strike discoverability: the wave 7 hint is text only. The first time strike is ready in a campaign, pulse a small crosshair over the nearest foe for 2 s, so players learn by seeing it. Shown once, stored in prefs.
 - [x] (8b6d11b) Settings touch size on small phones: with six rows the right-hand buttons are 37 px tall at 568×320, under the 44 px touch guideline. Use two columns for the toggles on short screens.
-- [ ] Personal records page in the Royal court: best wave per mode, best Endless wave, highest hit, most relics in one run, total kills. Track these as new fields in the existing save, with validation.
+- [x] (5bcc509) Personal records page in the Royal court: best wave per mode, best Endless wave, highest hit, most relics in one run, total kills. Track these as new fields in the existing save, with validation.
+- [ ] New record callout: on the victory/defeat screen, mark any stat that beat its Records value (gold "New record" tag beside the row), so the Records tab pays off right away.
+- [ ] Keyboard strike on desktop: press S to strike the foe nearest the gate, with the same cooldown and message as tapping. Mention it in the Relics guide page.
+- [ ] Victories and play time in Records: count campaign wins per mode and total minutes played (from the fixed-step tick, not wall clock), validated like the other record fields.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
