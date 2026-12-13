@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Tüm oyunlarda yetenek kullanımı (Codex, Claude inceledi)
+
+- [x] Her oyunun Rally, Frost Bell ve Strike kullanım sayıları Royal court kaydına (`court.casts`) ekleniyor.
+- [x] Tekrarlanan kayıtlar ve kaldığı yerden devam edilen oyunlar aynı kullanımı iki kez saymıyor (`game.castsCounted`). Bu, hasar toplamlarında kullanılan yöntemin aynısı.
+- [x] Records sekmesine iki satır eklendi: "Abilities used, all runs" ve "Favourite ability · Strike 96". Toplam 12 satır oldu.
+- [x] Kodu Codex yazdı. Claude farkı inceledi ve tarayıcıda test etti.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Kısa bir oyunda yetenekler kullanıldı. `save()` üç kez çağrıldı ama toplam değişmedi.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında 12 satır sığdı. Konsolda hata yok.
+- [x] Not: İlk Codex çalıştırması 20 dakika girdi bekleyerek takıldı. Sonraki çalıştırmalarda Codex girdisi kapatılarak başlatılıyor (`< /dev/null`).
+
 ## Ayarlarda sürüm etiketi (Claude)
 
 - [x] Ayarlar ekranında "Build 2026-12-14" etiketi var. Arkadaşın bir hata bildirirse hangi sürümü oynadığını söyleyebilir.
