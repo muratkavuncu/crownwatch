@@ -39,7 +39,7 @@ Work loop rules:
 - [x] (f3c255a) Remember game speed: keep the chosen 1×/2×/3× across waves and runs (prefs), instead of resetting to 1× on every start.
 - [x] (dc8459f) Tap a figure in the break banner's wave preview to open that foe's guide page, since the icons replaced the names.
 - [x] (f8305e2) Damage by source on the result screen: arrows, fire, moat, strike and relics as small bars, so players see which upgrades paid off.
-- [ ] New best wave toast: the moment a run passes the player's previous best wave (when there is one), show a short gold "New best wave!" message with a sound, once per run, so records feel earned during play and not only on the result screen.
+- [x] (9b2bf0d) New best wave toast: the moment a run passes the player's previous best wave (when there is one), show a short gold "New best wave!" message with a sound, once per run, so records feel earned during play and not only on the result screen.
 - [ ] Number keys 1/2/3 set game speed on a keyboard, listed in the keyboard help overlay.
 - [ ] Copy result: add the top two damage sources (e.g. "Arrows 48% · Seals 19%") to the shared text.
 
