@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Sonucu paylaşma (Claude)
+
+- [x] Zafer ve yenilgi ekranlarına "Main menu" butonunun yanına "Copy result" butonu eklendi. Duraklatma ekranında bu buton görünmüyor.
+- [x] Butona basınca şöyle bir metin panoya kopyalanıyor ve buton kısa süre "Copied ✓" yazıyor:
+  - Oyun modu ve sonuç (zafer, sonsuz modda ulaşılan dalga ya da düşülen dalga)
+  - Mühür ve kalıntılar
+  - En yüksek vuruş, öldürülen düşman sayısı ve kazanılan altın
+  - Oyunun bağlantısı
+- [x] Pano API'si yoksa (eski tarayıcı veya güvenli olmayan sayfa) gizli bir metin alanıyla kopyalama deneniyor. O da başarısız olursa bir uyarı gösteriliyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Sahte bir pano ile test edildi. Kopyalanan metin şuydu: "Crownwatch · Veteran · Fell at wave 17 / Seal: Storm / Relics: Headsman's Axe, Midas Coin / Best hit 412 · 230 foes · 3100g / bağlantı".
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında üç buton sığdı. Konsolda hata yok.
+
 ## Titreşim (Claude)
 
 - [x] Tarayıcı destekliyorsa (Android Chrome) oyun kısa titreşimler veriyor:

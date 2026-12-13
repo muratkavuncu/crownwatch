@@ -4376,7 +4376,24 @@ class UI{
  type(desc.replace('|',' '),x+14,y+h1*.2,13,U.text,w*.5-56)
  }}
  this.button(14,h-57,w*.48-14,46,paused?'Resume':win?'Endless mode':'Try again',()=>this.primary(),'cta',18);
- this.button(w*.49+6,h-57,w*.51-20,46,'Main menu',()=>this.home(),'plain',16)
+ if(paused)this.button(w*.49+6,h-57,w*.51-20,46,'Main menu',()=>this.home(),'plain',16);
+ else{let half=(w*.51-20)/2;
+ this.button(w*.49+6,h-57,half-4,46,'Main menu',()=>this.home(),'plain',16);
+ this.button(w*.49+6+half+4,h-57,half-4,46,this.copiedUntil>this.clock?'Copied  ✓':'Copy result',()=>this.copyResult(),'plain',16)}
+ }
+ // A short, shareable summary of the finished run.
+ copyResult(){
+ let win=game.state==='won',n=game.wave.num,o=game.oath;
+ let text='Crownwatch  ·  '+(game.veteran?'Veteran':'Standard')+'  ·  '+(win?'Victory at wave '+n:game.wave.endless?'Endless wave '+n:'Fell at wave '+n)
+ +(o?'\nSeal: '+C.schools[o.school].name:'')
+ +(game.relics.length?'\nRelics: '+game.relics.map(k=>C.relics[k][0]).join(', '):'')
+ +'\nBest hit '+game.stats.hit+'  ·  '+game.stats.kills+' foes  ·  '+game.stats.earned+'g'
+ +'\nhttps://muratkavuncu.github.io/crownwatch/';
+ let done=()=>{this.copiedUntil=performance.now()+1800;this.wake(this.copiedUntil)};
+ // Clipboard API needs a secure page; older or local pages fall back to a hidden textarea.
+ let legacy=()=>{try{let t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();ok?done():this.message('Copy is not allowed here',true)}catch{this.message('Copy is not allowed here',true)}};
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(done,legacy);else legacy();
+ this.lastShare=text
  }
  openGuide(page=0){
  this.help=true;this.info=false;this.tip=null;this.book=page;
