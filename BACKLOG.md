@@ -41,7 +41,7 @@ Work loop rules:
 - [x] (f8305e2) Damage by source on the result screen: arrows, fire, moat, strike and relics as small bars, so players see which upgrades paid off.
 - [x] (9b2bf0d) New best wave toast: the moment a run passes the player's previous best wave (when there is one), show a short gold "New best wave!" message with a sound, once per run, so records feel earned during play and not only on the result screen.
 - [x] (072fa44) Number keys 1/2/3 set game speed on a keyboard, listed in the keyboard help overlay.
-- [ ] Copy result: add the top two damage sources (e.g. "Arrows 48% · Seals 19%") to the shared text.
+- [x] (15eec29) Copy result: add the top two damage sources (e.g. "Arrows 48% · Seals 19%") to the shared text.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
