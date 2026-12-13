@@ -1,5 +1,29 @@
 # Crownwatch
 
+## Dalga arası seçimler (Claude)
+
+- [x] Kalıntı seçimi artık 5, 10, 15, 20 ve 25. dalgalardan sonra geliyor. Böylece seçim sayısı 4'ten 5'e çıktı ve boss zaferleri de bir seçimle ödüllendiriliyor.
+- [x] Oynanışı değiştiren dört yeni kalıntı:
+  - Split Fletching: vuruş ikinci bir düşmana %40 hasarla seker.
+  - Last Stand: can %35'in altına inince atışlar %60 hızlanır.
+  - Headsman's Axe: canı %15'in altına düşen, boss olmayan düşmanı anında bitirir.
+  - Midas Coin: 10 ölümden 1'i 5 kat altın bırakır.
+- [x] Mühre özel dört kalıntı; yalnızca o mührü seçen oyuncuya çıkar:
+  - Wildfire (Ember): yanan düşman ölünce ateşi yakındakine geçer.
+  - Shatter (Frost): yavaşlamış düşman %30 fazla hasar alır.
+  - Tempest (Storm): yıldırım ikinci bir düşmana daha atlar.
+  - Plague (Venom): zehirli düşman ölünce zehir çevreye yayılır.
+- [x] Mola ve sonuç ekranı 5 kalıntıyı da gösteriyor. Ekran darsa yalnızca kalıntı adları yazılıyor.
+- [x] Yeni ayarlar `CONFIG.relics` ve `CONFIG.relicRules` içinde.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Yeni kalıntıların sekizi de tarayıcıda tek tek test edildi; her biri beklenen sayıyı verdi. Örnekler: Shatter 41→53,3 hasar, Last Stand 0,781→0,488 sn atış aralığı, Midas 10→50 altın.
+- [x] Mühür filtresi 4 mühürde 300'er seçimle kontrol edildi; her mühür yalnızca kendi kalıntısını gördü.
+- [x] Kayıt kontrolü 5 kalıntıyı kabul ediyor, fazlasını ve bilinmeyen anahtarları reddediyor. Eski kayıtlar geçerli kalıyor.
+- [x] Denge için aynı tohumlarla 10'ar otomatik Standart sefer koşuldu. Eski takvimde ortalama 13,9. dalga, yeni takvimde 13,8. dalgaya ulaşıldı, yani güç eğrisi korundu. Daha sık seçim (3, 7, 12…) oyunu belirgin biçimde kolaylaştırdığı için kullanılmadı.
+- [x] Masaüstünde ve 844×390 telefon görünümünde seçim kartları ile mola ekranı kontrol edildi. Fiziksel iPhone testi yapılmadı.
+
 ## What's new · Çatışma ve müzik
 
 - [x] Mancınık ve büyülü top isabetlerinin halkaları küçüldü. Parlama ve kıvılcımlar hafifledi, aynı noktadaki patlamalar daha sık birleşiyor.

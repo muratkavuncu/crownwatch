@@ -150,8 +150,8 @@ const CONFIG={
  bossPosition:.55,phase:{threshold:.5,warning:2.6,charge:1.65,breath:4.8,guards:2,spacing:62,
  names:{ogre:'Ogre Warlord',dragon:'Dragon',king:'Dark King'},
  tells:{ogre:'Charge',dragon:'Firestorm',king:'Royal guard'}},
- milestones:[5,12,19,25],choices:3,
- relics:{ // name, emblem, multiplier or bonus, description
+ milestones:[5,10,15,20,25],choices:3,
+ relics:{ // name, emblem, multiplier or bonus, description, seal school (offered only with that seal)
  fang:['Wolf Fang','power',.17,'17% more shot damage'],
  bell:['Silver Chime','rate',.25,'Skills recharge 25% faster'],
  ward:['Lion Shield','armor',.32,'Take 32% less damage'],
@@ -160,8 +160,17 @@ const CONFIG={
  eye:['Hawk Eye','crit',.12,'+12 points to crit chance'],
  thorn:['Briar Crown','moat',.45,'45% more shot damage|inside half range'],
  rune:['Giant Rune','pierce',.28,'28% more shot damage|against bosses'],
- ember:['Ember Stone','fire',.4,'Burn for another 40%|of shot damage per second']
+ ember:['Ember Stone','fire',.4,'Burn for another 40%|of shot damage per second'],
+ split:['Split Fletching','multi',.4,'Hits bounce to a second|foe for 40% damage'],
+ stand:['Last Stand','rate',.6,'Below 35% HP, volleys|come 60% faster'],
+ axe:["Headsman's Axe",'boost',.15,'Finish non-boss foes|below 15% HP'],
+ midas:['Midas Coin','bounty',.1,'1 in 10 kills drops|5× gold'],
+ wildfire:['Wildfire','fire',150,'Burning foes that fall|set a neighbor ablaze',0],
+ shatter:['Shatter','crit',.3,'Chilled foes take|30% more damage',1],
+ tempest:['Tempest','power',1,'Lightning jumps on|to a second foe',2],
+ plague:['Plague','regen',120,'Poisoned foes that fall|spread venom nearby',3]
  },
+ relicRules:{stand:.35,midas:5,split:170}, // Last Stand HP share, Midas gold multiplier, bounce reach
  skills:{
  rally:{name:'Rally',key:'Q',duration:5,cooldown:31,amount:.65,color:'#ffc355'},
  frost:{name:'Frost Bell',key:'E',duration:4,cooldown:35,amount:.68,color:'#87edff'}
@@ -360,7 +369,7 @@ class Game{
  constructor(){this.veteran=false;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
  relic(k){return this.relics.includes(k)?C.relics[k][2]:0}
  draft(){
- let pool=Object.keys(C.relics).filter(k=>!this.relics.includes(k));
+ let pool=Object.keys(C.relics).filter(k=>!this.relics.includes(k)&&(C.relics[k][4]===undefined||C.relics[k][4]===this.oath?.school));
  while(pool.length&&this.offer.length<C.choices)this.offer.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
  }
  choose(k){
@@ -479,18 +488,36 @@ class Enemy{
  if(this.hp<=0)return;
  let n=dot?raw:Math.max(1,raw-this.a)*(this.kind==='shield'&&!penetrates?C.shield:1);
  if(this.cover&&!dot&&!penetrates&&game.enemies.some(a=>a.id===this.cover&&a.hp>0))n*=1-C.tactics.block;
+ if(!dot&&this.chilled>game.time)n*=1+game.relic('shatter');
  this.hp-=n;
+ if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;if(!reduced())burst(this.x,this.y-40*this.z,'#fff1c8',9)}
  if(dot&&this.hp>0&&(!this.nextTickLabel||game.time>=this.nextTickLabel)){
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
  if(!dot){sound.play('hit',this.kind);this.flash=HIT_FLASH_MS/1000;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
  damageLabel(this,n,crit);hitFx(this,area);if(this.boss)shake=4}
- if(this.hp<=0){let g=loot(this);game.earn(g);game.stats.kills++;track('kill');
+ if(this.hp<=0){let g=loot(this),lucky=game.relic('midas')&&Math.random()<game.relic('midas');if(lucky)g*=C.relicRules.midas;
+ game.earn(g);game.stats.kills++;track('kill');spreadOnDeath(this);
  if(game.stats.kills===C.honorKills)heraldry(4);
  if(this.kind==='dragon')heraldry(2);
  if(this.kind==='ogre')heraldry(7);
  if(this.rank==='captain')track('captain');fallen(this);
- pop(this.x,this.y-85*this.z,'+'+g+'g','#ffdc58',22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
+ pop(this.x,this.y-85*this.z,'+'+g+'g'+(lucky?'  ×'+C.relicRules.midas:''),'#ffdc58',lucky?30:22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
+ }
+}
+// Living foes within reach of e, nearest first.
+function neighbors(e,reach,skip=[]){
+ return game.enemies.filter(a=>a!==e&&a.hp>0&&!skip.includes(a.id)&&Math.abs(a.x-e.x)<=reach).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))
+}
+// Wildfire and Plague hand a dying foe's status to the living.
+function spreadOnDeath(e){
+ let fire=game.relic('wildfire'),rot=game.relic('plague');
+ if(fire&&(e.emberEnd>game.time||e.fire>0)){
+ let to=neighbors(e,fire)[0];
+ if(to){to.ember=Math.max(to.ember||0,e.ember||e.burn);to.emberEnd=game.time+C.schools[0].time;burst(to.x,to.y-30*to.z,C.schools[0].color,8)}
+ }
+ if(rot&&e.poison>game.time)for(let to of neighbors(e,rot)){
+ to.venom=Math.max(to.venom||0,e.venom);to.poison=game.time+C.schools[3].time;burst(to.x,to.y-30*to.z,C.schools[3].color,6)
  }
 }
 // Promotions replace specific slots. Scouts and spawns use the same schedule.
@@ -587,7 +614,8 @@ class UpgradeSystem{
  else{this.level[k]++;if(k==='hp')game.tower.hp+=C.upgrades.hp[6];sound.play('buy')}save()}
 }
 function volleyInterval(t){
- return 1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1))
+ let stand=game.tower.hp<=val('hp')*C.relicRules.stand?1+game.relic('stand'):1;
+ return 1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1)*stand)
 }
 class Weapon{
  constructor(){this.cd=0;this.angle=.28;this.recoil=0}
@@ -612,7 +640,9 @@ function imbue(shot,e){
  for(let a of game.enemies)if(a!==e&&a.hp>0){
  let r=Math.abs(e.x-a.x);if(r<d){d=r;to=a}
  }
- if(to){addArt('arc',x,y,.21,{x:to.x,y:to.y-to.z*32});to.hit(shot.damage*k.power,false,false,true)}
+ if(to){addArt('arc',x,y,.21,{x:to.x,y:to.y-to.z*32});to.hit(shot.damage*k.power,false,false,true);
+ let next=game.relic('tempest')&&neighbors(to,k.range,[e.id])[0];
+ if(next){addArt('arc',to.x,to.y-to.z*32,.21,{x:next.x,y:next.y-next.z*32});next.hit(shot.damage*k.power,false,false,true)}}
  }else{
  e.venom=Math.max(e.venom||0,shot.damage*k.power);e.poison=game.time+k.time
  }
@@ -665,6 +695,8 @@ this.travel=0;
  let burn=val('fire')/100+game.relic('ember');
  if(burn){a.fire=C.burnTime;a.burn=Math.max(a.burn,n*burn)}
  }
+ let bounce=!radius&&game.relic('split')&&neighbors(e,C.relicRules.split,this.seen)[0];
+ if(bounce){bounce.hit(this.damage*game.relic('split'),false,false,this.pen);burst(bounce.x,bounce.y-30*bounce.z,'#ffe7a8',5)}
  this.seen.push(e.id);if(this.p-->0){this.dead=false;this.target=null;this.arc=0}
  }
 }
@@ -3380,7 +3412,8 @@ function buildSymbols(){
 }
 function emblem(k,x,y,s=1){stamp('ui-'+k,x,y,s)}
 function shortGold(n){return n>999999?Math.floor(n/1000)+'k':n}
-const relicType={fang:'Attack',bell:'Skills',ward:'Defense',heart:'Recovery',seal:'Economy',eye:'Critical',thorn:'Close range',rune:'Bosses',ember:'Burn'};
+const relicType={fang:'Attack',bell:'Skills',ward:'Defense',heart:'Recovery',seal:'Economy',eye:'Critical',thorn:'Close range',rune:'Bosses',ember:'Burn',
+ split:'Ricochet',stand:'Last stand',axe:'Execute',midas:'Fortune',wildfire:'Ember seal',shatter:'Frost seal',tempest:'Storm seal',plague:'Venom seal'};
 // Preview the same slots as WaveManager, without creating live enemies,
 // taking an id, consuming randomness or sounding a captain's horn.
 const dossiers={
@@ -4196,16 +4229,17 @@ class UI{
  if(!game.relics.length){
  stamp('weapon'+game.up.tier,x,top+row*1.75,Math.min(.72,row*.013),-.1);
  type(C.tiers[game.up.tier][0]+'  ·  Tier '+(game.up.tier+1),x,top+row*3.5,16,U.gold,w*.46,'center',true);
- type('First relic after wave 5',x,top+row*4.24,14,U.soft,w*.46)
+ type('First relic after wave '+C.milestones[0],x,top+row*4.24,14,U.soft,w*.46)
  }
  else {
- let h1=(bottom-top)/4;
+ let h1=(bottom-top)/Math.max(4,game.relics.length),tight=h1<52;
  if(game.relics.length<4){let ty=top+(bottom-top+h1*game.relics.length)/2;
  if(game.relics.length===1)stamp('weapon'+game.up.tier,x,ty-h1*.23,Math.min(.44,h1*.007),-.1);
  type(C.tiers[game.up.tier][0]+'   ·   Tier '+(game.up.tier+1),x,ty+(game.relics.length===1?h1*.68:0),16,U.gold,w*.44,'center',true)}
  for(let i=0;i<game.relics.length;i++){
  let [n,ic,,desc]=C.relics[game.relics[i]],y=top+(i+.5)*h1;
  local(w*.48+37,y,Math.min(.84,h1/54));icon(ic,0,0);end();
+ if(tight){type(n,x+14,y,15,U.gold,w*.5-56);continue}
  type(n,x+14,y-h1*.17,15,U.gold,w*.5-56);
  type(desc.replace('|',' '),x+14,y+h1*.2,13,U.text,w*.5-56)
  }}
