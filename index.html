@@ -365,7 +365,7 @@ class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
  tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);game.strikeCd=Math.max(0,(game.strikeCd||0)-dt);
  let on=lastStand();if(on&&!standOn)ui.message('Last Stand   ◆   volleys +'+Math.round(game.relic('stand')*100)+'%');standOn=on}
- hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
+ hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
  constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
@@ -3825,8 +3825,11 @@ class UI{
  let rw=width-b-20*s;
  let hover=this.area(x+5*s,y+5*s,rw,82*s,this.control.help,'next-book');
  if(hover)box(x+5*s,y+5*s,rw,82*s,'#fff2b314',6,U.gold);
- emblem('book',x+20*s,y+75*s,.52*s);
- type(r.list,x+width/2+9*s,y+75*s,14*s,U.soft,width-46*s);
+ // The bottom row recaps the cleared wave for a few seconds, then hands over to the next roster.
+ let q=this.recap,showRecap=q&&this.clock-this.eventAt<4600;
+ emblem(showRecap?'check':'book',x+20*s,y+75*s,.52*s);
+ if(showRecap)type(q.kills+(q.kills===1?' foe':' foes')+' defeated   ·   +'+q.gold+'g   ·   '+(q.taken?'−'+q.taken+' HP':'No damage taken'),x+width/2+9*s,y+75*s,14*s,q.taken?U.text:'#9fe0a0',width-46*s);
+ else type(r.list,x+width/2+9*s,y+75*s,14*s,U.soft,width-46*s);
  return
  }
  let captain=game.enemies.find(captainAlive);
@@ -4209,6 +4212,9 @@ class UI{
  if(!w.rest&&this.callReward){
  this.eventName+='    +'+this.callReward+'g';this.callReward=0
  }
+ // Wave recap: snapshot at wave start, difference at the break. A resumed save mid-break shows no recap.
+ if(!w.rest)this.waveStart={n:w.num,kills:game.stats.kills,earned:game.stats.earned,taken:this.taken||0};
+ else this.recap=this.waveStart?.n===w.num?{kills:game.stats.kills-this.waveStart.kills,gold:game.stats.earned-this.waveStart.earned,taken:Math.round((this.taken||0)-this.waveStart.taken)}:null;
  if(!w.rest&&w.num!==this.tipWave){
  this.tipWave=w.num;this.tipAt=this.clock+1180;this.tipEnd=0;
  this.pendingTip=hintText[w.num]&&!(prefs.tips&(1<<w.num))?hintText[w.num]:null

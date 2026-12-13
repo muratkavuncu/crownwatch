@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Dalga arası özet (Claude)
+
+- [x] Bir dalga bitince mola panelinin alt satırında yaklaşık 4,6 saniye boyunca dalganın özeti görünüyor: kaç düşman öldürüldüğü, ne kadar altın kazanıldığı ve kalenin ne kadar hasar aldığı.
+- [x] Kale hiç hasar almadıysa satırda yeşil renkle "No damage taken" yazıyor. Süre dolunca satır, sıradaki dalganın düşman listesine geri dönüyor.
+- [x] Sıradaki tehdit bilgisi zaten panelin ikinci satırında vardı.
+- [x] Değerler dalga başında alınan bir anlık kayıttan hesaplanıyor. Alınan hasar `Tower.hurt` içinde sayılıyor ve kayda yazılmıyor. Molanın ortasında yüklenen bir kayıtta özet gösterilmiyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] 1. dalga özeti doğru çıktı: 6 düşman, +88 altın. Test için 30 hasar verildi, satırda −30 HP göründü. Süre dolunca satır "7 militia" listesine döndü.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında kontrol edildi. Konsolda hata yok.
+
 ## Dokunarak vuruş (Claude)
 
 - [x] Savaş alanında kalenin sağında bir yere dokununca, dokunulan noktaya en yakın düşmana 3 kat hasarlı tek bir ok atılıyor. Bekleme süresi oyun zamanıyla 12 saniye.
