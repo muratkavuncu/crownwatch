@@ -207,7 +207,7 @@ const CONFIG={
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
-const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0},runs:[]};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0},dmg:{},runs:[]};
 let courtDirty=false;
 try{
  const d=JSON.parse(localStorage.getItem(courtKey));
@@ -222,6 +222,8 @@ try{
  if(Number.isSafeInteger(d?.crowns)&&d.crowns>=0)court.crowns=d.crowns;
  if(Number.isInteger(d?.perks)&&d.perks>=0&&d.perks<512)court.perks=d.perks;
  for(let k in court.rec){let v=d?.rec?.[k];if(Number.isSafeInteger(v)&&v>=0)court.rec[k]=v}
+ // Lifetime damage by source: whole numbers for the known sources only.
+ for(let k of ['arrows','fire','seals','moat','strike','relics']){let v=d?.dmg?.[k];if(Number.isSafeInteger(v)&&v>0)court.dmg[k]=v}
  // Recent campaigns: at most five, each a small record of safe integers.
  if(Array.isArray(d?.runs))court.runs=d.runs.filter(r=>r&&['id','v','s','w','won','r'].every(k=>Number.isSafeInteger(r[k]))&&r.s>=-1&&r.s<4&&r.w>=0).slice(-5);
 }catch{}
@@ -3330,6 +3332,10 @@ function save(){
  let played=Number.isFinite(game.played)?game.played:0,secs=Math.floor(played-(game.timed||0));
  if(secs>0){r.secs+=secs;game.timed=(game.timed||0)+secs}
  if(game.state==='won'&&!game.winCounted){game.winCounted=true;r[game.veteran?'winsV':'winsS']++}
+ // Damage by source joins the lifetime totals once: only the part not added yet.
+ let src=st.src||{},done=game.dmgCounted||(game.dmgCounted={}),dmgAdded=false;
+ for(let k in src){let add=Math.floor(src[k]-(done[k]||0));if(add>0&&Number.isFinite(add)){court.dmg[k]=(court.dmg[k]||0)+add;done[k]=(done[k]||0)+add;dmgAdded=true}}
+ if(dmgAdded)courtDirty=true;
  // A finished campaign enters the recent list once; an Endless loss after a win updates the same entry.
  if(game.state==='won'||game.state==='lost'){
  if(!game.runId)game.runId=Math.max(Date.now(),...court.runs.map(x=>x.id+1));
@@ -3338,7 +3344,7 @@ function save(){
  if(i<0)court.runs=[...court.runs,entry].slice(-5);else court.runs[i]=entry;
  courtDirty=true;storeCourt()
  }
- if(JSON.stringify(r)!==before)courtDirty=true,storeCourt();
+ if(JSON.stringify(r)!==before||courtDirty)courtDirty=true,storeCourt();
  resume=game.state==='lost'?null:JSON.parse(JSON.stringify(game));
  try{localStorage.setItem(key+'veteran',veteranBest);localStorage.setItem(key+'best',best);localStorage.setItem(key,JSON.stringify(resume));localStorage.setItem(key+'mute',+muted)}catch{}
 }
@@ -4214,6 +4220,9 @@ class UI{
  let r=court.rec,rows=[['Best wave · Standard',best||'—'],['Best wave · Veteran',veteranBest||'—'],['Best Endless wave',r.endless||'—'],
  ['Highest hit',r.hit||'—'],['Most relics in one run',r.relics||'—'],['Foes defeated, all runs',r.kills],
  ['Victories · Std / Vet',r.winsS+' / '+r.winsV],['Time played',r.secs<3600?Math.floor(r.secs/60)+' min':Math.floor(r.secs/3600)+' h '+Math.floor(r.secs%3600/60)+' min']];
+ // Lifetime damage: the two largest sources and their share of everything dealt.
+ let dm=Object.entries(court.dmg).sort((p,q)=>q[1]-p[1]),all=dm.reduce((t,e)=>t+e[1],0),share=i=>dm[i]?Math.round(dm[i][1]/all*100)+'%':'—';
+ rows.push(['Top damage'+(dm[0]?' · '+SOURCE_NAMES[dm[0][0]]:''),share(0)],['Second damage'+(dm[1]?' · '+SOURCE_NAMES[dm[1][0]]:''),share(1)]);
  let cols=w<460?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-48)/per);
  rows.forEach(([name,val],i)=>{
  let c=Math.floor(i/per),x=20+c*(cw+12),y=top+(i%per)*rh;

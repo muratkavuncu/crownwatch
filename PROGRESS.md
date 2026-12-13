@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Tüm oyunlarda hasar dağılımı (Claude)
+
+- [x] Her oyunun kaynağa göre hasarı artık Royal court kaydına (`court.dmg`) ekleniyor.
+- [x] Toplamlara yalnızca henüz eklenmemiş kısım ekleniyor (`game.dmgCounted`). Böylece her 3 saniyede bir yapılan kayıtlar ve kaldığı yerden devam edilen oyunlar aynı hasarı iki kez saymıyor.
+- [x] Kayıt yüklenirken yalnızca bilinen kaynak adları ve geçerli tam sayılar kabul ediliyor.
+- [x] Records sekmesine iki satır eklendi: "Top damage · Arrows 60%" ve "Second damage · Seal powers 24%". Bu satırlar tüm oyunlardaki payları gösteriyor. Veri yoksa "—" görünüyor.
+- [x] "Erase progress" bu verileri de siliyor, çünkü Royal court kaydının bir parçası.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Yerel sunucuda (http) kısa bir oyun oynatıldı. `save()` üç kez çağrıldı; toplamlar aynı kaldı (oklar 203, ateş 12).
+- [x] Sayfa yeniden yüklendiğinde toplamlar geri geldi.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında 10 satırlık Records sayfası sığdı. Konsolda hata yok.
+- [x] Testten sonra deneme kayıtları silindi.
+
 ## Savaş süresi (Claude)
 
 - [x] Yapılacaklar listesi bittiği için üç yeni madde eklendi:
