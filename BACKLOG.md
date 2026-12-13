@@ -34,7 +34,7 @@ Work loop rules:
 - [x] (11d990b) Erase progress (placed in Records, Settings is full): a two-step "Erase all progress" (tap, then confirm within 4 s) that clears the run, best waves, court and records. Useful for handing the phone to a friend for a fresh start.
 - [x] (54f1a38) Boss intro card: when a boss wave starts, show its name and one-line weakness for 2 s (e.g. "Ogre Warlord · slow, hits the wall hard: buy Stone walls"), so the hardest waves teach instead of just punishing.
 - [x] (already in place: background() on visibilitychange/pagehide) Auto-pause when the tab or app goes to the background mid-wave (visibilitychange), so a phone call or app switch never costs the keep.
-- [ ] Wave preview on the break banner: small enemy icons with counts for the next wave, instead of text only, so players can plan Frost/Rally at a glance.
+- [x] (a0dc38f) Wave preview on the break banner: small enemy icons with counts for the next wave, instead of text only, so players can plan Frost/Rally at a glance.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
