@@ -10,7 +10,6 @@ Work loop rules:
 ## Up next
 - [x] (c0c51aa) Relic feedback: give each new relic a visible moment when it fires. Ideas: a short white slash on Headsman's Axe kills, a gold sparkle and coin jingle on Midas drops, a red "Last Stand" pulse on the keep while it is active, and a bright trail on the Split Fletching bounce.
 - [x] (8913e8d) First-run hints (most existed already; added the Upgrades pulse and an Aim hint): in the first campaign only, pulse the Upgrades button the first time gold covers an upgrade. Explain the Aim button once, at wave 3. Explain Rally and Frost Bell once, at the first wave where an archer or wolf appears. All hints skippable, shown once, stored in prefs.
-- [ ] Ogre wall (wave 10): the seeded bot dies at wave 10 in about 80% of Standard runs. Look at the difficulty curve over waves 6–10 (enemy HP vs expected DPS) and smooth the spike without making waves 11–30 easier. Verify with the bot sim across 10 seeds.
 - [ ] Tap-to-strike: tapping the battlefield fires a single empowered bolt at the tapped enemy (e.g. 3× damage) on a 12 s cooldown, with a cooldown ring at the touch point. This adds agency between ability casts.
 - [ ] Wave-clear recap: on the break screen, show a 1-line summary (kills, gold, damage taken) and the next wave's threat, so breaks feel like a beat rather than dead time.
 - [ ] Sound polish for new features: relic pick sting variants, Aim toggle click, Midas jingle, execute chop (all synthesized through the existing `compose()`/`voice()`).
@@ -19,7 +18,12 @@ Work loop rules:
 - [ ] Mobile performance: measure frame time with many enemies at 3×. Cap particles and trail points adaptively if frames exceed 16 ms.
 
 ## Parked
-(none yet)
+- Ogre wall (wave 10), 13 Dec 2026, Claude:
+  - The old bot never cast abilities, because `game.cast` refuses while paused. The fixed bot is in `qa/botsim.js` (local only, since `qa/` is excluded from git).
+  - With abilities, Standard is healthy: 7/10 wins, average wave 27.8, only 1/10 dies at wave 10.
+  - Veteran still dies at wave 10 in 8/10 runs. Ogre −15% HP or −20% damage only moves that to 6/10, and changing the charge speed does nothing.
+  - Veteran is the intended hard mode, and the bot's naive buying is the likely limit there. Retuning Codex's balance from this bot would be guesswork, so balance is unchanged.
+  - Revisit with real Veteran play feedback, or with a smarter bot that saves for tiers and buys armor before boss waves.
 
 ## Done
 - [x] Relic drafts every 5 waves, plus 8 mechanic and seal-synergy relics (0b3f9eb)
