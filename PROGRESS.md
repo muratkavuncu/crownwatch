@@ -1,5 +1,16 @@
 # Crownwatch
 
+## İlk oyun ipuçları (Claude)
+
+- [x] Oyuncu geliştirme panelini hiç açmadıysa ve bir geliştirmeye parası yetiyorsa, Upgrades butonunun çevresinde altın bir nabız atıyor. Panel bir kez açılınca nabız bir daha görünmüyor. Bu bilgi ayarlarda saklanıyor.
+- [x] Var olan tek seferlik ipucu sistemine 6. dalga için yeni bir satır eklendi: "Use Aim to fire at the strongest or the fastest foes first." Aim butonu yeni olduğu için daha önce oynamış oyuncular da bu ipucunu bir kez görecek.
+- [x] Rally (2. dalga), Frost Bell (3. dalga), keşif (4. dalga) ve kademe karşılaştırması (5. dalga) ipuçları zaten vardı, onlara dokunulmadı.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Nabız göründü. Panel açılınca ayar biti işaretlendi ve nabız kayboldu. 6. dalgada Aim ipucu çıktı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında kontrol edildi. Konsolda hata yok.
+
 ## Kalıntı geri bildirimi (Claude)
 
 - [x] Headsman's Axe bir düşmanı bitirdiğinde ekranda beyaz-kırmızı bir kılıç izi beliriyor.
