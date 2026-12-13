@@ -1,5 +1,17 @@
 # Crownwatch
 
+## 1/2/3 tuşlarıyla oyun hızı (Claude)
+
+- [x] Klavyede üst sıradaki ve sayısal tuş takımındaki 1, 2 ve 3 tuşları oyun hızını doğrudan 1×, 2× ve 3× yapıyor.
+- [x] Seçilen hız, hız butonundaki gibi ayarlara kaydediliyor.
+- [x] Tuşlar yalnızca oyun sırasında çalışıyor. Royal court veya Ayarlar açıkken etkisi yok.
+- [x] Klavye yardımına (? / H) "1 / 2 / 3 · Game speed" satırı eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Tuşlar 3, Numpad 2, 1, 3 sırasıyla basıldı. Hız 3 → 2 → 1 → 3 oldu, kayıtlı ayar 3 kaldı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında dokuz satırlık klavye yardımı ekrana sığdı. Konsolda hata yok.
+
 ## Oyun içinde yeni rekor (Claude)
 
 - [x] Yapılacaklar listesi bittiği için üç yeni madde eklendi:

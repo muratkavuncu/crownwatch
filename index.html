@@ -4747,7 +4747,7 @@ class UI{
  // Desktop shortcut sheet, opened with ? or H; any key or click closes it.
  keyHelp(){
  const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
- ['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
+ ['1 / 2 / 3','Game speed'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
  let rh=compact?26:38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
  box(0,0,W,H,'#050b14b0');box(x,y,w,h,U.deep,10,U.gold,2);
  type('Keyboard',W/2,y+(compact?20:28),compact?17:24,U.gold,w-30);
@@ -4810,6 +4810,7 @@ window.onkeydown=e=>{
  let note=f?strike(f.x,f.y-30*f.z):game.wave.rest?'Strike waits for the next wave':'No foe in sight';
  if(note)ui.message(note,true);else if(!(prefs.tips&(1<<24))){prefs.tips|=1<<24;storePrefs()}
  ui.draw();return}
+ if(/^(Digit|Numpad)[123]$/.test(e.code)&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&ui.hall<0&&!ui.settings){ui.control.speed[+e.code.slice(-1)-1]();ui.draw();return}
  if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}
