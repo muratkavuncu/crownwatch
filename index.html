@@ -24,6 +24,95 @@ canvas{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%
 </main>
 <script>
 "use strict";
+// ================= ANIMATION TUNING =================
+// Every animation timing and strength lives here. Change freely.
+// Times are milliseconds unless the name says otherwise.
+const MAX_FRAME_MS=200;      // longest real frame counted (after a tab switch or stall)
+const SLOW_MO_SCALE=.25;     // S key: debug slow motion multiplier
+// Step 2 · easing
+const TEXT_RISE_PX=60;          // floating text (gold, damage, skill names) rises this far, ease-out
+const TEXT_POP_IN_MS=220;       // floating text scales in with ease-out-back over this time
+const TEXT_POP_OVERSHOOT=1.8;   // ease-out-back overshoot strength (0 = none)
+const ENEMY_WALK_BOB_PX=3;      // vertical bounce per stride while walking (was 2)
+const ENEMY_IDLE_BOB_PX=1.6;    // breathing bob while standing at the gate
+const ENEMY_IDLE_BOB_HZ=1.1;    // breathing speed, cycles per second
+const ENEMY_STOP_SETTLE_MS=280; // squash that eases out when an enemy stops at the gate
+const ENEMY_STOP_SQUASH=.09;    // squash amount at the moment it stops (0.09 = 9% shorter)
+const WEAPON_RECOIL_MS=240;     // full weapon kick-and-return time per shot (was 200)
+const WEAPON_KICK_SHARE=.16;    // share of that time spent snapping back; the rest eases forward
+const WEAPON_RETURN_OVERSHOOT=1.6; // ease-out-back overshoot when the weapon returns
+const TOWER_RECOIL_SQUASH=.012; // tower squash per shot (0.012 = 1.2% shorter)
+// Step 3 · hit feedback (direct hits from the tower)
+const HIT_FLASH_MS=80;          // white flash on the enemy
+const KNOCKBACK_PX=15;          // visual push away from the tower (gameplay position is unchanged)
+const KNOCKBACK_MS=150;         // ease-out push time
+const KNOCKBACK_RETURN_MS=180;  // time to slide back to the true position
+const KNOCKBACK_BOSS_SCALE=.35; // bosses are pushed this fraction of KNOCKBACK_PX
+const HIT_SQUASH=.16;           // squash-then-stretch strength (0.16 = 16% wider, then taller)
+const HIT_SQUASH_MS=170;        // squash-and-stretch duration
+const HIT_SPARK_COUNT=8;        // orange sparks per hit
+const HIT_SPARK_MS=400;         // spark fade-out time
+const HIT_SPARK_SPEED=230;      // spark launch speed, px per second
+const HIT_SPARK_COLOR='#ff8124';
+const HIT_SPARK_SIZE=1.5;       // spark size multiplier
+const HIT_SHAKE_MS=100;         // light camera shake per hit
+const HIT_SHAKE_PX=3;           // shake strength
+const HIT_STOP_MS=60;           // brief freeze on hit
+const HIT_STOP_COOLDOWN_MS=350; // minimum gap between freezes, so rapid fire does not stutter
+const DMG_TEXT_COLOR='#ff4436'; // floating damage number
+const DMG_CRIT_COLOR='#ffde42'; // critical hit number
+const DMG_TEXT_SIZE=20;
+const DMG_CRIT_SIZE=27;
+const DMG_TEXT_RISE_PX=40;
+const DMG_TEXT_START_PX=22;     // number starts this far above the health bar
+const DMG_TEXT_MS=800;          // rise and fade time
+const DMG_MERGE_MS=300;         // hits on the same enemy within this time add into one number
+// Step 4 · death
+const DEATH_MS=300;             // scale-up-and-fade time
+const DEATH_SCALE_UP=.35;       // grows by this much while fading (0.35 = 135%)
+const DEATH_BURST_COUNT=14;     // particles in the death burst
+const DEATH_BURST_MS=500;       // burst particle fade-out time
+const DEATH_BURST_SPEED=260;    // burst launch speed, px per second
+const DEATH_BURST_COLOR='#ffca47';
+// Step 5 · projectiles
+const ARROW_ARC_RATIO=.13;      // arrow arc height as a share of flight distance (tiers I–III)
+const ENEMY_ARROW_ARC_RATIO=.1; // same for enemy archers
+const ARROW_TRAIL_POINTS=8;     // trail length in simulation steps (60 per second)
+const ARROW_TRAIL_WIDTH=4;      // trail width at the arrow
+const ARROW_TRAIL_ALPHA=.55;    // trail opacity at the arrow; fades to 0 at the tail
+const ARROW_TRAIL_COLOR='#fff3d6';
+const ENEMY_TRAIL_COLOR='#ffc8a0';
+// Step 6 · UI and economy
+const COIN_COUNT=3;             // coins flying to the gold counter per kill
+const COIN_FLY_MS=760;          // flight time of one coin
+const COIN_STAGGER_MS=90;       // delay between coins from the same kill
+const COIN_ARC_PX=94;           // how high the coins arc on the way
+const GOLD_COUNT_MS=450;        // counter counts up to the new total over this time (spending snaps instantly)
+const GOLD_BUMP=.18;            // counter text grows by this much while counting
+const TOWER_BOUNCE_MS=520;      // squash-and-bounce after buying an upgrade
+const TOWER_BOUNCE_SQUASH=.07;  // bounce strength (0.07 = 7%)
+const WAVE_BANNER_IN_MS=420;    // wave start banner slides in with ease-out-back
+const WAVE_BANNER_HOLD_MS=900;  // stays on screen
+const WAVE_BANNER_OUT_MS=320;   // slides out with ease-in
+const WAVE_BANNER_SLIDE=.65;    // slide distance as a share of screen width
+// Step 7 · sprite sheets. Add an entry to replace a drawn unit with a sheet; see assets/README.md.
+// Missing or broken images fall back to the drawn units.
+const SPRITE_SHEETS={
+ // militia:{src:'assets/sprites/militia.png',frameW:64,frameH:64,scale:1.5,anchorX:.5,anchorY:.95,faceRight:true,
+ //  walk:{row:0,frames:8,fps:10},attack:{row:1,frames:6},death:{row:2,frames:6},idle:{row:3,frames:4,fps:6}},
+};
+// Step 8 · sound files. Put a path to use a file; leave '' to keep the built-in synthesized sound.
+const SFX_FILES={hit:'',coin:'',death:'',upgrade:''}; // e.g. hit:'assets/sfx/arrow-hit.mp3'
+const SFX_VOLUME={hit:.8,coin:.7,death:.8,upgrade:.9};
+const MUTE_KEY='KeyM';          // keyboard mute toggle (the speaker button also works)
+// ====================================================
+// Easing helpers. t runs 0..1.
+const easeOutCubic=t=>1-(1-Math.min(1,Math.max(0,t)))**3;
+const easeInCubic=t=>Math.min(1,Math.max(0,t))**3;
+const easeOutBack=(t,s=1.70158)=>{t=Math.min(1,Math.max(0,t))-1;return 1+(s+1)*t**3+s*t**2};
+// Effects draw from their own random stream so they never change gameplay rolls.
+let vseed=1;const vrand=()=>(vseed=(vseed*16807)%2147483647)/2147483647;
+// ====================================================
 const CONFIG={
  honorKills:100,regalia:[
  ['Royal Red','',['#fd9250','#c42637','#4f1120']],['Sea Glass','Clear wave 5',['#56fff3','#007c8b','#003d63']],['Night Orchid','Slay the Dragon',['#ff97f7','#aa36be','#420572']],
@@ -301,12 +390,12 @@ class Game{
  this.enemies=this.enemies.filter(e=>e.hp>0);this.shots=this.shots.filter(s=>!s.dead)
  }
 }
-let last=0,acc=0,speed=1,paused=false,clock=0;
+let last=0,acc=0,speed=1,paused=false,clock=0,slowMo=false;
 function frame(now){
- let dt=Math.min(.2,(now-last)/1000);last=now;
+ let dt=Math.min(MAX_FRAME_MS,now-last)/1000;last=now;
  sound.update();
  if(portrait||document.hidden){requestAnimationFrame(frame);return}
- if(!paused&&!ui.settings&&!ui.sheet&&!ui.help){let step=dt*(game.state==='playing'?speed:1);clock+=step;acc+=step;
+ if(!paused&&!ui.settings&&!ui.sheet&&!ui.help&&now>=hitStopUntil){let step=dt*(game.state==='playing'?speed:1)*(slowMo?SLOW_MO_SCALE:1);clock+=step;acc+=step;
  while(acc>=C.dt){if(game.state==='playing')game.tick(C.dt);let live=0;for(let f of fx){f.tick(C.dt);if(f.life>0)fx[live++]=f}fx.length=live;shake*=.86;acc-=C.dt}}
  if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen)ui.draw();requestAnimationFrame(frame)
 }
@@ -333,15 +422,17 @@ function orders(){
  if(a.cover&&a.kind==='archer'&&a.walking)a.haste=Math.max(a.haste,t.escort)
  }
 }
+function enemyProfile(kind,n,id){
+ let [hp,v,d,delay,r,a,g,z]=C.enemies[kind],w=n-1;
+ let e={kind,id,x:C.spawn,y:C.ground,z,v:v*(1+C.speedGrowth*w),d:d*C.attackGrowth**w,delay,r,a,g,
+ max:hp*C.healthGrowth**w*(C.bosses.includes(kind)?1:C.lateGrowth**clamp(w+1-C.lateStart,0,C.last-C.lateStart)),cd:.45,fire:0,burn:0,flash:0,walking:true};
+ if(C.assault.waves.includes(n)){e.max*=C.assault.health;e.v*=C.assault.speed}
+ if(game.veteran){e.max*=C.veteran.health;e.d*=C.veteran.damage}
+ e.hp=e.max;e.boss=C.bosses.includes(kind)
+;return e
+}
 class Enemy{
- constructor(kind){
- let [hp,v,d,delay,r,a,g,z]=C.enemies[kind],w=game.wave.num-1;
- Object.assign(this,{kind,id:++game.id,x:C.spawn,y:C.ground,z,v:v*(1+C.speedGrowth*w),d:d*C.attackGrowth**w,delay,r,a,g,
- max:hp*C.healthGrowth**w*(C.bosses.includes(kind)?1:C.lateGrowth**clamp(w+1-C.lateStart,0,C.last-C.lateStart)),cd:.45,fire:0,burn:0,flash:0,walking:true});
- if(C.assault.waves.includes(game.wave.num)){this.max*=C.assault.health;this.v*=C.assault.speed}
- if(game.veteran){this.max*=C.veteran.health;this.d*=C.veteran.damage}
- this.hp=this.max;this.boss=C.bosses.includes(kind)
- }
+ constructor(kind){Object.assign(this,enemyProfile(kind,game.wave.num,++game.id))}
  tick(dt){
  if(this.hp<=0)return;
  this.flash-=dt;
@@ -387,8 +478,8 @@ class Enemy{
  if(dot&&this.hp>0&&(!this.nextTickLabel||game.time>=this.nextTickLabel)){
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
- if(!dot){sound.play('hit',this.kind);this.flash=.1;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
- damageLabel(this,n,crit);burst(this.x,this.y-25*this.z,'#ffe284',5);if(this.boss)shake=4}
+ if(!dot){sound.play('hit',this.kind);this.flash=HIT_FLASH_MS/1000;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
+ damageLabel(this,n,crit);hitFx(this);if(this.boss)shake=4}
  if(this.hp<=0){let g=Math.round(this.g*val('bounty')/100*(1+game.relic('seal')));game.earn(g);game.stats.kills++;track('kill');
  if(game.stats.kills===C.honorKills)heraldry(4);
  if(this.kind==='dragon')heraldry(2);
@@ -404,12 +495,12 @@ function officer(n){
 function eliteType(n){
  return game.oath&&n>=C.ranks.first&&n%5!==0?(n%2?'swift':'iron'):''
 }
-function promote(unit,n,left,total){
+function promote(unit,n,left,total,announce=true){
  let special=officer(n),r=C.ranks;
  if(special&&left===Math.ceil(total*C.bossPosition)){
  unit.rank='captain';unit.title=special[1];unit.z*=r.scale;
  unit.hp=unit.max*=special[2]*(1+r.captainHP*clamp((n-r.captainRamp)/r.captainSpan));unit.d*=r.attack;unit.g*=r.reward;
- sound.play('horn')
+ if(announce)sound.play('horn')
  }else if(onlyElite(n,left,total)){
  unit.rank=eliteType(n);unit.z*=r.eliteSize;unit.g*=r.eliteGold;
  unit.hp=unit.max*=1+clamp((n-r.eliteRamp)/r.eliteSpan)*(game.veteran?r.veteranHP:r.lateHP);
@@ -438,8 +529,9 @@ function unitAt(n,total,left,roster){
  if(n%10===0&&left===Math.ceil(total*C.bossPosition))return C.bosses[(n/10-1)%C.bosses.length];
  return roster[(total-left+n)%roster.length]
 }
+function waveSize(n){return Math.floor(C.count+n*C.countGrowth)}
 function scouts(n){
- let roster=rosterFor(n),total=Math.floor(C.count+n*C.countGrowth),counts={};
+ let roster=rosterFor(n),total=waveSize(n),counts={};
  for(let left=total;left;left--){
  let k=unitAt(n,total,left,roster);counts[k]=(counts[k]||0)+1
  }
@@ -447,7 +539,7 @@ function scouts(n){
 }
 class WaveManager{
  constructor(){this.num=0;this.rest=0;this.left=0;this.timer=0;this.endless=false;this.begin()}
- begin(){this.num++;this.left=Math.floor(C.count+this.num*C.countGrowth);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num)}
+ begin(){this.num++;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num)}
  skip(){if(this.rest){game.earn(Math.ceil(this.rest*C.bonus));this.begin();sound.play('horn');save()}}
  tick(dt){
  if(this.rest){this.rest-=dt;if(this.rest<=0){this.begin();sound.play('horn')}return}
@@ -465,19 +557,20 @@ class WaveManager{
  }}
 }
 function val(k,extra=0){let a=C.upgrades[k];return a[5]+a[6]*(game.up.level[k]+extra)+benefit(k)}
+function weaponPoints(level){return catalogue[0].reduce((n,k)=>n+level[k],0)}
 class UpgradeSystem{
  constructor(){this.level=Object.fromEntries(Object.keys(C.upgrades).map(k=>[k,0]));this.tier=0}
- get points(){return Object.keys(this.level).reduce((s,k)=>s+(C.upgrades[k][1]?0:this.level[k]),0)}
+ get points(){return weaponPoints(this.level)}
  cost(k){if(k==='tier')return C.tiers[this.tier+1]?.[2]??Infinity;
  let a=C.upgrades[k];return this.level[k]>=a[4]?Infinity:Math.round(a[2]*a[3]**this.level[k])}
  can(k){return game.gold>=this.cost(k)&&(k!=='tier'||this.points>=C.tiers[this.tier+1][1])&&(k!=='fire'||this.tier>=C.fireTier)}
- buy(k){if(!this.can(k))return;game.gold-=this.cost(k);
+ buy(k){if(!this.can(k))return;game.gold-=this.cost(k);towerBounceAt=performance.now();ui.wake?.(towerBounceAt+TOWER_BOUNCE_MS);
  track('buy');if(k==='tier'){this.tier++;track('tier');if(this.tier===C.tiers.length-1)heraldry(5);burst(165,260,'#ffca47',35);sound.play('forge',this.tier)}
  else{this.level[k]++;if(k==='hp')game.tower.hp+=C.upgrades.hp[6];sound.play('buy')}save()}
 }
 class Weapon{
  constructor(){this.cd=0;this.angle=.28;this.recoil=0}
- tick(dt){this.cd-=dt;this.recoil=Math.max(0,this.recoil-dt*5);
+ tick(dt){this.cd-=dt;this.recoil=Math.max(0,this.recoil-dt*1000/WEAPON_RECOIL_MS);
  let targets=game.enemies.filter(e=>e.hp>0&&e.x-C.wall<=val('range')).sort((a,b)=>(a.x-a.r)-(b.x-b.r));
  if(!targets.length)return;
  this.angle=Math.atan2(targets[0].y-26*targets[0].z-266,targets[0].x-156);
@@ -525,7 +618,9 @@ class Projectile{
  this.hostile=!!from;this.t=from?(from.kind==='dragon'?3:-1):game.up.tier;
  this.x=from?from.x:this.t===3?102:156;this.y=from?from.y-26*from.z:this.t===3?249:266;this.target=target?.id;
  this.crit=!from&&Math.random()*100<val('crit')+100*game.relic('eye');this.damage=from?from.d:val('power')*C.tiers[this.t][3]*(this.crit?val('boost')/100:1);
- this.p=from?0:val('pierce');this.pen=this.p>0;this.seen=[];this.arc=(this.t===3?105:12)+i*14;this.path=[];this.travel=0;
+ this.p=from?0:val('pierce');this.pen=this.p>0;this.seen=[];this.arc=(this.t===3?105:12)+i*14;this.path=[];
+ if(this.t<3){let tx=from?C.wall:target?.x;if(tx!==undefined)this.arc=Math.max(this.arc,Math.abs(tx-this.x)*(from?ENEMY_ARROW_ARC_RATIO:ARROW_ARC_RATIO))}
+this.travel=0;
  if(!from)launchArt(this,target)
  }
  tick(dt){
@@ -534,7 +629,7 @@ class Projectile{
  if(!e){this.dead=true;return}this.target=e.id}
  let dx=(e?e.x:205)-this.x,dy=(e?e.y-e.z*26:400)-this.y,d=Math.hypot(dx,dy),step=dt*(this.hostile?C.enemyShot:C.tiers[this.t][5]);
  this.travel+=step;this.offset=-this.arc*Math.sin(Math.PI*this.travel/(this.travel+d));this.angle=Math.atan2(dy,dx);
- this.path.push([this.x,this.y+this.offset]);if(this.path.length>7)this.path.shift();
+ this.path.push([this.x,this.y+this.offset]);if(this.path.length>ARROW_TRAIL_POINTS)this.path.shift();
  if(d>step){this.x+=dx*step/d;this.y+=dy*step/d;return}
  this.dead=true;
  if(!e){game.tower.hurt(this.damage,this.t===3?'dragon':'archer');return}
@@ -929,7 +1024,7 @@ function scenery(menu){
  ctx.globalAlpha=1
  }
  for(let i=0;i<7;i++)stamp('bird'+(Math.floor(clock*9+i)%4),1510-(clock*30+i*22)%1810,183+Math.abs(i-3)*9+sin(i+clock)*5,.5+rand(i)*.32);
- let biome=menu?0:province(game.wave.num);
+ let biome=province((menu?menuRun():game).wave.num);
  if(!biome)put('hills',-50+d*15,125);
  else {let p=earth[biome];box(0,208,1440,294,grad(208,262,p[1]+'00',p[1]+'ad',p[2]))}
  if(biome)provinceLayer(biome,d);else {put('woods',-80+d*29,300);stamp('oak0',309+23*d,438,.67);stamp('oak1',1415+28*d,377,1.13);stamp('oak0',1317+d*29,455,.62);put('lane',-22+d*4,445)}
@@ -945,7 +1040,7 @@ function scenery(menu){
  end()
 }
 function weather(menu){
- let biome=menu?0:province(game.wave.num);
+ let biome=province((menu?menuRun():game).wave.num);
  if(biome===2||biome===1){
  for(let j=0;j<48;j++){
  let snow=biome===2,z=.7+rand(9+j)*1.9,x=(1550+rand(j)*1540-(clock*z*(snow?19:92))%1550)%1550,y=snow?(rand(j+7)*552+clock*z*47)%553:480+49*sin(j+clock);
@@ -1241,8 +1336,8 @@ function strongholdArt(){
  label(stageMark[t],0,-1,25,'#fff2bb')
  })
 }
-function gateDetails(t,portrait=false){
- let {hp,armor,regen}=game.up.level;
+function gateDetails(t,portrait=false,level=game.up.level){
+ let {hp,armor,regen}=level;
  if(hp)stamp('portcullis',128,494);
  if(armor){
  let rank=armor>=6?2:armor>=3?1:0;
@@ -1258,12 +1353,12 @@ function drawCarriage(t){
  stamp('carriage'+t,roof[t].x,242);
  if(t===4)for(let x of [39,217])stamp('spireJewel',x,277)
 }
-function stronghold(t){
+function stronghold(t,level){
  put(livery('keepStage'+t,1),0,201);
- gateDetails(t);
+ gateDetails(t,false,level);
  // Five inlaid stones fill as the next weapon tier is earned.
  let prev=C.tiers[t][1],next=C.tiers[t+1]?.[1];
- let point=next?clamp((game.up.points-prev)/(next-prev)):1;
+ let point=next?clamp((weaponPoints(level)-prev)/(next-prev)):1;
  for(let i=-2;i<=2;i++){
  let x=128+i*29,y=301,fill=clamp(point*5-i-2);
  jewel(x,y,8,midnight);jewel(x,y,5.7,'#73536a');
@@ -1274,15 +1369,19 @@ function stronghold(t){
  if(t===4){light('aura',x,264,1.07,.67+.13*sin(clock*3));light('aura',x,455,.79,.63)}
  }
 }
+function menuRun(){return resume&&!ui.confirm?resume:game}
 function fortress(menu){
- if(menu)local(4,-29,1.51);else local(0,0);
- let t=game.up.tier;
+ const up=menu?menuRun().up:game.up,t=up.tier;
+ if(menu)local(4,t>=2?2:-29,t>=2?1.44:1.51);else{local(0,0);let k=reduced()?0:Math.max(0,weaponKick(game.tower.weapon.recoil)),q=(performance.now()-towerBounceAt)/TOWER_BOUNCE_MS;
+ // Upgrade bounce: squash, stretch, settle.
+ let b=reduced()||q>=1?0:TOWER_BOUNCE_SQUASH*(1-q)*cos(q*TAU*1.25);
+ ctx.translate(133,540);ctx.scale(1+k*TOWER_RECOIL_SQUASH*.5+b*.5,1-k*TOWER_RECOIL_SQUASH-b);ctx.translate(-133,-540)}
  stamp('shadow',133,540,2.94,0,.9,1.68);
  put('mast',8,menu?120:108);put(livery('flag'+Math.floor(clock*10)%8,0),25,menu?131:119,t===4?37:t===2?62:76,t===4?34:43);
  put(livery('tower',1),0,262);
  let night=lighting()[1],hp=game.tower.hp/val('hp');
  if(night){ctx.globalAlpha=night;put('lit',0,262);ctx.globalAlpha=1;for(let x of [82,173])light('heat',x,389,1.2,night*.8)}
- stronghold(t);
+ stronghold(t,up.level);
  if(hp<.72)put('crack0',0,262);
  if(hp<.42)put('crack1',0,262);
  drawWeapon(t,menu);
@@ -1291,7 +1390,7 @@ function fortress(menu){
  for(let x of [78,178]){stamp('sconce',x,472);fireAt(x,460,.79)}
  if(hp<.55)fireAt(205,359,1.46,true);
  if(hp<.28){fireAt(46,363,2,true);fireAt(155,494,1,true)}
- if(val('moat'))stamp('spikes',263,525);
+ if(up.level.moat)stamp('spikes',263,525);
  if(game.active('rally'))light('shine',152,252,1.82,.54);
  if(!menu&&ui.reveal&&!ui.sheet){
  if(ui.reveal<0)ui.reveal=ui.clock;
@@ -1495,9 +1594,14 @@ function weaponBody(t,recoil,time,preview=false){
 }
 // Art coordinates are independent of the original flight and collision data.
 function roofAngle(t,w){return t===3?0:clamp((w.angle-.19)*.58+.08,-.08,roof[t].tilt)}
+// 1 right after a shot, 0 at rest. Snap back fast, then ease forward with a small overshoot.
+function weaponKick(r){
+ let u=1-r;
+ return u<WEAPON_KICK_SHARE?easeOutCubic(u/WEAPON_KICK_SHARE):1-easeOutBack((u-WEAPON_KICK_SHARE)/(1-WEAPON_KICK_SHARE),WEAPON_RETURN_OVERSHOOT)
+}
 function drawWeapon(t,menu){
  let w=game.tower.weapon,p=roof[t],time=reduced()?0:clock;
- let recoil=menu||reduced()?0:w.recoil,draw=sin(recoil*PI),angle=menu?(t===3?0:-.07):roofAngle(t,w);
+ let recoil=menu||reduced()?0:w.recoil,draw=weaponKick(recoil),angle=menu?(t===3?0:-.07):roofAngle(t,w);
  let px=p.x,py=p.y;
  stamp('haloDeck'+t,px,py,1,0,.96);
  drawCarriage(t);
@@ -1646,7 +1750,7 @@ function unitParts(k){
  })
 }
 function pose(e,frame,attack){
- let k=e.kind,z=e.z,step=sin(frame*PI/4),sway=attack?0:step,bob=Math.abs(sway)*2;
+ let k=e.kind,z=e.z,step=sin(frame*PI/4),sway=attack?0:step,bob=Math.abs(sway)*ENEMY_WALK_BOB_PX;
  let strike=attack?[-.18,-.55,-.65,-.28,.7,1,.52,.16][frame]:0;
  function limb(n,x,y,r=0,a=1,b=a){stamp(k+n,x*z,y*z,a,r,1,b)}
  if(k==='dragon'){
@@ -1672,6 +1776,26 @@ function pose(e,frame,attack){
  limb('head',-3-strike*6,y-20,step*.04-strike*.12,k==='ogre'?1.05:.87);
  limb('arm',-6-strike*7,y+8,(k==='ogre'?-.44:0)-.16*sway-strike*.91,ride?.8:1)
 }
+const sheets={};
+for(const [k,d] of Object.entries(SPRITE_SHEETS)){
+ const img=new Image();
+ img.onload=()=>{sheets[k]={...d,img}};
+ img.onerror=()=>console.warn('Crownwatch: sprite sheet not found, using drawn unit:',d.src);
+ img.src=d.src
+}
+// Draw from a sprite sheet when one is loaded for this unit, else the drawn pose.
+function body(e,frame,attack,fall){
+ const d=sheets[e.kind];
+ if(!d){pose(e,frame,attack);return}
+ let a=fall&&d.death?d.death:attack&&d.attack?d.attack:!e.walking&&d.idle?d.idle:d.walk,f;
+ if(fall&&d.death)f=Math.min(a.frames-1,Math.floor(fall*a.frames));
+ else if(attack&&d.attack)f=clamp(Math.floor((.58-e.cd)/.58*a.frames),0,a.frames-1);
+ else f=Math.floor(clock*(a.fps||10)+e.id)%a.frames;
+ const s=(d.scale||1)*e.z,w=d.frameW*s,h=d.frameH*s;
+ ctx.save();if(d.faceRight!==false)ctx.scale(-1,1);
+ ctx.drawImage(d.img,f*d.frameW,(a.row||0)*d.frameH,d.frameW,d.frameH,-w*(d.anchorX??.5),-h*(d.anchorY??.95),w,h);
+ ctx.restore()
+}
 function drawEnemy(e,fall=0){
  let k=e.kind,z=e.z,b=e.boss;
  unitParts(k);
@@ -1679,19 +1803,22 @@ function drawEnemy(e,fall=0){
  if(!e.walking&&!attack&&k!=='dragon')frame=0;
  if(k==='dragon'&&attack)fireAt(e.x-208,e.y-80,1.5);
  stamp('shadow',e.x+5,542,z*(k==='ram'?1.05:.78),0,(1-fall)*(k==='dragon'?.55:1),z*.76);
- local(e.x,e.y,1,fall*1.56);ctx.globalAlpha=1-fall;
+ local(e.x,e.y);
+ if(fall){let g=1+DEATH_SCALE_UP*easeOutCubic(fall),c=-30*z;ctx.translate(0,c);ctx.scale(g,g);ctx.translate(0,-c)}
+ ctx.globalAlpha=1-fall;
+ if(!fall&&!reduced())settle(e,attack);
  if(e.rank)badge(e);
  if(!fall&&e.cover){light('aura',-18*e.z,-30*e.z,.6,.55);stroke('M-31 -61 Q-56 -34 -30 -7','#83edff',3)}
  if(!fall&&e.haste>1){
  let j=sin(clock*9)*4;line('#ffcf6299',3,22+j,-13,49+j,-13);line('#ffe690b9',2,35-j,-25,68-j,-25)
  }
- if(e.flash>.02&&!fall&&!reduced()){
+ if(e.flash>0&&!fall&&!reduced()){
  // A source-atop mask tints only the assembled unit, including translucent edges.
  let old=ctx,m=flashLayer??=document.createElement('canvas');
  if(!m.width||m.width!==620)m.width=m.height=620;
  ctx=m.getContext('2d');ctx.setTransform(1,0,0,1,305,462);ctx.clearRect(-305,-462,620,620);
- pose(e,frame,attack);ctx.globalCompositeOperation='source-atop';box(-305,-462,620,620,'#fffefaee');ctx.globalCompositeOperation='source-over';ctx=old;ctx.drawImage(m,-305,-462)
- }else pose(e,frame,attack);
+ body(e,frame,attack,fall);ctx.globalCompositeOperation='source-atop';box(-305,-462,620,620,'#fffefaee');ctx.globalCompositeOperation='source-over';ctx=old;ctx.drawImage(m,-305,-462)
+ }else body(e,frame,attack,fall);
  if(e.fire>0||e.emberEnd>game.time)fireAt(3,-17*z,z);
  if(e.poison>game.time)light('runeGlow3',0,-28*z,z*1.2,.9);
  if(e.chilled>game.time)light('runeGlow1',0,-24*z,z*1.3,.85);
@@ -1709,15 +1836,69 @@ function drawEnemy(e,fall=0){
 
 }
 let flashLayer;
+// Gold counter: counts up toward the real total, snaps down when gold is spent.
+let goldShown=null,goldFrom=0,goldTo=0,goldAt=0,goldBump=0,towerBounceAt=-1e9;
+function shownGold(){
+ let g=game.gold,now=performance.now();
+ if(goldShown===null||g<goldTo||reduced()){goldShown=goldFrom=goldTo=g;goldBump=0;return g}
+ if(g!==goldTo){goldFrom=goldShown;goldTo=g;goldAt=now}
+ let p=(now-goldAt)/GOLD_COUNT_MS;
+ goldShown=p>=1?g:goldFrom+(goldTo-goldFrom)*easeOutCubic(p);goldBump=p>=1?0:1-easeOutCubic(p);
+ return Math.round(goldShown)
+}
+// Visual-only state per live enemy. Never saved, never read by the simulation.
+const looks=new WeakMap();
+function look(e){
+ let v=looks.get(e);
+ if(!v){v={walking:e.walking,stopAt:-1e9,hitAt:-1e9};looks.set(e,v)}
+ return v
+}
+function settle(e,attack){
+ let v=look(e);
+ if(v.walking&&!e.walking)v.stopAt=clock;
+ v.walking=e.walking;
+ // Knockback: ease out to the side away from the tower, then slide back.
+ let h=(clock-v.hitAt)*1000,push=0;
+ if(h<KNOCKBACK_MS)push=easeOutCubic(h/KNOCKBACK_MS);
+ else if(h<KNOCKBACK_MS+KNOCKBACK_RETURN_MS)push=1-easeOutCubic((h-KNOCKBACK_MS)/KNOCKBACK_RETURN_MS);
+ push*=KNOCKBACK_PX*(e.boss?KNOCKBACK_BOSS_SCALE:1);
+ // Squash wide first, then stretch tall, settling at rest.
+ let q=h/HIT_SQUASH_MS,hs=q<1?HIT_SQUASH*(1-q)*cos(q*TAU*.75):0;
+ if(e.kind==='dragon'){ctx.translate(push,0);ctx.scale(1+hs,1-hs);return}
+ let p=(clock-v.stopAt)*1000/ENEMY_STOP_SETTLE_MS,sq=p<1?ENEMY_STOP_SQUASH*(1-easeOutCubic(p)):0;
+ let idle=!e.walking&&!attack?(sin(clock*TAU*ENEMY_IDLE_BOB_HZ+e.id)*.5+.5)*ENEMY_IDLE_BOB_PX*e.z:0;
+ ctx.translate(push,-idle);ctx.scale(1+sq*.6+hs,1-sq-hs)
+}
+let shakeEnd=0,hitStopUntil=0,hitStopReady=0;
+function hitFx(e){
+ look(e).hitAt=clock;
+ let x=e.x,y=e.y-25*e.z;
+ for(let i=0;i<HIT_SPARK_COUNT&&fx.length<(compact?88:410);i++){
+  let a=-PI*(.15+vrand()*.7),v=HIT_SPARK_SPEED*(.45+vrand()*.75),p=new Particle(x,y,HIT_SPARK_COLOR,(1+vrand()*2.4)*HIT_SPARK_SIZE);
+  p.vx=cos(a)*v*(vrand()<.75?1:-1);p.vy=sin(a)*v;p.life=p.span=HIT_SPARK_MS/1000*(.75+vrand()*.25);fx.push(p)
+ }
+ shakeEnd=Math.max(shakeEnd,clock+HIT_SHAKE_MS/1000);
+ let now=performance.now();
+ if(now>=hitStopReady){hitStopUntil=now+HIT_STOP_MS/(slowMo?SLOW_MO_SCALE:1);hitStopReady=hitStopUntil+HIT_STOP_COOLDOWN_MS}
+}
 // Ephemeral render state stays out of save files. No extra gameplay RNG draws.
 let flourishes=[];
 function addArt(type,x,y,duration,unit){
  if(flourishes.length>=(compact?28:66))flourishes.shift();
  flourishes.push({type,x,y,duration,unit,start:game.time})
 }
+let coins=[];
 function fallen(e){
- addArt('fall',e.x,e.y,.55,{...e,flash:0,fire:0});
- addArt('coin',e.x,e.y-e.z*45,.84)
+ addArt('fall',e.x,e.y,DEATH_MS/1000,{...e,flash:0,fire:0});
+ let x=e.x,y=e.y-30*e.z;
+ for(let i=0;i<DEATH_BURST_COUNT&&fx.length<(compact?88:410);i++){
+  let a=vrand()*TAU,v=DEATH_BURST_SPEED*(.4+vrand()*.8),p=new Particle(x,y,DEATH_BURST_COLOR,(1+vrand()*2)*HIT_SPARK_SIZE);
+  p.vx=cos(a)*v;p.vy=sin(a)*v-60;p.life=p.span=DEATH_BURST_MS/1000*(.7+vrand()*.3);fx.push(p)
+ }
+ for(let i=0;i<COIN_COUNT;i++){
+  let delay=i*COIN_STAGGER_MS/1000;
+  if(coins.length<(compact?24:60))coins.push({x:e.x+(i-(COIN_COUNT-1)/2)*14,y:e.y-e.z*45,start:game.time,delay,duration:delay+COIN_FLY_MS/1000})
+ }
 }
 function effectArt(){
  for(let i=0;i<8;i++)cut('flame'+i,i,44,64,f=>{
@@ -1729,7 +1910,7 @@ function effectArt(){
  for(let i=0;i<13;i++){let x=cos(i*5)*13,y=sin(i*5)*11;oval(x,y,17,17,sun(x-2,y-2,18,'#4b3549b5','#382b4170','#35304000'))}
  });
  cut('dust',0,42,42,()=>haze(0,0,20,'#ffd999db'));
- for(let c of ['#ffe284','#ff8124','#75ffff','#ffca47','#edd098','#ff9e32','#ffc355','#87edff','#ffbb52','#ebe2bf']){
+ for(let c of new Set([HIT_SPARK_COLOR,DEATH_BURST_COLOR,'#ffe284','#ff8124','#75ffff','#ffca47','#edd098','#ff9e32','#ffc355','#87edff','#ffbb52','#ebe2bf'])){
  cut('spark'+c,c,36,24,v=>{haze(0,0,12,v+'bb');poly(v,-15,0,-2,-2,15,0,0,2);oval(0,0,3,1,'#fffddd')})
  }
  cut('fragment',0,16,16,()=>shape('M-6 -3 L1 -7 7 -1 3 6 -4 4Z',grad(-6,12,...iron),umber));
@@ -1778,11 +1959,20 @@ function drawShot(s){
  let [px,py]=s.path[s.path.length-1],a=shotWeight(v,s.travel-v.step);
  angle=Math.atan2(y-py-v.dy*a,x-px-v.dx*a)
  }
- for(let i=0;i<s.path.length;i+=compact?2:1){
- let [tx,ty]=s.path[i],p=(i+1)/7;
+ let pts=[];
+ for(let i=0;i<s.path.length;i++){
+ let [tx,ty]=s.path[i];
  if(v){let a=shotWeight(v,s.travel-(s.path.length-i)*v.step);tx+=v.dx*a;ty+=v.dy*a}
- light(id,tx,ty,(arc||hot?.38:.19)*p,.74*p,angle,.22*p)
+ pts.push([tx,ty])
  }
+ pts.push([x,y]);
+ // Tapered streak: thin and transparent at the tail, solid at the arrow.
+ if(!reduced()&&pts.length>1){
+ let c=s.hostile?ENEMY_TRAIL_COLOR:arc?'#9ff6ff':hot?'#ffb050':ARROW_TRAIL_COLOR;ctx.lineCap='round';
+ for(let i=1;i<pts.length;i++){let p=i/(pts.length-1);ctx.globalAlpha=ARROW_TRAIL_ALPHA*p*p;line(c,ARROW_TRAIL_WIDTH*(.3+.7*p),pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1])}
+ ctx.globalAlpha=1;ctx.lineCap='butt'
+ }
+ if(arc||hot)for(let i=0;i<pts.length-1;i+=compact?2:1){let p=(i+1)/pts.length;light(id,pts[i][0],pts[i][1],.38*p,.74*p,angle,.22*p)}
  if(game.oath&&!s.hostile)light('runeGlow'+game.oath.school,x-10,y,.88,.96,angle,.48);
  stamp('shot'+s.t,x,y,s.hostile?1:1.18,angle);light(id,x,y,s.t>=3?.94:.36,.87)
 }
@@ -1797,7 +1987,6 @@ function animatedDetails(){
  for(let c of ['#8c43ed88','#faf7ff'])line(c,c==='#faf7ff'?3:10,0,0,dx*.35,dy*.35-22,dx*.53,dy*.53+7,dx*.73,dy*.73-13,dx,dy);end()
  }else if(type==='fall'){
  drawEnemy(unit,t);
- for(let i=0;i<6;i++)stamp('fragment',x+sin(5*i)*57*t,y-24-t*96*rand(i)+t*t*104,.68,i+t*6,1-t)
  }else{
  light(type,x,y,.21+t,t<.15?1:1-t,t*.77);
  light('mist',x,y,1.5-t,clamp(1-3*t));
@@ -1806,11 +1995,13 @@ function animatedDetails(){
  }
 }
 function rewards(){
+ let live=0;for(let o of coins)if(game.time-o.start<o.duration)coins[live++]=o;coins.length=live;
  if(reduced()||game.state!=='playing'||paused||ui.sheet||ui.help||game.offer.length)return;
- for(let o of flourishes)if(o.type==='coin'){
- let t=clamp((game.time-o.start)/o.duration),u=t*t*(3-2*t);
+ for(let o of coins){
+ let age=game.time-o.start-o.delay;if(age<0)continue;
+ let t=clamp(age/(o.duration-o.delay)),u=t*t*(3-2*t);
  let x=(compact?o.x*W/1440:o.x)*(1-u)+(compact?(W-254)*.74+26:752)*u,
- y=(compact?52+(o.y-77)*(H-106)/520:o.y)*(1-u)+(compact?25:42)*u-94*sin(PI*t);
+ y=(compact?52+(o.y-77)*(H-106)/520:o.y)*(1-u)+(compact?25:42)*u-COIN_ARC_PX*sin(PI*t);
  light('shine',x,y,.64,1-t);stamp('coin',x,y,(.3+.7*Math.abs(cos(t*10)))*(compact?.67:1),t*.4,1-t**6,compact?.7:1)
  }
 }
@@ -1948,8 +2139,10 @@ function wordmark(x){
 function outline(t,x,y,s,c){ctx.font='bold '+s+'px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#19202e';ctx.strokeText(t,x,y);label(t,x,y,s,c)}
 class Particle{
  constructor(x,y,c,size,text,smoke){Object.assign(this,{x,y,c,size,text,smoke,vx:(Math.random()-.5)*(text?34:190),vy:-45-Math.random()*(text?42:140),life:text?.94:smoke?.57:.31})}
- tick(dt){this.life-=dt;this.x+=this.vx*dt;this.y+=this.vy*dt;if(!this.text)this.vy+=dt*370}
- draw(){ctx.globalAlpha=clamp(this.life*3);if(this.text)outline(this.text,this.x,this.y,this.size,this.c);else if(this.smoke)stamp('dust',this.x,this.y,this.size*.1);else light(atlas.has('spark'+this.c)?'spark'+this.c:'shine',this.x,this.y,.12+this.size*.13,.94,Math.atan2(this.vy,this.vx));ctx.globalAlpha=1}
+ tick(dt){if(this.text){if(this.y0===undefined){this.y0=this.y;this.x0=this.x;this.span=this.life;this.age=0;this.popAt=0}
+ this.age+=dt;this.life-=dt;let u=easeOutCubic(this.age/this.span);this.y=this.y0-(this.rise??TEXT_RISE_PX)*u;this.x=this.x0+this.vx*.6*u;return}
+ this.life-=dt;this.x+=this.vx*dt;this.y+=this.vy*dt;this.vy+=dt*370}
+ draw(){ctx.globalAlpha=this.fade?clamp(1-((this.age||0)/(this.span||1))**2):this.span&&!this.text?clamp(this.life/this.span):clamp(this.life*3);if(this.text){let k=reduced()?1:easeOutBack(((this.age||0)-(this.popAt||0))*1000/TEXT_POP_IN_MS,TEXT_POP_OVERSHOOT);outline(this.text,this.x,this.y,Math.max(1,this.size*k),this.c)}else if(this.smoke)stamp('dust',this.x,this.y,this.size*.1);else light(atlas.has('spark'+this.c)?'spark'+this.c:'shine',this.x,this.y,.12+this.size*.13,.94,Math.atan2(this.vy,this.vx));ctx.globalAlpha=1}
 }
 function burst(x,y,c,n,smoke=false){for(let i=0;i<n&&fx.length<(compact?88:410);i++)fx.push(new Particle(x,y,c,1+Math.random()*(smoke?9:3),null,smoke))}
 function pop(x,y,t,c,s){
@@ -1963,14 +2156,14 @@ function pop(x,y,t,c,s){
  fx.push(p);return p
 }
 function damageLabel(enemy,n,crit){
- let p=fx.find(f=>f.unit===enemy.id&&f.life>.62);
+ let p=fx.find(f=>f.unit===enemy.id&&(f.age||0)*1000<DMG_MERGE_MS);
  if(!p){
- p=pop(enemy.x,enemy.y-72*enemy.z,Math.round(n),'#fff8dc',19);
+ p=pop(enemy.x,enemy.y-(enemy.kind==='wolf'?93:enemy.kind==='dragon'?105:enemy.kind==='ram'?61:82)*enemy.z-DMG_TEXT_START_PX,Math.round(n),DMG_TEXT_COLOR,DMG_TEXT_SIZE);
  if(!p)return;
- p.unit=enemy.id;p.sum=0
+ p.unit=enemy.id;p.sum=0;p.life=DMG_TEXT_MS/1000;p.rise=DMG_TEXT_RISE_PX;p.fade=true
  }
- p.sum+=n;p.text=String(Math.round(p.sum));
- if(crit){p.size=26;p.c='#ffde42'}
+ p.sum+=n;p.text=String(Math.round(p.sum));if(p.age!==undefined)p.popAt=p.age;
+ if(crit){p.size=DMG_CRIT_SIZE;p.c=DMG_CRIT_COLOR}
 }
 // Preferences and tutorial history never enter the v1 campaign object.
 const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -2204,7 +2397,10 @@ class Audio{
  }
  this.room=ac.createConvolver();this.room.buffer=ir;this.room.connect(this.master);
  this.music.connect(this.gain(this.room,.27));this.effects.connect(this.gain(this.room,.09));this.ui.connect(this.gain(this.room,.065));
- this.ready=true;this.sync()
+ this.ready=true;this.sync();
+ // Optional sound files replace the synthesized hit, coin, death and upgrade sounds.
+ this.files={};
+ for(const [k,src] of Object.entries(SFX_FILES))if(src)fetch(src).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(buf=>{this.files[k]=buf}).catch(()=>console.warn('Crownwatch: sound file not loaded, using built-in sound:',src))
  }
  sync(){
  if(!this.ready)return;
@@ -2248,9 +2444,9 @@ class Audio{
  };
  src.start(at);src.stop(at+length+.015)
  }
- clip(bus,name,kind,at,pitch,volume,id=''){
+ clip(bus,name,kind,at,pitch,volume,id='',file=null){
  const ac=this.ac,k=name+kind;
- let buffer=this.bank[k];
+ let buffer=file||this.bank[k];
  if(!buffer)buffer=this.bank[k]=compose(ac,name,kind,0x2915384^((this.random()*2147483647)|0));
  const src=ac.createBufferSource(),env=this.gain(bus,volume);
  src.buffer=buffer;src.playbackRate.value=pitch;
@@ -2278,6 +2474,8 @@ class Audio{
  this.voices[id]=(this.voices[id]||0)+1;
  if(major)this.lower(t);
  let pitch=.984+this.random()*.032,amp=.9+this.random()*.15,bus=isUI?this.ui:this.effects;
+ let fk=name==='hit'||name==='coin'||name==='death'?name:name==='buy'||name==='forge'?'upgrade':'',file=fk&&this.files?.[fk];
+ if(file){this.clip(bus,name,kind,t,pitch,amp*SFX_VOLUME[fk],id,file);return}
  if(sounds.has(name)){
  if(name==='coin'){this.chain=t-this.lastGold<.55?Math.min(5,this.chain+1):0;this.lastGold=t;pitch*=2**(this.chain/12)}
  if(shot)amp*=.54+.46*clamp((elapsed-.064)/.32);
@@ -2355,21 +2553,28 @@ try{veteranBest=Number(localStorage.getItem(key+"veteran"))||0;best=Number(local
 function validRun(d){
  try{
  const nums=(o,fields)=>fields.split(' ').every(k=>Number.isFinite(o[k]));
- return validOath(d.oath)&&(d.veteran===undefined||typeof d.veteran==="boolean")&&[d.offer,d.relics].every(list=>list===undefined||Array.isArray(list)&&list.every(k=>Object.hasOwn(C.relics,k)))&&validTimers(d)&&['playing','won'].includes(d.state)&&nums(d,'gold id time')&&nums(d.stats,'earned kills hit')&&
+ // Reject broken data before it can shadow class methods or trap a wave.
+ const clean=(o,T)=>o&&typeof o==='object'&&!Array.isArray(o)&&!Object.keys(o).some(k=>k in T.prototype);
+ if(!clean(d,Game)||!clean(d.wave,WaveManager)||!clean(d.tower,Tower)||!clean(d.tower.weapon,Weapon)||!clean(d.up,UpgradeSystem))return false;
+ const w=d.wave;
+ if(!Number.isFinite(C.healthGrowth**(w.num-1)))return false;
+ if(!Number.isSafeInteger(w.total)||w.total<1||!Number.isSafeInteger(w.left)||w.left<0||w.left>w.total||w.rest<0||d.gold<0)return false;
+ if(d.offer?.length>C.choices||d.relics?.length>C.milestones.length)return false;
+ return validOath(d.oath)&&(d.veteran===undefined||typeof d.veteran==="boolean")&&[d.offer,d.relics].every(list=>list===undefined||Array.isArray(list)&&list.every(k=>typeof k==='string'&&Object.hasOwn(C.relics,k)))&&validTimers(d)&&['playing','won'].includes(d.state)&&nums(d,'gold id time')&&nums(d.stats,'earned kills hit')&&
  nums(d.tower,'hp')&&d.tower.hp>0&&nums(d.tower.weapon,'angle recoil cd')&&
  Number.isInteger(d.up.tier)&&!!C.tiers[d.up.tier]&&Object.keys(C.upgrades).every(k=>{
  let n=d.up.level[k];return Number.isInteger(n)&&n>=0&&n<=C.upgrades[k][4]})&&
  nums(d.wave,'num total left timer rest')&&Number.isInteger(d.wave.num)&&d.wave.num>=1&&
  Array.isArray(d.wave.roster)&&d.wave.roster.length>0&&d.wave.roster.every(k=>Object.hasOwn(C.enemies,k))&&
- Array.isArray(d.enemies)&&d.enemies.every(e=>Object.hasOwn(C.enemies,e.kind)&&nums(e,'hp max x y z v d r a g cd delay fire burn flash id'))&&
- Array.isArray(d.shots)&&d.shots.every(s=>nums(s,'x y damage arc travel p t')&&(s.hostile||!!C.tiers[s.t])&&
+ Array.isArray(d.enemies)&&d.enemies.every(e=>clean(e,Enemy)&&e.max>0&&e.z>0&&Object.hasOwn(C.enemies,e.kind)&&nums(e,'hp max x y z v d r a g cd delay fire burn flash id'))&&
+ Array.isArray(d.shots)&&d.shots.every(s=>clean(s,Projectile)&&nums(s,'x y damage arc travel p t')&&Number.isInteger(s.t)&&(s.hostile?s.t===-1||s.t===3:!!C.tiers[s.t])&&
  Array.isArray(s.seen)&&Array.isArray(s.path)&&s.path.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))
  }catch{return false}
 }
 function validTimers(d){return d.timers===undefined||Object.keys(C.skills).every(k=>Number.isFinite(d.timers?.[k]))}
 if(!validRun(resume))resume=null;
-if(!Number.isFinite(best))best=0;
-if(!Number.isFinite(veteranBest))veteranBest=0;
+if(!Number.isSafeInteger(best)||best<0)best=0;
+if(!Number.isSafeInteger(veteranBest)||veteranBest<0)veteranBest=0;
 function save(){
  if(courtDirty)storeCourt();
  if(!game||game.state==='menu')return;
@@ -2382,7 +2587,7 @@ function start(data,veteran=false,hero=0,school=0){
  game=new Game();game.veteran=veteran;if(validRun(data)){let d=JSON.parse(JSON.stringify(data));Object.assign(game,d);
  for(let [o,k] of [[game.tower,Tower],[game.tower.weapon,Weapon],[game.up,UpgradeSystem],[game.wave,WaveManager],...game.enemies.map(e=>[e,Enemy]),...game.shots.map(s=>[s,Projectile])])Object.setPrototypeOf(o,k.prototype)}
  else enlist(hero,school);
- acc=0;shake=0;flourishes=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
+ acc=0;shake=0;flourishes=[];coins=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
 }
 setInterval(save,3000);
 function background(){
@@ -2546,6 +2751,86 @@ function buildSymbols(){
 function emblem(k,x,y,s=1){stamp('ui-'+k,x,y,s)}
 function shortGold(n){return n>999999?Math.floor(n/1000)+'k':n}
 const relicType={fang:'Attack',bell:'Skills',ward:'Defense',heart:'Recovery',seal:'Economy',eye:'Critical',thorn:'Close range',rune:'Bosses',ember:'Burn'};
+// Preview the same slots as WaveManager, without creating live enemies,
+// taking an id, consuming randomness or sounding a captain's horn.
+const dossiers={
+ militia:['Militia','Foot soldiers','They gather at the gate and attack in groups.','Multi-shot spreads a volley across several targets.'],
+ wolf:['Wolf rider','Fast cavalry','Riders sprint when they catch the front line.','Ring Frost Bell when the riders enter range.'],
+ knight:['Knight','Armored infantry','Armor takes a flat amount off each direct hit.','Raise Damage so more of each shot gets through.'],
+ archer:['Archer','Ranged infantry','Archers stop short of the moat and shoot from afar.','More Range gives you extra volleys before they stop.'],
+ shield:['Shield bearer','Front line','Shields block direct hits and cover nearby allies.','Piercing bypasses both shield and cover.'],
+ ram:['Siege ram','Siege engine','Very slow, with heavy blows against the gate.','Save Rally for the ram and invest in Damage.'],
+ ogre:['Ogre Warlord','Boss','At half health the Ogre winds up for a charge.','Ring Frost Bell during the warning to buy time.'],
+ dragon:['Dragon','Boss','At half health the Dragon starts casting Firestorm.','Use Rally early. The moat cannot reach flying units.'],
+ king:['Dark King','Boss','At half health the King summons two extra shields.','Prepare Piercing before his royal guard arrives.']
+};
+function muster(n){
+ const roster=rosterFor(n),total=waveSize(n),rows=new Map();
+ for(let left=total;left>0;left--){
+ const k=unitAt(n,total,left,roster),rank=officer(n)&&left===Math.ceil(total*C.bossPosition)?'captain':onlyElite(n,left,total)?eliteType(n):'';
+ const key=k+rank;
+ if(rows.has(key)){rows.get(key).count++;continue}
+ let e=enemyProfile(k,n,0);
+ promote(e,n,left,total,false);
+ e.count=1;rows.set(key,e)
+ }
+ const priority=e=>e.boss?5:e.rank==='captain'?4:e.rank?3:e.kind==='ram'?2:e.kind==='shield'?1:0;
+ return [...rows.values()].sort((a,b)=>priority(b)-priority(a))
+}
+function intelligence(e,n){
+ const k=e.kind;
+ let [name,role,trait,tip]=dossiers[k];
+ if(!game.oath||n<C.tactics.first){
+ if(k==='wolf')trait='Riders move quickly but have little health.';
+ if(k==='shield'){trait='Shields deflect most direct damage.';tip='Piercing and burning damage bypass shields.'}
+ }
+ if(e.rank==='captain'){
+ name=e.title;role='Captain';
+ trait='This captain speeds up nearby troops.';
+ tip='Frost Bell breaks the formation and buys time.'
+ }else if(e.rank){
+ let iron=e.rank==='iron';
+ role=iron?'Iron elite':'Swift elite';
+ trait=iron?'Extra health keeps this elite in the fight longer.':'This elite moves '+Math.round((C.ranks.sprint-1)*100)+'% faster than its allies.';
+ }
+ return {name,role,trait,tip}
+}
+// The album uses the same cached body parts as the field. Scale to the
+// unpromoted unit so an elite fits its frame and the pose stays connected.
+function portraitUnit(k,x,y,w,h){
+ unitParts(k);
+ let z=C.enemies[k][7],fly=k==='dragon',ram=k==='ram',mounted=k==='wolf';
+ let wide=fly?186:ram?109:mounted?92:k==='ogre'?78:64;
+ let tall=fly?121:ram?63:mounted?91:k==='king'?84:76;
+ let scale=Math.min(w/wide,h/tall);
+ local(x+(fly?.05:mounted?.07:.04)*scale*wide,y+scale*tall*(fly?.31:.49),scale/z);
+ stamp('shadow',0,fly?15*z:0,z*(fly||ram?1.3:.72),0,.77,z*.57);
+ pose({kind:k,z},fly?0:1,false);end()
+}
+function scoutScene(e,n,x,y,w,h){
+ let provinceId=province(n),pal=earth[provinceId];
+ local(x,y);box(0,0,w,h,U.ink,8);
+ ctx.save();ctx.clip();
+ box(0,0,w,h,grad(0,h,'#192942',pal[2],pal[0],pal[3]));
+ light('shine',w*.41,h*.33,w/35,.57);
+ oval(w*.37,h*.32,h*.172,h*.172,'#ffeabfa3');
+ ctx.globalAlpha=.64;put('peaks',-w*.32,h*.34,w*1.88,h*.65);ctx.globalAlpha=1;
+ for(let j=0;j<2;j++){
+ let bottom=h*(.8+j*.13);
+ for(let i=-1;i<16;i++){
+ let px=i*w/14,sy=h*(.05+rand(j*13+i)*.18);
+ poly(j?'#20263a':'#333949',px-w*.052,bottom,px,bottom-sy,px+w*.052,bottom)
+ }
+ box(0,bottom,w,h,grad(bottom,h*.19,pal[3],'#101729'))
+ }
+ box(0,h*.83,w,h*.18,grad(h*.83,h*.18,'#11122100','#10142c'));
+ portraitUnit(e.kind,w*.5,h*.5,w*.95,h*.85);
+ ctx.restore();
+ box(0,0,w,h,'#0000',8,U.line,1.5);
+ for(let j=0;j<4;j++)stamp('corner',j%2?w-8:8,j<2?8:h-8,.46,[0,1,3,2][j]*PI/2);
+ end()
+}
+function countText(n){return n>=1000000?+(n/1e6).toFixed(2)+'m':n>=10000?+(n/1000).toFixed(1)+'k':Math.round(n)}
 const hintText={1:'Your tower fires automatically. Open Upgrades to spend gold.',2:'Rally speeds up volleys. Use it when enemies group up.',3:'Tap Frost Bell to slow wolf riders before they reach the gate.',5:'Tap your tower to compare tiers. Weapon levels unlock the next one.',8:'Piercing and fire bypass shields.'};
 const cardHints={3:'Wolves rush the gate. Save Frost Bell.',5:'Knights have armor. Invest in damage.',6:'Archers stop short. Extend your range.',8:'Piercing bypasses shields.',9:'Rams hit hard. Save Frost Bell.'};
 function scoutReport(n){
@@ -2694,7 +2979,7 @@ class UI{
  else {
  let cy=mid-(small?75:94);
  if(!small)royalCrest(x,cy-52,Math.min(.57,(H-244)/238));
- outline('CROWNWATCH',x,cy,Math.min(U.type.hero,width*.101),U.gold);
+ outline('CROWNWATCH',small?W*.61:x,cy,Math.min(U.type.hero,width*(small?.079:.101)),U.gold);
  }
  let y=mid+(compact?(small?-43:-54):-68),h=compact?small?153:188:218;
  slab(x-width/2,y,width,h);
@@ -2713,7 +2998,11 @@ class UI{
  }else{
  type((resume.veteran?'Veteran':'Standard')+'   ◆   '+(resume.state==='won'?'Victory':'Wave '+resume.wave.num+(resume.wave.endless?'  ∞':' / 30')),x,y+(small?20:30),compact?17:21,U.gold,bw);
  this.button(l,y+(small?39:57),bw,r+5,'Continue',()=>start(resume),'cta',compact?19:26);
- this.button(l,y+(small?95:67+r),bw,r,'New campaign',()=>this.confirm=true,'plain',compact?15:20)
+ this.button(l,y+(small?95:67+r),bw,r,'New campaign',()=>this.confirm=true,'plain',compact?15:20);
+ if(!small){
+ let area=C.regions[province(resume.wave.num)][1],gear=C.tiers[resume.up.tier][0];
+ type(area+'    ◆    '+gear+'    ·    '+shortGold(resume.gold)+'g',x,y+h-16,compact?13:16,U.soft,bw)
+ }
  }
  if(court.crowns>0){
  let cx=compact?12+Math.min(194,W*.283)/2:183,cy=H-(compact?77:138),s=compact?1:1.45;
@@ -2722,7 +3011,7 @@ class UI{
  }
  this.button(compact?12:42,H-(compact?56:108),compact?Math.min(194,W*.283):282,compact?44:69,'Royal court',()=>this.hall=0,'plain',compact?16:24,'book');
  if(court.unseen)jewel(compact?5+Math.min(194,W*.283):317,H-(compact?51:101),7,U.gold);
- let side=compact?44:60;this.audio(12,12,side);this.button(20+side,12,side,side,'',()=>this.settings=true,'plain',16,'gear')
+ let side=compact?44:60;this.audio(small?5:12,small?5:12,side);this.button(small?W-side-5:20+side,small?5:12,side,side,'',()=>this.settings=true,'plain',16,'gear')
  }
  vitality(x,y,w,h,gx,gw){
  let size=compact?16:23,mid=y+h/2,ratio=clamp(game.tower.hp/val('hp'));
@@ -2731,7 +3020,7 @@ class UI{
  rule(x+5,y+3,(w-10)*ratio,'#ffad816b');
  type(Math.ceil(game.tower.hp)+' / '+val('hp')+' HP',x+w/2,mid,size,U.text,w-10);
  let s=compact?.86:1.14;
- coin(gx+16,mid,s);type(shortGold(game.gold),gx+35,mid,size+2,U.gold,gw-38,'left')
+ coin(gx+16,mid,s);let g=shownGold();type(shortGold(g),gx+35,mid,(size+2)*(1+GOLD_BUMP*goldBump),U.gold,gw-38,'left')
  }
  skill(k,x,y,w,h){
  let a=C.skills[k],on=game.active(k),cd=game.timers[k],ready=!cd&&!game.wave.rest;
@@ -3168,11 +3457,14 @@ class UI{
  type(t,x,y+(1-f)*7,size*(.86+.14*f),color,max,'center',true)
  }
  moment(w){
- let age=this.clock-this.eventAt;
- if(age>1150)return;
+ let age=this.clock-this.eventAt,total=WAVE_BANNER_IN_MS+WAVE_BANNER_HOLD_MS+WAVE_BANNER_OUT_MS;
+ if(age>total)return;
  let rare=w.num%10===0||C.assault.waves.includes(w.num),s=compact?1:1.35;
  let width=rare?354:328,y=compact?64:106;
- ctx.save();ctx.globalAlpha=reduced()?1:clamp((1150-age)/180);
+ ctx.save();
+ if(!reduced()){let out=age-WAVE_BANNER_IN_MS-WAVE_BANNER_HOLD_MS,d=W*WAVE_BANNER_SLIDE;
+ ctx.translate(age<WAVE_BANNER_IN_MS?-d*(1-easeOutBack(age/WAVE_BANNER_IN_MS)):out>0?d*easeInCubic(out/WAVE_BANNER_OUT_MS):0,0)}
+ else ctx.globalAlpha=clamp((total-age)/180);
  let x=Math.max(W/2,W*.233+width*s/2),left=x-width*s/2;
  box(left,y,width*s,48*s,rare?'#521929f5':'#0f2034f5',7,U.gold,1.5);
  for(let j of [-1,1])jewel(x+j*(width/2-21)*s,y+24*s,5*s,U.gold);
@@ -3286,7 +3578,7 @@ class UI{
  else if(game.state==='won'){game.state='playing';game.wave.endless=true;game.wave.begin();sound.play('horn');save()}
  else start(null,game.veteran,game.oath?.hero,game.oath?.school)
  }
- home(){save();this.reset();game=new Game();game.state='menu';paused=false;fx=[];flourishes=[]}
+ home(){save();this.reset();game=new Game();game.state='menu';paused=false;fx=[];flourishes=[];coins=[]}
  which(){
  return this.sealing?'seals':this.hall>=0?'court':this.settings?'settings':this.plan?'plan':game.state==='menu'?this.confirm?'confirm':'menu':paused?'pause':game.state!=='playing'?game.state:game.offer.length?'draft':this.sheet?'shop':this.help?'guide':'battle'
  }
@@ -3333,8 +3625,8 @@ class UI{
  canvas.style.cursor=this.hit()?'pointer':'default'
  }
  world(menu){
- let j=paused||!prefs.shake||reduced()||game.state!=='playing'?0:shake;local((Math.random()-.5)*j,(Math.random()-.5)*j);let prior=clock;if(reduced())clock=0;scenery(menu);if(!reduced())weather(menu);fortress(menu);clock=prior;
- if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);for(let s of game.shots)drawShot(s);for(let p of fx)p.draw()}put('vignette',0,0,1440,menu?900:602);end();
+ let j=paused||!prefs.shake||reduced()||game.state!=='playing'?0:Math.max(shake,clock<shakeEnd?HIT_SHAKE_PX*2*(shakeEnd-clock)*1000/HIT_SHAKE_MS:0);local((Math.random()-.5)*j,(Math.random()-.5)*j);let prior=clock;if(reduced())clock=0;scenery(menu);if(!reduced())weather(menu);fortress(menu);clock=prior;
+ if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);for(let s of game.shots)drawShot(s);for(let p of fx)p.draw()}put('vignette',0,0,1440,menu?900:602);if(slowMo)outline('SLOW MOTION  '+SLOW_MO_SCALE+'×',720,menu?870:578,22,'#9de7ff');end();
  }
 }
 function isBoss(e){return e.boss&&e.hp>0}
@@ -3369,6 +3661,8 @@ canvas.onpointercancel=()=>{if(ui.down?.id.startsWith('volume-'))storePrefs();ui
 canvas.onpointerleave=()=>{mx=my=-1;ui.wake(performance.now()+20)};
 window.onkeydown=e=>{
  if(!e.repeat)sound.init();
+ if(e.code==='KeyS'&&!e.repeat){slowMo=!slowMo;ui.draw();return}
+ if(e.code===MUTE_KEY&&!e.repeat){ui.control.mute();ui.draw();return}
  if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}
  if(ui.plan&&e.code==='Escape'){if(ui.sealing)ui.sealing=false;else ui.plan=false;ui.draw();return}
  if(ui.settings){if(e.code==='Escape'){ui.settings=false;ui.draw()}return}

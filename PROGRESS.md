@@ -1,5 +1,26 @@
 # Crownwatch
 
+## Animasyon güncellemesi (Claude)
+
+Bütün süre ve güç ayarları `index.html` başındaki ANIMATION TUNING bloğunda. Oyun mantığı, denge ve kayıt formatı değişmedi; yeni efektler kendi rastgele sayı akışını kullanıyor.
+
+- [x] Zamanlama: S tuşu 0,25× yavaş çekim. Simülasyon saniyede 60 sabit adımda kaldı.
+- [x] Easing: ease-out yükselen yazılar, ease-out-back belirme, yürüme ve bekleme salınımı, duruş esnemesi, silah ve kule geri tepmesi.
+- [x] Vuruş: 80 ms parlama, görsel geri itilme, ezilip esneme, 8 kıvılcım, 100 ms sarsıntı, 60 ms donma (350 ms bekleme süreli), kırmızı hasar sayısı.
+- [x] Ölüm: 300 ms büyüyüp solma ve parçacık patlaması.
+- [x] Oklar: mesafeye göre yay, yöne dönme, incelen iz.
+- [x] Arayüz: vuruş başına 3 altın, sayan altın sayacı, yükseltmede kule sekmesi, kayan dalga afişi.
+- [x] Sprite sheet desteği ve ses dosyası kancaları (assets/README.md). Dosya yoksa çizimler ve sentez sesler kullanılır. M tuşu sessize alır.
+- [ ] Gerçek iPhone'da akıcılık ve his kontrolü.
+
+## Keşif rehberi · çalışma durumu
+
+- [x] Mevcut sürüm ve kayıtlı sefer baştan sona incelendi. Tasarım kararları DESIGN_REVIEW.md içinde.
+- [x] Kayıt güvenliği ve menü önizlemesi.
+- [ ] Düşman kadrosu, portreler ve canlı keşif bilgileri.
+- [ ] Sefer özeti, rehber erişimi ve hız göstergeleri.
+- [ ] Tam sefer, uyumluluk ve ekran kontrolleri.
+
 ## What's new · Kale ve cephanelik
 
 **Kaleye dokunarak** savaşı durdurabilir, mevcut silahını ve bir sonraki kademeyi yan yana inceleyebilirsin. Masaüstünde **Armory** düğmesi de aynı ekranı açıyor. Hasarı, atış hızını, gereken silah seviyesini ve eksik altını buradan kontrol edebilirsin. Son kademede bir önceki silahı görürsün.

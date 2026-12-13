@@ -1,5 +1,18 @@
 # Crownwatch design review
 
+## 13 Aralık 2026 · 46fbed9 incelemesi
+
+Tek kule, beş kademe, hızlı satın alma, üç hız ve duraklayan mobil mağaza iyi çalışıyor. Eski bir seferden 15. dalgaya dönüşü, seçimleri, 30. dalga zaferini, sonsuz modu ve tekrar denemeyi tarayıcıda sınadım. Ana menü kaydedilmiş kaleyi yansıtmıyor. İlk dalgalar anlaşılır, ancak sonraki düşmanların tam gücü ve terfi bilgisi kısa mola metnine sığmıyor. Son dalgalarda komutan, mühür, kule ve ekonomi bilgilerini bir arada görmek zor.
+
+1. Kayıt denetimlerini güçlendir. Hatalı bir mermi veya negatif düşman sayısı, çizimi ya da dalga bitişini kilitlemesin.
+2. Menüde kayıtlı kaleyi ve bölgeyi göster. Oyuncu hangi sefere döndüğünü tanısın.
+3. Düşman keşif ekranını gerçek dalga oluşturma kurallarına bağla. Zırh, can ve seçkin birlik bilgileri doğru kalsın.
+4. Düşman portreleri, dokunulabilir kadro ve karşı hamleler ekle. Oyuncu bir sonraki dalgayı savaş dururken planlayabilsin.
+5. Komutan, mühür, kule ve gelir verilerini bir sefer özeti altında topla. Oyuncu yatırımının etkisini görebilsin.
+6. Rehbere masaüstünden ve mola sırasında erişim sağla. Kitapçığı açmak satın almaya ya da erken başlatmaya yol açmasın.
+7. Süre göstergelerini hız ve Silver Chime etkisine göre hesapla. Beceri ve mola geri sayımları anlaşılır olsun.
+8. Zafer, yenilgi, kayıt devamı, dokunma ve eski sürümle sonuç eşitliğini birlikte kontrol et.
+
 ## Keep
 The single silhouette on the left makes the battlefield instantly readable. Keep the changing weapons, gold feedback, three speeds, quick starts and one-file offline play. Preserve the option to watch the tower fight on its own.
 
