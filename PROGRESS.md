@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Dokunarak vuruş (Claude)
+
+- [x] Savaş alanında kalenin sağında bir yere dokununca, dokunulan noktaya en yakın düşmana 3 kat hasarlı tek bir ok atılıyor. Bekleme süresi oyun zamanıyla 12 saniye.
+- [x] Hedefte daralan turuncu bir nişangâh halkası görünüyor. Kalenin yanındaki gösterge bekleme süresince dolar, hazır olunca turuncu yanar.
+- [x] Bekleme sürerken dokunulursa "Strike ready in Ns", dalga arasında dokunulursa "Strike waits for the next wave" mesajı çıkıyor.
+- [x] 7. dalgada tek seferlik bir ipucu var. Ayarlar `C.strike` içinde: bekleme süresi, güç ve dokunma yarıçapı.
+- [x] Butonlar önce kaydedildiği için dokunmalarda her zaman önceliği butonlar alıyor. Kayıtlı oyundaki bekleme değeri `start()` içinde doğrulanıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Şövalyeye dokununca güçlendirilmiş atış çıktı. Bekleme süresi 12 saniyeden geri saydı. Bekleme sürerken yapılan ikinci dokunuş mesaj verdi.
+- [x] Gösterge ilk denemede dalga başlığıyla çakıştı. Alt köşeye taşındı. 568×320, 844×390 ve 1440×900 boyutlarında kontrol edildi, konsolda hata yok.
+
 ## İlk oyun ipuçları (Claude)
 
 - [x] Oyuncu geliştirme panelini hiç açmadıysa ve bir geliştirmeye parası yetiyorsa, Upgrades butonunun çevresinde altın bir nabız atıyor. Panel bir kez açılınca nabız bir daha görünmüyor. Bu bilgi ayarlarda saklanıyor.

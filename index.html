@@ -170,7 +170,8 @@ const CONFIG={
  tempest:['Tempest','power',1,'Lightning jumps on|to a second foe',2],
  plague:['Plague','regen',120,'Poisoned foes that fall|spread venom nearby',3]
  },
- relicRules:{stand:.35,midas:5,split:170}, // Last Stand HP share, Midas gold multiplier, bounce reach
+ relicRules:{stand:.35,midas:5,split:170},
+ strike:{cooldown:12,power:3,reach:120}, // tap-to-strike: seconds of game time, damage multiplier, tap radius in world px // Last Stand HP share, Midas gold multiplier, bounce reach
  skills:{
  rally:{name:'Rally',key:'Q',duration:5,cooldown:31,amount:.65,color:'#ffc355'},
  frost:{name:'Frost Bell',key:'E',duration:4,cooldown:35,amount:.68,color:'#87edff'}
@@ -362,12 +363,12 @@ function paintLeaders(){
 }
 class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
- tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);
+ tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);game.strikeCd=Math.max(0,(game.strikeCd||0)-dt);
  let on=lastStand();if(on&&!standOn)ui.message('Last Stand   ◆   volleys +'+Math.round(game.relic('stand')*100)+'%');standOn=on}
  hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
- constructor(){this.veteran=false;this.aim=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
+ constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
  relic(k){return this.relics.includes(k)?C.relics[k][2]:0}
  draft(){
  let pool=Object.keys(C.relics).filter(k=>!this.relics.includes(k)&&(C.relics[k][4]===undefined||C.relics[k][4]===this.oath?.school));
@@ -505,6 +506,17 @@ class Enemy{
  if(this.rank==='captain')track('captain');fallen(this);
  pop(this.x,this.y-85*this.z,'+'+g+'g'+(lucky?'  ×'+C.relicRules.midas:''),'#ffdc58',lucky?30:22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
  }
+}
+// Tap-to-strike: an empowered bolt at the foe nearest the tapped world point. Returns a message for the player.
+function strike(wx,wy){
+ if(game.state!=='playing'||game.wave.rest)return 'Strike waits for the next wave';
+ if(game.strikeCd>0)return 'Strike ready in '+secondsLeft(game.strikeCd)+'s';
+ let best=null,d=C.strike.reach;
+ for(let e of game.enemies)if(e.hp>0){let r=Math.hypot(e.x-wx,e.y-30*e.z-wy);if(r<d){d=r;best=e}}
+ if(!best)return null;
+ let p=new Projectile(null,best,0);p.damage*=C.strike.power;p.empowered=true;game.shots.push(p);
+ game.strikeCd=C.strike.cooldown;addArt('mark',best.x,best.y-30*best.z,.45,{z:best.z});sound.play(strikeNames[game.up.tier]);
+ return ''
 }
 function lastStand(){return !!game.relic('stand')&&game.tower.hp>0&&game.tower.hp<=val('hp')*C.relicRules.stand}
 // Living foes within reach of e, nearest first.
@@ -2571,6 +2583,10 @@ function animatedDetails(){
  local(0,0);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-t;
  line('#ffcf6a88',8,x,y,unit.x,unit.y);line('#fff8de',2.5,x,y,unit.x,unit.y);end();
  light('shine',unit.x,unit.y,.35,.7*(1-t))
+ }else if(type==='mark'){ // Tap-to-strike: crosshair ring that closes on the target
+ local(x,y,unit.z);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-t*t;
+ let r=52-36*easeOutCubic(t);ctx.strokeStyle='#ffb347';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.stroke();
+ for(let i=0;i<4;i++){let a=i*PI/2;line('#fff1c8',3,cos(a)*(r+10),sin(a)*(r+10),cos(a)*(r-6),sin(a)*(r-6))}end()
  }else if(type==='midas'){ // Midas Coin: a widening gold ring and glow
  local(x,y);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-t;
  ctx.strokeStyle='#ffd955';ctx.lineWidth=5*(1-t)+1;ctx.beginPath();ctx.arc(0,0,(14+62*easeOutCubic(t))*unit.z,0,TAU);ctx.stroke();end();
@@ -3271,6 +3287,7 @@ function start(data,veteran=false,hero=0,school=0){
  }
  else enlist(hero,school);
  if(!Number.isInteger(game.aim)||!aims[game.aim])game.aim=0;
+ if(!Number.isFinite(game.strikeCd)||game.strikeCd<0||game.strikeCd>C.strike.cooldown)game.strikeCd=0;
  acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
 }
 setInterval(save,3000);
@@ -3523,7 +3540,7 @@ function scoutScene(e,n,x,y,w,h){
  end()
 }
 function countText(n){return n>=1000000?+(n/1e6).toFixed(2)+'m':n>=10000?+(n/1000).toFixed(1)+'k':Math.round(n)}
-const hintText={1:'Your tower fires automatically. Open Upgrades to spend gold.',2:'Rally speeds up volleys. Use it when enemies group up.',3:'Tap Frost Bell to slow wolf riders before they reach the gate.',4:'Tap the wave number to scout enemies and plan your upgrades.',5:'Tap your tower to compare tiers. Weapon levels unlock the next one.',6:'Use Aim to fire at the strongest or the fastest foes first.',8:'Piercing and fire bypass shields.'};
+const hintText={1:'Your tower fires automatically. Open Upgrades to spend gold.',2:'Rally speeds up volleys. Use it when enemies group up.',3:'Tap Frost Bell to slow wolf riders before they reach the gate.',4:'Tap the wave number to scout enemies and plan your upgrades.',5:'Tap your tower to compare tiers. Weapon levels unlock the next one.',6:'Use Aim to fire at the strongest or the fastest foes first.',7:'Tap a foe for an empowered strike. The ring by the keep shows when it is ready.',8:'Piercing and fire bypass shields.'};
 const cardHints={3:'Wolves rush the gate. Save Frost Bell.',5:'Knights have armor. Invest in damage.',6:'Archers stop short. Extend your range.',8:'Piercing bypasses shields.',9:'Rams hit hard. Save Frost Bell.'};
 function scoutReport(n){
  const counts=scouts(n),boss=C.bosses.find(k=>counts[k]),assault=C.assault.waves.includes(n);
@@ -3767,7 +3784,24 @@ class UI{
  this.banners();this.flash();
  this.area(0,compact?54:85,W*.216,compact?H-111:452,this.control.inspect,'inspect');
  let ww=compact?(W-254)*.32:312;
- if(this.area(2,2,ww-2,compact?46:75,this.control.help,'wave-book'))box(2,2,ww-2,compact?46:75,this.downOn()?'#0004':'#fff2b318',7,U.gold)
+ if(this.area(2,2,ww-2,compact?46:75,this.control.help,'wave-book'))box(2,2,ww-2,compact?46:75,this.downOn()?'#0004':'#fff2b318',7,U.gold);
+ // Tap anywhere on the battlefield (right of the keep) to strike. Registered last so buttons win.
+ this.area(W*.216,compact?54:85,W*.784,compact?H-111:452,()=>this.strikeTap(),'strike');
+ this.strikeBadge(compact?W*.216+26:W*.216+40,compact?H-81:500,compact?17:24)
+ }
+ strikeTap(){
+ let wx=mx,wy=my;
+ if(compact){let sy=(H-106)/520;wx=mx*1440/W;wy=(my-(52-77*sy))/sy}
+ let note=strike(wx,wy);if(note)this.message(note,true)
+ }
+ // Readiness ring for tap-to-strike: fills while recharging, glows when ready.
+ strikeBadge(x,y,r){
+ let cd=game.strikeCd||0,ready=!cd&&!game.wave.rest,f=1-cd/C.strike.cooldown;
+ oval(x,y,r+2,r+2,U.ink);
+ ctx.save();ctx.strokeStyle=ready?'#ffb347':'#6d5a4a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r-2,-PI/2,-PI/2+TAU*f);ctx.stroke();
+ ctx.strokeStyle=ready?'#fff1c8':U.soft;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r*.42,0,TAU);ctx.stroke();
+ for(let i=0;i<4;i++){let a=i*PI/2;ctx.beginPath();ctx.moveTo(x+cos(a)*r*.2,y+sin(a)*r*.2);ctx.lineTo(x+cos(a)*r*.7,y+sin(a)*r*.7);ctx.stroke()}
+ ctx.restore()
  }
  // The unloaded ballista extends farther over the right-hand merlon.
  get keepMargin(){return game.up.tier===2 ? .265 : .233}
