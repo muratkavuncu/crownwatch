@@ -10,7 +10,7 @@ Work loop rules:
 ## Up next
 - [x] (c0c51aa) Relic feedback: give each new relic a visible moment when it fires. Ideas: a short white slash on Headsman's Axe kills, a gold sparkle and coin jingle on Midas drops, a red "Last Stand" pulse on the keep while it is active, and a bright trail on the Split Fletching bounce.
 - [x] (8913e8d) First-run hints (most existed already; added the Upgrades pulse and an Aim hint): in the first campaign only, pulse the Upgrades button the first time gold covers an upgrade. Explain the Aim button once, at wave 3. Explain Rally and Frost Bell once, at the first wave where an archer or wolf appears. All hints skippable, shown once, stored in prefs.
-- [ ] Tap-to-strike: tapping the battlefield fires a single empowered bolt at the tapped enemy (e.g. 3× damage) on a 12 s cooldown, with a cooldown ring at the touch point. This adds agency between ability casts.
+- [x] (fecbf7f) Tap-to-strike: tapping the battlefield fires a single empowered bolt at the tapped enemy (e.g. 3× damage) on a 12 s cooldown, with a cooldown ring at the touch point. This adds agency between ability casts.
 - [ ] Wave-clear recap: on the break screen, show a 1-line summary (kills, gold, damage taken) and the next wave's threat, so breaks feel like a beat rather than dead time.
 - [ ] Sound polish for new features: relic pick sting variants, Aim toggle click, Midas jingle, execute chop (all synthesized through the existing `compose()`/`voice()`).
 - [ ] Endless mode goals: after wave 30, give every 5th endless wave a named modifier (e.g. "Iron tide: +armor", "Wolf moon: riders double") and track best endless wave on the menu.
