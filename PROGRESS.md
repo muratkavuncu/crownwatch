@@ -1,6 +1,17 @@
 # Crownwatch
 
-## What's new · Ejderha ve birlikler
+## What's new · Yay animasyonu ve erken çağırma
+
+- [x] Longbow, Crossbow ve Ballista düşman menzile yaklaşırken geriliyor. Kiriş ve ok birlikte hareket ediyor, yay kolları esniyor. Aynı ok bırakıldıktan sonra uçuşa geçiyor. Bu animasyon ilk atışı geciktirmiyor. Azaltılmış hareket açıkken gerilme efekti kapalı.
+- [x] **Start now** düğmesindeki en yüksek ödül 24 altınla başlıyor ve her dalgada 6 artıyor. Bekledikçe ödül, kalan oyun saniyesine göre azalıyor. 10. dalgayı hemen çağırmak 72, 20. dalgayı çağırmak 132, 30. dalgayı çağırmak 192 altın veriyor. Sonsuz modda da artış sürüyor. Aldığın miktar yeni dalga başlığında görünüyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Standard ve Veteran testlerinde 29 molanın tümünde hemen çağırma yapıldı. İki seferde de toplam 3.132 altın bonus alındı ve 30. dalga kazanıldı. Mola süresini tamamen kullanan denemelerde `fc6d1a4` ile her zorlukta 32 kontrol noktası aynı kaldı.
+- [x] Edge’de üç yayın ilk ve tekrarlanan atışları, en yüksek atış hızı ve Rally kontrol edildi. 568 × 220 ile 1440 × 900 arasındaki beş senaryoda dokunma veya tıklama sonrası ödül, kasa, istatistik ve kayıt eşleşti. 30. dalga için 12 saniye kala 192, 6 saniye kala 96 altın alındı. Tekrar dokunmak ve sürenin dolması fazladan ödeme yapmadı.
+- [x] Mola kaydı, eski 15. dalga kaydı, zafer, sonsuz moda dönüş, yenilgi ve tekrar başlatma testleri geçti. Fiziksel iPhone testi yapılmadı.
+
+## Ejderha ve birlikler
 
 - [x] 20. dalganın ejderhasını baştan çizdim. Kanatları, kuyruğu ve pençeleri uçuşta farklı ritimlerle salınıyor. Başını eğip çenesini açtığında alev ağzından çıkıyor. Küçük ekranlarda kanatları için can çubuğunun altında yer açtım.
 - [x] Askerler, kurt binicisi, dev ve Kara Kral yeni yüzleri, zırhları ve pelerinleriyle keşif rehberinde ve savaşta aynı görünüyor. Komutanlar ve seçkin birlikler artık boylarından da ayırt edilebiliyor.

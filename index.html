@@ -39,6 +39,7 @@ const ENEMY_IDLE_BOB_PX=1.6;    // breathing bob while standing at the gate
 const ENEMY_IDLE_BOB_HZ=1.1;    // breathing speed, cycles per second
 const ENEMY_STOP_SETTLE_MS=280; // squash that eases out when an enemy stops at the gate
 const ENEMY_STOP_SQUASH=.04;
+const BOW_DRAW_MS=510,BOW_SNAP_MS=62,BOW_RELOAD_MS=175,BOW_FLIGHT_MS=138;
 const WEAPON_RECOIL_MS=240;     // full weapon kick-and-return time per shot (was 200)
 const WEAPON_KICK_SHARE=.16;    // share of that time spent snapping back; the rest eases forward
 const WEAPON_RETURN_OVERSHOOT=1.6; // ease-out-back overshoot when the weapon returns
@@ -164,7 +165,7 @@ const CONFIG={
  rally:{name:'Rally',key:'Q',duration:5,cooldown:31,amount:.65,color:'#ffc355'},
  frost:{name:'Frost Bell',key:'E',duration:4,cooldown:35,amount:.68,color:'#87edff'}
  },
- dt:1/60,gold:70,wall:232,ground:540,break:12,bonus:2,heal:.12,
+ dt:1/60,gold:70,wall:232,ground:540,break:12,earlyCall:{base:24,growth:6},heal:.12,
  tiers:[ // name, investment required, price, damage, speed multiplier, projectile speed, blast radius
  ['Longbow',0,0,18,1,870,0],['Crossbow',6,180,30,1.18,1050,0],
  ['Ballista',16,480,54,1.12,1150,0],['Fire catapult',30,1050,117,.8,710,92],['Arcane cannon',42,1750,160,1.12,980,66]],
@@ -551,7 +552,19 @@ function scouts(n){
 class WaveManager{
  constructor(){this.num=0;this.rest=0;this.left=0;this.timer=0;this.endless=false;this.begin()}
  begin(){this.num++;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num)}
- skip(){if(this.rest){game.earn(Math.ceil(this.rest*C.bonus));this.begin();sound.play('horn');save()}}
+ // One price for the button and payout. A full first second to choose at 1×.
+ callGold(){
+ if(this.rest<=0)return 0;
+ const full=C.earlyCall.base+(this.num-1)*C.earlyCall.growth;
+ const seconds=Math.ceil(Math.min(this.rest,C.break)-1e-8);
+ return Math.ceil(full*seconds/C.break)
+ }
+ skip(){
+ const amount=this.callGold();
+ if(!amount||game.state!=='playing'||game.offer.length)return 0;
+ game.earn(amount);this.begin();sound.play('horn');save();
+ return amount
+ }
  tick(dt){
  if(this.rest){this.rest-=dt;if(this.rest<=0){this.begin();sound.play('horn')}return}
  if(this.left){this.timer-=dt;if(this.timer<=0){
@@ -579,6 +592,9 @@ class UpgradeSystem{
  track('buy');if(k==='tier'){this.tier++;track('tier');if(this.tier===C.tiers.length-1)heraldry(5);burst(165,260,'#ffca47',35);sound.play('forge',this.tier)}
  else{this.level[k]++;if(k==='hp')game.tower.hp+=C.upgrades.hp[6];sound.play('buy')}save()}
 }
+function volleyInterval(t){
+ return 1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1))
+}
 class Weapon{
  constructor(){this.cd=0;this.angle=.28;this.recoil=0}
  tick(dt){this.cd-=dt;this.recoil=Math.max(0,this.recoil-dt*1000/WEAPON_RECOIL_MS);
@@ -586,7 +602,7 @@ class Weapon{
  if(!targets.length)return;
  this.angle=Math.atan2(targets[0].y-26*targets[0].z-266,targets[0].x-156);
  if(this.cd>0)return;
- let t=game.up.tier;this.cd=1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1));this.recoil=1;
+ let t=game.up.tier;this.cd=volleyInterval(t);this.recoil=1;
  for(let i=0;i<val('multi');i++)game.shots.push(new Projectile(null,targets[i%targets.length],i));
  sound.play(strikeNames[t])
  }}
@@ -1434,6 +1450,13 @@ function cog(x,y,r){
  for(let i=0;i<8;i++){local(0,0,1,i*PI/4);line('#d58225',3,0,0,0,-r*.71);end()}
  bolt(0,0,r*.43);end()
 }
+// Each half bends independently around the grip. The arrow's rear and the
+// string use one moving point, even when the cooldown changes during Rally.
+const bowArt=[
+ {x:-24,y:72,tail:-75,flex:19,track:0,shrink:.60},
+ {x:-11,y:56,tail:-86,flex:14,track:-9,shrink:.68},
+ {x:-22,y:82,tail:-98,flex:16,track:-9,shrink:.59}
+];
 function bowLimb(t){
  const tall=t===2,iron=t===1;
  let d=tall?'M20 -7 C56 -34 35 -66 -8 -82 Q-21 -85 -21 -99 C-49 -83 -18 -71 -9 -63 Q11 -46 4 -12Z':
@@ -1459,7 +1482,7 @@ function bowLimb(t){
  }
 }
 function dartArt(t){
- let tail=[-75,-86,-98][t],tip=roof[t].tip,thick=t===2?7:4;
+ let tail=bowArt[t].tail,tip=roof[t].tip,thick=t===2?7:4;
  line(midnight,thick+4,tail,0,tip-9,0);
  line(t===1?'#a3e5f7':'#e9903c',thick,tail,0,tip-12,0);
  line('#fff7bf',1.8,tail,-thick*.43,tip-14,-thick*.43);
@@ -1496,7 +1519,10 @@ function armory(){
  box(-width+4,7,width*2-8,7,grad(7,7,...gilt),2,midnight,1.5);
  for(let i=-1;i<2;i++)bolt(i*(width-8),5,3)
  });
- if(t<3)cut('dart'+t,t,300,48,dartArt);
+ if(t<3){
+ cut('dart'+t,t,300,48,dartArt);
+ paint('bowHalf'+t,104,120,()=>{ctx.translate(50,108);bowLimb(t)})
+ }
  cut('rig'+t,t,300,222,()=>{
  if(t<3){
  if(t){
@@ -1517,7 +1543,6 @@ function armory(){
  cog(-60,11,18);cog(48,5,14);
  }else{medal(-55,10,10,'#58dcff');stroke('M-25 8 Q-28 31 -5 13',midnight,4)}
  }
- for(let d of [-1,1]){local(0,0);ctx.scale(1,d);bowLimb(t);end()}
  if(!t){
  box(-10,-22,21,44,grad(-22,44,...ruby),4,midnight,3);
  for(let i=-18;i<=18;i+=9)line('#ffc84c',2.5,-9,i-2,9,i+3)
@@ -1559,23 +1584,58 @@ function armory(){
  cut('weapon'+t,t,310,t===3?294:236,()=>weaponBody(t,0,0,true))
  }
 }
-function weaponBody(t,recoil,time,preview=false){
- if(t<3){
- let y=t===0?73:t===1?56:82,tip=t===0?-24:t===1?-11:-22;
- let tail=[-74,-85,-97][t]+recoil*recoil*65;
- for(let d of [-1,1]){
- line(midnight,t===2?7:5,tip,y*d,tail,0);
- line(t===2?'#ffd36c':'#fffad2',t===2?3.8:2.3,tip,y*d,tail,0);
- if(t===2){line(midnight,4,tip+9,y*d,tail+13,0);line('#fff0b1',1.7,tip+9,y*d,tail+13,0)}
+// Lead the first shot as a target approaches. Only the drawing looks ahead,
+// so a newly acquired target can still be hit on the original simulation tick.
+function bowMotion(t,w){
+ const period=volleyInterval(t),span=Math.min(BOW_DRAW_MS/1000,period*.72);
+ let wait=w.cd-acc;
+ if(wait<span){
+ let edge=C.wall+val('range'),eta=Infinity;
+ for(const e of game.enemies){
+ if(e.hp<=0)continue;
+ if(e.x<=edge){eta=0;break}
+ let pace=e.v*(e.haste||1);
+ if(e.chilled>game.time)pace*=1-C.schools[1].power;
+ if(game.active('frost'))pace*=1-C.skills.frost.amount;
+ eta=Math.min(eta,(e.x-edge)/pace)
  }
+ wait=Math.max(wait,eta)
+ }
+ const u=clamp(1-wait/span),draw=u*u*(3-2*u);
+ const age=w.recoil>0?(1-w.recoil)*WEAPON_RECOIL_MS+acc*1000:Infinity;
+ const periodMs=period*1000;
+ const snap=Math.min(BOW_SNAP_MS,periodMs*.2),reload=Math.min(BOW_RELOAD_MS,periodMs*.38);
+ const free=clamp((age-snap)/(reload-snap));
+ let pull=.23+.77*draw;
+ if(age<snap)pull=.5+.5*cos(PI*age/snap);
+ else if(free<1)pull=free*pull-.135*sin(free*TAU)*(1-free);
+ return {pull,loaded:ease((free-.24)/.76)}
+}
+function drawBow(t,pull,loaded){
+ const b=bowArt[t],shift=b.flex*(.55-pull),height=1-.095*pull;
+ const tip=b.x+shift,y=b.y*height;
+ const tail=b.x+b.flex*.55+(b.tail-b.x-b.flex*.55)*pull;
+ const thread=t===2?'#ffda75':'#fff8c9';
+ for(let d of [-1,1]){
+ line(midnight,t===2?7:5,tip,y*d,tail,b.track);
+ line(thread,t===2?3.8:2.6,tip,y*d,tail,b.track);
+ if(t===2){line(midnight,4,tip+9,y*d,tail+13,b.track);line('#fff0b1',1.7,tip+9,y*d,tail+13,b.track)}
+ local(0,0);ctx.transform(1,0,-shift/b.y,-d*height,0,0);
+ put('bowHalf'+t,-50,-108);end()
  }
  stamp('rig'+t,0,0);
+ if(loaded>0)stamp('dart'+t,tail-b.tail,b.track,1,0,loaded)
+}
+function weaponBody(t,recoil,time,preview=false,motion=null){
  if(t<3){
- stamp('dart'+t,-12*recoil,t?-9:0,1,0,clamp(1-recoil*1.22));
+ drawBow(t,motion?.pull??1,motion?.loaded??1);
  if(t===2)medal(-9,8,16,'#ed3813');
  else if(t===1)medal(8,4,10,'#3acbff');
- else bolt(0,7,6)
- }else if(t===3){
+ else bolt(0,7,6);
+ return
+ }
+ stamp('rig'+t,0,0);
+ if(t===3){
  let flare=1-.44*recoil;
  light('heat',88,-89,1.55,.8);
  for(let j=-1;j<=1;j++)stamp('flame'+((Math.floor(time*16)+j+8)%8),89+16*j,-95+Math.abs(j)*6,(j?.87:1.27)*flare*(preview?.85:1),j*.28);
@@ -1604,16 +1664,17 @@ function drawWeapon(t,menu){
  drawCarriage(t);
  local(px,py,p.scale,angle+(t===3?.27:-.045)*draw);
  ctx.translate(-draw*(6+t*2),0);
- weaponBody(t,recoil,time);
+ const motion=t<3&&!menu&&!reduced()?bowMotion(t,w):null;
+ weaponBody(t,recoil,time,false,motion);
  if(recoil>.08)light(t===4?'aura':t===3?'heat':'shine',p.tip,t===3?-88:0,1.65*recoil,.84*recoil);
  end()
 }
 const visualFlights=new WeakMap();
 function launchArt(s,target){
- let t=s.t,p=roof[t],a=roofAngle(t,game.tower.weapon),q=t===3?-89:t===1||t===2?-9:0;
+ let t=s.t,p=roof[t],a=roofAngle(t,game.tower.weapon),q=t===3?-89:t<3?bowArt[t].track:0;
  let dx=p.x+cos(a)*p.tip-sin(a)*q-s.x,dy=p.y+sin(a)*p.tip+cos(a)*q-s.y;
  let length=Math.max(1,Math.hypot(target.x-s.x,target.y-target.z*26-s.y));
- visualFlights.set(s,{dx,dy,length,step:C.tiers[t][5]*C.dt})
+ visualFlights.set(s,{dx,dy,length,angle:a,step:C.tiers[t][5]*C.dt})
 }
 // Reserve wing clearance under the boss bar on short landscape displays.
 function dragonScale(){return DRAGON_SIZE-(compact ? .14*clamp((328-H)/108) : 0)}
@@ -2196,7 +2257,16 @@ function drawShot(s){
  }
  if(arc||hot)for(let i=0;i<pts.length-1;i+=compact?2:1){let p=(i+1)/pts.length;light(id,pts[i][0],pts[i][1],.38*p,.74*p,angle,.22*p)}
  if(game.oath&&!s.hostile)light('runeGlow'+game.oath.school,x-10,y,.88,.96,angle,.48);
- stamp('shot'+s.t,x,y,s.hostile?1:1.18,angle);light(id,x,y,s.t>=3?.94:.36,.87)
+ if(!s.hostile&&s.t<3&&v&&!reduced()){
+ // Keep the same arrow on release. Blend from the tip to the flight center.
+ const dist=Math.min(v.length*.6,C.tiers[s.t][5]*BOW_FLIGHT_MS/1000);
+ const u=clamp((s.travel-v.step*(1-clamp(acc/C.dt)))/dist),p=u*u*(3-2*u);
+ const scale=1-p*bowArt[s.t].shrink,heading=v.angle+(angle-v.angle)*p;
+ local(x,y,1,heading);
+ stamp('dart'+s.t,-roof[s.t].tip*scale*(1-p),0,scale,0,1,1-p*.32);
+ end()
+ }else stamp('shot'+s.t,x,y,s.hostile?1:1.18,angle);
+ light(id,x,y,s.t>=3?.94:.36,.87)
 }
 function animatedDetails(){
  let live=0;for(let o of flourishes)if(game.time-o.start<o.duration)flourishes[live++]=o;flourishes.length=live;
@@ -3124,7 +3194,7 @@ class UI{
  this.screen='';this.clock=0;this.down=null;this.reset();
  // Keep handlers for the always-visible controls out of the render loop.
  this.control={
- speed:[1,2,3].map(n=>()=>speed=n),pause:()=>paused=true,skip:()=>game.wave.skip(),
+ speed:[1,2,3].map(n=>()=>speed=n),pause:()=>paused=true,skip:()=>{this.callReward=game.wave.skip()},
  info:()=>{this.info=!this.info;this.tip=null},help:()=>this.openGuide(),slow:()=>{slowMo=!slowMo},
  inspect:()=>this.inspectKeep(),shop:()=>{this.sheet=true;this.selected=null;this.notice=''},
  tab:groups.map((_,i)=>()=>{this.tip=this.selected=null;this.notice='';this.tab=i}),
@@ -3141,7 +3211,7 @@ class UI{
  }
  reset(){
  this.reveal=0;this.newHonor=0;this.region=null;this.sealing=false;this.hall=-1;this.purse=0;this.plan=false;this.closePanels();this.chosen=null;this.notice='';this.failedUntil=0;this.popUntil=0;this.damageUntil=0;this.confirm=false;
- this.book=0;this.squad=null;this.report=null;this.reward=0;this.eventKey=-1;this.tipWave=0;this.pendingTip=null;this.animateUntil=0;this.source='';this.bossId=0;this.resetUntil=0
+ this.book=0;this.squad=null;this.report=null;this.reward=0;this.callReward=0;this.eventKey=-1;this.tipWave=0;this.pendingTip=null;this.animateUntil=0;this.source='';this.bossId=0;this.resetUntil=0
  }
  closePanels(){this.sheet=this.help=this.info=this.settings=false;this.tip=this.selected=null}
  layer(){
@@ -3298,11 +3368,16 @@ class UI{
  if(this.report?.n!==w.num+1)this.report=scoutReport(w.num+1);
  let r=this.report,width=Math.min(W*.747,670*s),x=Math.max(W*.233,(W-width)/2),n=r.n;
  slab(x,y,width,91*s,false);
- let b=Math.min(174*s,width*.315);
+ let b=Math.min(174*s,width*.34);
  let f=reduced()?1:ease((this.clock-this.eventAt)/225);
  type(this.eventName+(this.reward?'   +'+this.reward+'g':'')+(this.purse?'   +'+this.purse+(this.purse===1?' crown':' crowns'):''),x+16*s,y+(20+5*(1-f))*s,(15+2*f)*s,U.gold,width-b-40*s,'left',true);
  type('Next in '+secondsLeft(w.rest)+'s   •   '+(r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed'+(r.threat?'   ·   '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':''):r.threat||cardHints[n]||'Wave '+n),x+16*s,y+44*s,14*s,U.text,width-b-45*s,'left');
- this.button(x+width-b-10*s,y+9*s,b,44*s,'Start now   +'+Math.ceil(w.rest*C.bonus)+'g',this.control.skip,'cta',15*s);
+ const bx=x+width-b-10*s;
+ this.button(bx,y+9*s,b,44*s,'',this.control.skip,'cta',15*s,null,'early-call');
+ const by=y+(31+(this.downOn()&&!reduced()?1:0))*s;
+ type('Start now',bx+b*.28,by,15*s,U.text,b*.48);
+ coin(bx+b*.593,by,Math.min(.75*s,b/220));
+ type('+'+w.callGold(),bx+b*.805,by,17*s,'#fff3a2',b*.31);
  rule(x+14*s,y+59*s,width-28*s);
  let rw=width-b-20*s;
  let hover=this.area(x+5*s,y+5*s,rw,82*s,this.control.help,'next-book');
@@ -3683,6 +3758,9 @@ class UI{
  if(this.eventKey===key)return;
  this.eventKey=key;this.eventAt=this.clock;
  this.eventName=w.rest?'Wave '+w.num+' cleared':w.num%10===0?C.phase.names[C.bosses[(w.num/10-1)%3]]:C.assault.waves.includes(w.num)?'Assault wave '+w.num:officer(w.num)?officer(w.num)[1]:'Wave '+w.num+'  ·  '+C.regions[province(w.num)][1];
+ if(!w.rest&&this.callReward){
+ this.eventName+='    +'+this.callReward+'g';this.callReward=0
+ }
  if(!w.rest&&w.num!==this.tipWave){
  this.tipWave=w.num;this.tipAt=this.clock+1180;this.tipEnd=0;
  this.pendingTip=hintText[w.num]&&!(prefs.tips&(1<<w.num))?hintText[w.num]:null
