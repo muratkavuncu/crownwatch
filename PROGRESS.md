@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Dokunarak vuruşu gösterme (Claude)
+
+- [x] 2. dalgadan itibaren, dokunarak vuruş ilk kez hazırken sahada bir düşman varsa, kapıya en yakın düşmanın üstünde yaklaşık 2 saniye nabız gibi atan turuncu bir nişangâh çıkıyor. Üstünde "Tap!" yazıyor.
+- [x] Bu gösterim yalnızca bir kez çıkıyor. Bilgi tercihlerde saklanıyor (`prefs.tips` 24. bit). Oyuncu kendi başına vuruş yaparsa gösterim hiç çıkmıyor.
+- [x] Hareketi azaltma seçeneği açıksa nişangâh nabız atmadan sabit duruyor. 7. dalgadaki yazılı ipucu da yerinde kaldı.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Nişangâh 568×320, 844×390 ve 1440×900 boyutlarında şövalyenin üstünde doğru konumda göründü.
+- [x] 2,2 saniye sonra ve oyuncu vuruş yapınca bit kaydedildi. Konsolda hata yok.
+
 ## Sonucu paylaşma (Claude)
 
 - [x] Zafer ve yenilgi ekranlarına "Main menu" butonunun yanına "Copy result" butonu eklendi. Duraklatma ekranında bu buton görünmüyor.
