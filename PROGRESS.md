@@ -1,5 +1,20 @@
 # Crownwatch
 
+## What's new · Kale ve cephanelik
+
+**Kaleye dokunarak** savaşı durdurabilir, mevcut silahını ve bir sonraki kademeyi yan yana inceleyebilirsin. Masaüstünde **Armory** düğmesi de aynı ekranı açıyor. Hasarı, atış hızını, gereken silah seviyesini ve eksik altını buradan kontrol edebilirsin. Son kademede bir önceki silahı görürsün.
+
+- [x] Yaydan büyülü topa kadar beş silahı büyüttüm ve surların önüne taşıdım. Atış, geri tepme ve merminin göründüğü başlangıç noktası her kademeye göre değişiyor.
+- [x] Kuleler, çatılar, kapı ve süslemeler kademeyle gelişiyor. Sancağın üstündeki beş taş, sonraki kademe için gereken silah seviyeleriyle doluyor. Can yükseltmesi kapıyı güçlendiriyor, zırhla yanlara kalkanlar ekleniyor, yenilenmeyle kapının üstünde yeşil bir taş parlıyor.
+- [x] Beş ayrı atış sesi, düşman türüne göre isabet ve düşüş sesleri, patlamalar, altın, alışveriş ve kademe ezgileri eklendi. Müzikte telli çalgı ve davul seslerini yeniledim. Sesler tarayıcıda üretilip tekrar kullanılıyor. Oyun tek dosya olarak çevrimdışı çalışıyor.
+
+### Kontroller
+
+- [x] Önceki `5b8567d` sürümüyle aynı rastgele sayı dizisini ve satın alma sırasını kullandım. Standard ve Veteran için 32’şer kayıt noktası eşleşti. İki seferde de 15. dalgadaki kayıt açıldı ve 30. dalgada 686 öldürme, 26.680 altın ve 1.624 en yüksek vuruşla zafer geldi. Yükseltmesiz denemeler iki sürümde de 5. dalgada bitti.
+- [x] Edge’de 568 × 220, 750 × 369, 844 × 390 ve 1440 × 900 ölçülerinde kaleyi açma, savaşın durması, satın alma ve savaşa dönüş geçti. Dokuz boyutta etkin hedefler en az 44 × 44 CSS piksel kaldı. Gündüz, gece, hasarlı kale ve beş kademenin çizimlerini kontrol ettim. Dokunarak 3× hızda 10. dalgaya ulaştım.
+- [x] Eski v1 kaydı, zafer, sonsuz mod, 31. dalgayı yeniden yükleme, yenilgi, yeniden başlama, ses ayarları ve arka plana geçiş doğrulandı. 47 ses örneğinin tamamında sinyal vardı. Çalım bitince etkin ses sayısı sıfıra döndü.
+- [x] Paralel tarayıcı testinde ilk dokunma kontrolü bir kez başarısız oldu. Tek başına çalıştırılan aynı test ve beş ayrı ilk dokunuş denemesi geçti. Fiziksel iPhone Safari performansı ve hoparlör çıkışı ölçülmedi.
+
 ## What's new · Royal Court
 
 **Start Campaign** ile Kral Aldric, İzci Mira veya Muhafız Bram’ı seç. Ardından ateş, buz, yıldırım veya zehir mührüyle kuleye özel bir güç kat. Dört bölgeyi geçerken silah kademenle birlikte kalen de değişiyor. 5, 15 ve 25. dalgalarda birer kaptan çıkıyor. Kalkanlar arkadaki birlikleri koruyor, kaptanlar çevrelerindekileri hızlandırıyor. Süvariler öncü birlikleri yakalayınca hücuma kalkıyor. Frost Bell bu düzeni bozuyor.
