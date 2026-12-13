@@ -1,5 +1,27 @@
 # Crownwatch
 
+## Arayüz düzeni (Claude)
+
+- [x] Telefonda kartın altındaki fiyat çubuğuna dokununca geliştirme anında satın alınıyor. Kartın kendisine dokunmak eskisi gibi ayrıntıyı gösteriyor.
+- [x] Fiyat çubukları durumu söylüyor:
+  - alınabiliyorsa "Buy 25g"
+  - para yetmiyorsa "150g · need 60"
+  - kademe gerekiyorsa kilit ikonuyla "Locked · Tier III"
+- [x] Üst çubuktaki üç hız butonu tek butona indi; her dokunuş 1× → 2× → 3× arasında döner. Ses butonu duraklatma menüsüne taşındı.
+- [x] Altın göstergesi büyüdü ve kendi kutusuna alındı. Alınabilir bir geliştirme varsa Upgrades butonunda altın bir nokta yanıyor.
+- [x] Alt şeritteki rehber butonu kaldırıldı; kalan üç buton genişledi. Rehber artık dalga etiketinden ve duraklatma menüsündeki kitap butonundan açılıyor. Duraklatma menüsünden açılınca kapatıldığında menüye dönülüyor.
+- [x] Geliştirme panelindeki "Tier 2 0/6" sekmesi "Next: Crossbow" oldu ve altına ilerleme çubuğu eklendi.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Edge'de 568×320, 844×390 ve 1440×900 boyutlarında savaş, geliştirme ve duraklatma ekranları kontrol edildi.
+- [x] Dokunma testleri:
+  - Fiyat çubuğu ilk sırada yakalanıyor ve satın alıyor (130→105 altın, Damage Lv 1).
+  - Kart gövdesi satın almadan seçiyor.
+  - Parası yetmeyen fiyat uyarı veriyor.
+  - Hız butonu 1→2→3→1 dönüyor.
+- [x] Konsolda hata yok. Fiziksel iPhone testi yapılmadı.
+
 ## Dalga arası seçimler (Claude)
 
 - [x] Kalıntı seçimi artık 5, 10, 15, 20 ve 25. dalgalardan sonra geliyor. Böylece seçim sayısı 4'ten 5'e çıktı ve boss zaferleri de bir seçimle ödüllendiriliyor.
