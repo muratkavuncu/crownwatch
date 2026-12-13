@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Harcanmamış altın uyarısı (Codex, Claude inceledi)
+
+- [x] Dalga arası bittiğinde, eldeki altın alınabilecek en ucuz yükseltmenin üç katından fazlaysa bir ipucu çıkıyor: "Gold left unspent: upgrades work between waves and during them".
+- [x] İpucu her oyuncuya bir kez gösteriliyor ve ipucu kaydındaki boş bit 25'e yazılıyor. Ayarlardaki "Reset tutorial tips" ile yeniden açılıyor.
+- [x] Kontrol `WaveManager.begin()` içinde yapılıyor. Dalga ister Start düğmesiyle ister sayaçla başlasın, kontrol çalışıyor. İlk dalgada ve menüde çalışmıyor.
+- [x] Claude ipucunun ekranda kalma süresini 1,45 saniyeden 4 saniyeye çıkardı, çünkü normal mesaj süresi okumaya yetmiyordu.
+- [x] Oyun dengesi değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] İpucu 2. dalgada çıktı, 3. dalgada tekrar çıkmadı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında metin sığdı. Konsolda hata yok.
+
 ## Mağazada "Next wave" ipucu (Codex, Claude inceledi)
 
 - [x] Dalga arasında, sıradaki dalgaya en iyi karşılık veren yükseltme kartına küçük, altın renkli bir "Next wave" etiketi konuyor.

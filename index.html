@@ -618,7 +618,13 @@ function scouts(n){
 }
 class WaveManager{
  constructor(){this.num=0;this.rest=0;this.left=0;this.timer=0;this.endless=false;this.begin()}
- begin(){this.num++;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num)}
+ begin(){this.num++;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num);
+ // Both Start and the break timer reach here, as does the initial wave.
+ const bit=1<<25;
+ if(this.num>1&&game.state==='playing'&&!(prefs.tips&bit)){
+ const cheapest=Math.min(...Object.keys(C.upgrades).filter(k=>game.up.can(k)).map(k=>game.up.cost(k)).filter(Number.isFinite));
+ if(game.gold>3*cheapest){ui.message('Gold left unspent: upgrades work between waves and during them');ui.until=performance.now()+4000;ui.wake(ui.until);prefs.tips|=bit;storePrefs()}
+ }}
  // One price for the button and payout. A full first second to choose at 1×.
  callGold(){
  if(this.rest<=0)return 0;
