@@ -1,5 +1,34 @@
 # Crownwatch
 
+## What's new · 13 Aralık 2026
+
+Kulenin canını, altını, yeteneklerin etki ve bekleme sürelerini savaş ekranından takip edebilirsin. Mağaza sekiz silah geliştirmesini aynı sayfada gösteriyor. Relic seçimini onaylamadan önce değiştirebilirsin. Müzik gündüz, gece ve boss karşılaşmalarında değişiyor. Başlıktaki veya duraklatma ekranındaki dişliden müziği, efektleri, sarsıntıyı, hareketi ve ipuçlarını yönetebilirsin.
+
+### Arayüz ve ses çalışması
+
+- [x] İlk 10 dalgada saptanan sorunlar ve öncelik sırası [UX denetiminde](UX_AUDIT.md). Ortak renk, yazı, aralık, kenar, gölge ve ışık değerleri kullanıldı. Başlıklarda serif, küçük sayılarda ve yönergelerde düz yazı tipi seçildi. Koyu yüzeyler değişen gökyüzünde metni okunur tutuyor.
+- [x] Eylemler parmağı aynı düğmenin üzerinde kaldırınca gerçekleşiyor. Dışarı kaydırarak vazgeçmek, eski kaydı değiştirmeden geri dönmek ve relic seçimini gözden geçirmek mümkün. Mağaza açıkken savaş duruyor. Satın alma, eksik altın, kilit ve azami seviye ayrı durumlar. Masaüstünde tek tıkla alım ve Info korunuyor.
+- [x] İlk dalgalardaki ipuçları gösterildikçe kaydediliyor. Dalga ödülü ve erken başlatma bonusu ayrı. Boss çubuğu, yarı can işareti, ikinci faz uyarısı ve kule hasarı okunaklı. Altın animasyonları bilgi katmanının arkasında. Sonuç ekranında istatistikler ve relic’ler var. Yenilgi önerisi son hasarın kaynağına göre seçiliyor.
+- [x] Ekran geçişi 215 ms, başlık vurgusu 245 ms. İkisi de gerçek zamanda çalışıyor ve girişi engellemiyor. Sistem hareket tercihi varsayılan olarak izleniyor. Azaltılmış hareket sarsıntıyı ve süs animasyonlarını kısıtlıyor. Ses ve erişilebilirlik tercihleri ayrı bir `crownwatch_preferences` anahtarında. `crownwatch_v1` kayıt biçimi ve denge değerleri değişmedi.
+- [x] Web Audio ile beş silaha, dokuz düşmanın isabet ve ölümüne, üç boss’un giriş ve ikinci fazına ayrı sesler üretildi. Arayüz, müzik ve efektlerin ayrı çıkışları var. Kritik anlarda müzik kısılıyor. Sık gelen altın sesleri tizleşiyor. Küçük perde ve seviye farkları oyun rastgeleliğinden bağımsız. Ses sınırları, ortak yankı ve kompresör yoğun anlarda yükü denetliyor.
+- [x] Kalıcı düğme işleyicileri, dokunma alanları ve yükseltme değerleri tekrar kullanılıyor. Sabit paneller geçişten sonra yalnızca gerektiğinde çiziliyor. Telefonda mevcut 88 normal parçacık, yazılarla birlikte 120 parçacık ve 28 ek görsel efekt sınırları korundu. Grafikler ve sesler tek `index.html` içinde, harici bağımlılık yok.
+
+### Doğrulama
+
+- [x] Önceki ve yeni dosya Edge’de çevrimdışı açıldı. 844 × 390 ve 750 × 369 oyun alanlarında dokunma girdisiyle gerçek zamanlı olarak 10. dalgaya ve ogre karşılaşmasına ulaşıldı. İkinci ölçüde ekranın iki yanından 47’şer, altından 21 CSS piksel ayrıldı. Her iki koşuda 10. dalga başında 94 öldürme ve 500 can vardı. Üç ana boyutta, 1440 × 900 dahil, tasarım aşamalarının görüntüleri incelendi.
+- [x] 568 × 220 ile 1440 × 900 arasındaki dokuz boyutta ekranlar ve düğmeler tarandı. 1095 × 684 boyutunda başlıktaki küçük düğmeler büyütüldü. Tekrar testinde etkin hedefler en az 44 × 44 CSS piksel, sınırlar içinde ve çakışmasızdı. 3× piksel yoğunluğunda çizim ölçeği 2’de kaldı. Ana renk çiftlerinde hesaplanan kontrastlar açık metin / lacivert için 15,31:1, kahverengi / parşömen için 11,18:1, açık metin / yeşil fiyat için 6,65:1 ve açık metin / kırmızı düğme için 6,74:1. Bunlar örnek düz renk ölçümleri. Tüm pikselleri ve erişilebilirlik ölçütlerini kapsayan bir WCAG denetimi yapılmadı.
+- [x] Eski sürümün havada mermi bulunan 15. dalga kaydı yeniden yüklendi. Üzerine yazmaktan vazgeçme, Continue, ilk ipucu, ipucu sıfırlama, sürükleme, sessize alma, sistem hareket tercihi, ayar kalıcılığı, fare, Q/E, Space ve Escape denendi. Tarayıcıda hızlandırılmış simülasyonla 30. dalga zaferi, sonsuz modda 31. dalga, yenilgi ve tekrar başlatma geçti. Test akışlarında konsol hatası görülmedi.
+- [x] Aynı başlangıç dizisiyle, çizimden bağımsız karşılaştırmada Standard ve Veteran için eski ve yeni sürümün 32’şer kontrol noktası eşleşti. Dalga sonu altın yazısı kulenin yanına taşındı. Bu, parçacıkların kullandığı rastgele sayı sırasını da korudu. İki zorlukta da 686 öldürmeyle zafere ulaşıldı.
+- [x] İlk dokunuş öncesi ses bağlamı oluşmadı. İlk dokunuşla çalıştı. Arka plana geçiş ve dönüş işleyicilerinde ses askıya alındı, sonra yeniden çalıştı. Oyun duraklatılmış kaldı. Gündüz, boss ve gece geçişlerinin kanal seviyeleri ölçüldü. Çevrimdışı ses örnekleri dinlendi. Son 15 saniyelik efekt testinde 42 olayın tümünde sinyal vardı. Tepe genliği 0,36, RMS 0,039. Kuyruklar bitince geçici kaynak sayısı normal ve yoğun istek testlerinde sıfıra döndü.
+- [x] Oyun sürümü `17453cf` GitHub Pages üzerinden indirildi ve yerel dosyayla karşılaştırıldı. Ekran görüntüleri, iki ses örneği ve 52 çift içeren yerel galeri proje dışında tutuldu.
+
+### Kalan fiziksel iPhone kontrolü
+
+- [ ] Safari ve Ana Ekran modlarında çentik, alt çubuk, yatay/dikey geçiş, parmakla kaydırıp iptal etme ve tekrar açınca kayıtları kontrol et. Geç dalgalarda 3× hızda 60 fps ve ısınma fiziksel cihazda ölçülemedi.
+- [ ] İlk dokunuşu, kulaklık ve hoparlör dengesini, ekranı kilitleyip geri dönmeyi ve sessiz modun iki konumunu dene. iPhone sessiz moddayken Web Audio duyulmayabilir. Oyun sessiz modu zorla aşmaya çalışmıyor. [Apple’ın ortam sesi açıklaması](https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/ambient?changes=_4) sessiz anahtarının etkisini anlatıyor. [WebKit’teki iOS ses raporu](https://bugs.webkit.org/show_bug.cgi?id=323104) çalışan bir bağlamın hoparlörden ses geldiğini tek başına kanıtlamadığını gösteriyor.
+
+---
+
 ## What's new in the visual overhaul
 
 The valley now changes from sunlit mountain country to a moonlit siege. The keep shows damage as you lose health. Watch for the dragon's wingbeats, the warlord's swing, flying gold and the arcane cannon's burst. All five weapons and all nine enemy types have new artwork. The controls, prices, difficulty and save format are unchanged.
