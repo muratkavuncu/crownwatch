@@ -14,7 +14,7 @@ Work loop rules:
 - [x] (0a29550) Wave-clear recap: on the break screen, show a 1-line summary (kills, gold, damage taken) and the next wave's threat, so breaks feel like a beat rather than dead time.
 - [x] (efe4bb9) Sound polish for new features: relic pick sting variants, Aim toggle click, Midas jingle, execute chop (all synthesized through the existing `compose()`/`voice()`).
 - [x] (2ec5345) Endless mode goals: after wave 30, give every 5th endless wave a named modifier (e.g. "Iron tide: +armor", "Wolf moon: riders double") and track best endless wave on the menu.
-- [ ] Accessibility: a larger-text option in settings, and a colour-blind safe option for the damage, crit and status colours.
+- [x] (276632f) Accessibility: a larger-text option in settings, and a colour-blind safe option for the damage, crit and status colours.
 - [ ] Mobile performance: measure frame time with many enemies at 3×. Cap particles and trail points adaptively if frames exceed 16 ms.
 
 ## Parked
