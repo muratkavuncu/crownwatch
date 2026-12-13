@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Sıradaki dalga simgelerle (Claude)
+
+- [x] Dalga arası şeridinin alt satırında, düz metin listesinin yerine artık sıradaki dalganın her düşman türü küçük bir figür ve sayıyla gösteriliyor (örneğin 5 milis, 4 kurt, 2 şövalye).
+- [x] Yer yetmezse ya da Endless modunda o dalganın özel bir kuralı varsa eski metin listesi gösteriliyor. Kitap simgesine dokunarak ayrıntılara ulaşmak hâlâ mümkün.
+- [x] "Arka planda otomatik duraklatma" maddesi zaten vardı: `background()`, `visibilitychange` ve `pagehide` olaylarında oyunu durdurup kaydediyor. Testte sekme gizlenince oyun duraklama ekranına geçti.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] 8. dalga (5 tür) 568×320 boyutunda, 20. dalga (7 tür, ejderha dahil) 844×390 boyutunda, 29. dalga (6 tür) 1440×900 boyutunda sığdı.
+- [x] Konsolda hata yok.
+
 ## Boss tavsiyesi (Claude)
 
 - [x] Boss gelince, giriş animasyonu bittikten sonra boss çubuğunun hemen altında yaklaşık 5 saniye boyunca tek satırlık bir tavsiye görünüyor:
