@@ -1,6 +1,18 @@
 # Crownwatch
 
-## What's new · Yürüyüş ve atış düzeltmesi
+## What's new · Kale ve manzara
+
+- [x] Dört bölgenin manzarasını geniş tepeler, daha seyrek ağaçlar ve temiz bir yolla sadeleştirdim. Gündüz ve gece renkleri, hava olayları ve katmanların hareketi korundu.
+- [x] Silahı beş kademede de kapının üzerindeki sura oturttum. Kaide, surlar ve yan sütunlar birlikte renk değiştiriyor. Kademe numarası ana sancakta, bir sonraki kademeye ilerleme surdaki beş taşta görünüyor.
+- [x] Fazladan kuleleri, küçük çatıları ve tekrarlayan altın süsleri kaldırdım. Yanan pencereler, hasar izleri, kapı ve savunma yükseltmeleri, sancak ve taş renkleri korundu. Balistada mola paneline yer açtım.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Dört bölgede ana menü, savaş, hasarlı kale, renk seçenekleri, mola ve yükseltme karşılaştırması kontrol edildi. Beş kademede de normal ve azaltılmış hareket ayarlarıyla atış testleri geçti.
+- [x] Edge’de 568 × 220 ile 1440 × 900 arasında dokuz ekran boyutunda rehber sınandı. Dokunma, eski 15. dalga kaydı, zafer, sonsuz moda dönüş, yenilgi ve tekrar deneme kontrolleri geçti. Fiziksel iPhone testi yapılmadı.
+- [x] Oyun dengesi ve kayıt yapısı korunuyor. Standard ve Veteran seferleri 30. dalgada zaferle bitti. Her iki zorlukta da 32 kontrol noktası ve `CONFIG` önceki `fedb616` sürümüyle eşleşti.
+
+## Yürüyüş ve atış düzeltmesi
 
 - [x] Askerlerin dizlerini ve çizmelerini ayırdım. Kollar adımla birlikte sallanıyor. Kurt binicisinin bineği dört pençesini ayrı hareket ettiriyor. Azaltılmış harekette yürüyüş ve saldırı pozları korunuyor.
 - [x] Yay, arbalet ve balista atıştan önce daha belirgin geriliyor. Mancınığın kolu hareket ediyor, büyülü top enerji topluyor. Azaltılmış hareket açıkken de atışı takip edebilirsin. Ekran sarsıntısı ve isabet parlaması bu ayarda kapalı kalıyor.
