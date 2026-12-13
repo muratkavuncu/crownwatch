@@ -1,8 +1,19 @@
 # Crownwatch
 
-## What's new · Yay animasyonu ve erken çağırma
+## What's new · Yürüyüş ve atış düzeltmesi
 
-- [x] Longbow, Crossbow ve Ballista düşman menzile yaklaşırken geriliyor. Kiriş ve ok birlikte hareket ediyor, yay kolları esniyor. Aynı ok bırakıldıktan sonra uçuşa geçiyor. Bu animasyon ilk atışı geciktirmiyor. Azaltılmış hareket açıkken gerilme efekti kapalı.
+- [x] Askerlerin dizlerini ve çizmelerini ayırdım. Kollar adımla birlikte sallanıyor. Kurt binicisinin bineği dört pençesini ayrı hareket ettiriyor. Azaltılmış harekette yürüyüş ve saldırı pozları korunuyor.
+- [x] Yay, arbalet ve balista atıştan önce daha belirgin geriliyor. Mancınığın kolu hareket ediyor, büyülü top enerji topluyor. Azaltılmış hareket açıkken de atışı takip edebilirsin. Ekran sarsıntısı ve isabet parlaması bu ayarda kapalı kalıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Önceki sürümde hem işletim sistemi hem oyun ayarı üzerinden azaltılmış hareket seçildiğinde üç atış boyunca asker ve yay tek pozda kalıyordu. Aynı test artık 115 farklı yürüyüş pozu ve 61 yay gerilme konumu gösteriyor.
+- [x] Yedi düşman türü için yere temas sırasında 1.621 konum karşılaştırmasında en büyük yatay fark 0,001 pikselin altında kaldı. Beş silah kademesinde iki hareket ayarında da hazırlık ve atış kontrol edildi.
+- [x] `a7b7e3e` ile Standard ve Veteran seferlerindeki 32’şer kontrol noktası eşleşti. Edge’de eski kayıt, zafer, sonsuz moda dönüş, yenilgi ve tekrar deneme testleri geçti. Fiziksel iPhone testi yapılmadı.
+
+## Yay animasyonu ve erken çağırma
+
+- [x] Longbow, Crossbow ve Ballista düşman menzile yaklaşırken geriliyor. Kiriş ve ok birlikte hareket ediyor, yay kolları esniyor. Aynı ok bırakıldıktan sonra uçuşa geçiyor. Bu animasyon ilk atışı geciktirmiyor.
 - [x] **Start now** düğmesindeki en yüksek ödül 24 altınla başlıyor ve her dalgada 6 artıyor. Bekledikçe ödül, kalan oyun saniyesine göre azalıyor. 10. dalgayı hemen çağırmak 72, 20. dalgayı çağırmak 132, 30. dalgayı çağırmak 192 altın veriyor. Sonsuz modda da artış sürüyor. Aldığın miktar yeni dalga başlığında görünüyor.
 
 ### Doğrulama · 13 Aralık 2026
