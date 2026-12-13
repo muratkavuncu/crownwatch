@@ -1,5 +1,19 @@
 # Crownwatch
 
+## İlerlemeyi silme (Claude)
+
+- [x] Royal court'taki Records sekmesinin sol altına "Erase progress" butonu eklendi. Ayarlar sağ sütunu zaten dolu olduğu için buton oraya konmadı. Silinen veriler de bu sayfada gösteriliyor.
+- [x] Silme iki adımlı:
+  - İlk dokunuşta buton "Tap again to erase" olarak değişiyor ve 4 saniye bekliyor.
+  - Bu süre içinde ikinci dokunuşta silme yapılıyor ve sayfa yeniden yükleniyor.
+- [x] Silinenler: kayıtlı oyun, Standard ve Veteran en iyi dalgaları, Royal court (taçlar, yetenekler, görevler, rekorlar, son oyunlar). Ses ve görünüm ayarları korunuyor.
+- [x] Silmeden hemen önce kayıt yazma kapatılıyor. Böylece sayfa kapanırken yapılan otomatik kayıt, silinen verileri geri yazamıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Yerel sunucuda (http) 999 öldürme, 5 taç ve 12. dalga rekoru kaydedildi. İki dokunuştan sonra sayfa yeniden yüklendi ve hepsi sıfırlandı. "Larger text" ayarı korundu.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında butonlar sığdı. Konsolda hata yok.
+
 ## Ana menüde günlük görevler (Claude)
 
 - [x] Ana menünün alt satırı artık günlük görevleri de gösteriyor:

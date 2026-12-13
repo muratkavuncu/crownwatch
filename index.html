@@ -223,7 +223,9 @@ try{
  // Recent campaigns: at most five, each a small record of safe integers.
  if(Array.isArray(d?.runs))court.runs=d.runs.filter(r=>r&&['id','v','s','w','won','r'].every(k=>Number.isSafeInteger(r[k]))&&r.s>=-1&&r.s<4&&r.w>=0).slice(-5);
 }catch{}
+let erasing=false;
 function storeCourt(){
+ if(erasing)return;
  try{localStorage.setItem(courtKey,JSON.stringify(court));courtDirty=false}catch{}
 }
 function earnCrowns(n){
@@ -3306,6 +3308,7 @@ if(!validRun(resume))resume=null;
 if(!Number.isSafeInteger(best)||best<0)best=0;
 if(!Number.isSafeInteger(veteranBest)||veteranBest<0)veteranBest=0;
 function save(){
+ if(erasing)return;
  if(courtDirty)storeCourt();
  if(!game||game.state==='menu')return;
  if(game.veteran)veteranBest=Math.max(veteranBest,game.wave.num);
@@ -4187,7 +4190,13 @@ class UI{
  type(name,x+16,y+(rh-6)/2,rh<44?14:17,U.text,cw-120,'left');
  type(String(val),x+cw-16,y+(rh-6)/2,rh<44?16:20,U.gold,100,'right')
  });
- type('Records count campaigns on this device.',w*.36,h-18,14,U.soft,w*.66);
+ // Two-step erase: the first tap arms it for 4 s, the second wipes runs, bests, court and records
+ // (settings stay) and reloads. Saving is blocked first so a pagehide save cannot write it back.
+ let armed=this.eraseUntil>this.clock;
+ this.button(12,h-40,166,34,armed?'Tap again to erase':'Erase progress',armed?()=>{
+ erasing=true;try{for(let k of [key,key+'best',key+'veteran',courtKey])localStorage.removeItem(k)}catch{}location.reload()
+ }:()=>{this.eraseUntil=performance.now()+4000;this.wake(this.eraseUntil)},armed?'on':'plain',14);
+ if(w>=700)type('Records count campaigns on this device.',w/2,h-23,14,U.soft,w-380);
  this.button(w-178,h-40,166,34,this.runsView?'Back to records':'Recent runs',()=>this.runsView=!this.runsView,'plain',14)
  }
  recentRuns(w,h,top){
