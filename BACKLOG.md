@@ -32,7 +32,7 @@ Work loop rules:
 - [x] (f51a112) Keyboard help overlay on desktop: press ? (or H) to show every shortcut (Q, E, F, T, S, Space, Esc, mute key) on one small panel. The keys exist but are only scattered through the guide.
 - [x] (26420a1) Daily quests at a glance: a small line on the main menu under Start Campaign ("Quests 1/3 · next crown: defeat 40 foes"), so the Royal court's daily goals are visible without opening it.
 - [x] (11d990b) Erase progress (placed in Records, Settings is full): a two-step "Erase all progress" (tap, then confirm within 4 s) that clears the run, best waves, court and records. Useful for handing the phone to a friend for a fresh start.
-- [ ] Boss intro card: when a boss wave starts, show its name and one-line weakness for 2 s (e.g. "Ogre Warlord · slow, hits the wall hard: buy Stone walls"), so the hardest waves teach instead of just punishing.
+- [x] (54f1a38) Boss intro card: when a boss wave starts, show its name and one-line weakness for 2 s (e.g. "Ogre Warlord · slow, hits the wall hard: buy Stone walls"), so the hardest waves teach instead of just punishing.
 - [ ] Auto-pause when the tab or app goes to the background mid-wave (visibilitychange), so a phone call or app switch never costs the keep.
 - [ ] Wave preview on the break banner: small enemy icons with counts for the next wave, instead of text only, so players can plan Frost/Rally at a glance.
 
