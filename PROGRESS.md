@@ -1,6 +1,18 @@
 # Crownwatch
 
-## What's new · Kale ve manzara
+## What's new · Atışlar
+
+- [x] Yay, arbalet ve balista oklarını renkleri ve siluetleriyle ayırdım. Mancınık alev izli bir kor, büyülü top turkuaz bir kristal fırlatıyor. Oklar ekrandaki kavise göre yön değiştiriyor.
+- [x] Atış izleri silahın ucundan itibaren uzuyor. Çoklu atışlar havada açılıyor. Aynı yere ulaşan atışlar tek bir efektle gösteriliyor, her atışın hasarı ayrı hesaplanıyor.
+- [x] İsabetlerde oklar kıvılcım, mancınık ateş halkası, büyülü top kristalli bir halka oluşturuyor. Kritik vuruşlarda parlama daha büyük. Hareket azaltma açıkken izler ve isabet parlamaları kapanıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Normal ve Veteran seferlerinde önceki sürümle aynı rastgele sayı dizisini kullandım. İki seferde de 32 kontrol noktası eşleşti. 15. dalgada havada atış varken kaydı yükledim, 30. dalgada zaferi, 31. dalgada sonsuz modu ve ayrı bir koşuda yenilgiyi doğruladım. CONFIG ve kayıt biçimi değişmedi.
+- [x] Edge'de masaüstü ve 844×390 telefon görünümünde beş kademenin çıkış, uçuş ve isabet karelerini, çoklu atışı, alevli okları ve azaltılmış hareketi kontrol ettim. Dokuz düşman türüyle 0,25×, 1×, 2× ve 3× hızlarda 480 kare çizildi. Fiziksel iPhone testi yapılmadı.
+- [x] 1200×560 oyun içi videoyu ve beş kademenin görselini yerel qa/shots-preview klasörüne kaydettim. Oyunun çalışması için yalnızca index.html gerekiyor.
+
+## Kale ve manzara
 
 - [x] Dört bölgenin manzarasını geniş tepeler, daha seyrek ağaçlar ve temiz bir yolla sadeleştirdim. Gündüz ve gece renkleri, hava olayları ve katmanların hareketi korundu.
 - [x] Silahı beş kademede de kapının üzerindeki sura oturttum. Kaide, surlar ve yan sütunlar birlikte renk değiştiriyor. Kademe numarası ana sancakta, bir sonraki kademeye ilerleme surdaki beş taşta görünüyor.

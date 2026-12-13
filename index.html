@@ -642,7 +642,7 @@ class Projectile{
  this.p=from?0:val('pierce');this.pen=this.p>0;this.seen=[];this.arc=(this.t===3?105:12)+i*14;this.path=[];
  if(this.t<3){let tx=from?C.wall:target?.x;if(tx!==undefined)this.arc=Math.max(this.arc,Math.abs(tx-this.x)*(from?ENEMY_ARROW_ARC_RATIO:ARROW_ARC_RATIO))}
 this.travel=0;
- if(!from)launchArt(this,target);else if(from.kind==='dragon')exhaleArt(this,from)
+ if(!from)launchArt(this,target,i);else if(from.kind==='dragon')exhaleArt(this,from)
  }
  tick(dt){
  let e=game.enemies.find(a=>a.id===this.target&&a.hp>0);
@@ -655,7 +655,8 @@ this.travel=0;
  this.dead=true;
  if(!e){game.tower.hurt(this.damage,this.t===3?'dragon':'archer');return}
  let radius=C.tiers[this.t][6];
- if(radius){addArt(this.t===3?"blast":"spell",e.x,e.y-e.z*26,.5);burst(e.x,e.y-30,this.t===3?'#ff8124':'#75ffff',15);sound.play(this.t===4?'rupture':'boom')}
+ shotImpact(this,e);
+ if(radius){burst(e.x,e.y-30,this.t===3?'#ff8124':'#75ffff',15);sound.play(this.t===4?'rupture':'boom')}
  for(let a of game.enemies)if(a===e||(radius&&Math.hypot(a.x-e.x,a.y-e.y)<=radius)){
  let n=this.damage*(a===e?1:C.splash)*(1+game.relic('fang')+(a.boss?game.relic('rune'):0)+(a.x-C.wall<=val('range')/2?game.relic('thorn'):0));a.hit(n,this.crit,false,this.pen);
  if(a===e&&game.oath)imbue(this,a);
@@ -1227,8 +1228,8 @@ function cog(x,y,r){
 // Each half bends independently around the grip. The arrow's rear and the
 // string use one moving point, even when the cooldown changes during Rally.
 const bowArt=[
- {x:-24,y:72,tail:-87,flex:25,track:0,shrink:.60},
- {x:-11,y:56,tail:-94,flex:19,track:-9,shrink:.68},
+ {x:-24,y:72,tail:-87,flex:25,track:0,shrink:.55},
+ {x:-11,y:56,tail:-94,flex:19,track:-9,shrink:.65},
  {x:-22,y:82,tail:-107,flex:21,track:-9,shrink:.59}
 ];
 function bowLimb(t){
@@ -1256,20 +1257,41 @@ function bowLimb(t){
  }
 }
 function dartArt(t){
- let tail=bowArt[t].tail,tip=roof[t].tip,thick=t===2?7:4;
- line(midnight,thick+4,tail,0,tip-9,0);
- line(t===1?'#a3e5f7':'#e9903c',thick,tail,0,tip-12,0);
- line('#fff7bf',1.8,tail,-thick*.43,tip-14,-thick*.43);
- local(tip,0,t===2?1.26:1);
- shape('M0 0 L-29 -11 L-23 -2 L-29 11Z',grad(-11,22,...pearl),midnight,3);
- poly('#faffee',-2,0,-26,-8,-21,0);poly('#406299',-2,0,-21,1,-26,8);
- box(-32,-5,6,10,grad(-5,10,...brass),1,midnight,1);
- end();
- local(tail,0);for(let d of [-1,1]){
+ const tail=bowArt[t].tail,tip=roof[t].tip,half=[3,4,5.5][t];
+ const steel=t===1,heavy=t===2;
+ const body=steel?['#e7ffff','#63dbfc','#3475bd','#1f345e']:['#ffeb92','#e69837','#99451d','#5f2931'];
+ const feather=steel?['#c2f9ff','#3bb8ef','#1754af','#281f67']:heavy?['#ffdf63','#ff8a1b','#cf3618','#751d33']:['#ffac7b','#fa3d37','#bf1434','#75193e'];
+ ctx.lineJoin='round';
+ box(tail-2,-half,tip-tail-18,2*half,grad(-half,2*half,...body),2,midnight,3.4);
+ line(steel?'#e0fffe':'#fff6ad',1.35,tail+12,-half*.63,tip-22,-half*.63);
+ local(tail,0,heavy?1.17:1);
+ for(let d of [-1,1]){
  local(0,0);ctx.scale(1,d);
- shape('M0 0 L-8 -11 L13 -11 L27 -2Z',grad(-11,13,'#ffb352','#ff3028','#7f1427'),midnight,2);
- line(cream,1.2,0,-9,9,-3,5,-9,15,-2);end()
- }end()
+ shape(steel?'M-4 0 L-9 -12 H10 L32 -2 25 0Z':'M0 0 L-10 -13 Q5 -14 14 -11 L33 -1 L16 0Z',grad(-13,14,...feather),midnight,2.4);
+ poly(steel?'#a7faff':'#ffde79',0,-10,6,-10,15,-3,10,-4);
+ line('#fffce4ab',1.4,-6,-11,5,-11,13,-9);end()
+ }
+ line('#fff3ac',2.2,-1,0,29,0);end();
+ local(tip,0);
+ if(heavy){
+ shape('M0 0 L-49 -16 -41 -6 -54 0 -41 6 -49 16Z',grad(-16,32,...gilt),midnight,3.4);
+ poly('#ffe797',-5,0,-46,-13,-35,-4,-34,0);poly('#97351e',-6,1,-40,10,-34,3);
+ shape('M-8 0 L-34 -6 -43 0 -34 6Z',grad(-6,12,'#ffe499','#ff5b15','#951021'),'#723025',1.8);
+ line('#fff0b5',2,-33,-3,-17,0);
+ }else if(steel){
+ shape('M0 0 L-36 -13 -47 -5 -39 0 -47 5 -36 13Z',grad(-13,26,...pearl),midnight,3.5);
+ poly('#ffffef',-3,0,-35,-10,-41,-6,-24,-3);
+ poly('#34649d',-3,0,-36,10,-30,2);
+ shape('M-9 0 L-36 -4 -41 0 -36 4Z','#30dafa','#233e77',1.6);
+ }else{
+ shape('M0 0 Q-18 -11 -36 -12 L-28 0 -36 12 Q-18 10 0 0Z',grad(-12,24,...pearl),midnight,3.2);
+ poly('#ffffff',-3,0,-32,-9,-23,0);
+ poly('#47769c',-3,0,-30,9,-23,1)
+ }
+ const band=heavy?-54:steel?-47:-34;
+ box(band-4,-half-2,7,2*half+4,grad(-7,14,...gilt),1,midnight,1.7);
+ if(heavy)box(band-11,-6,4,12,grad(-6,12,...gilt),1,midnight,1);
+ end()
 }
 function armory(){
  for(let t=0;t<5;t++){
@@ -1290,6 +1312,11 @@ function armory(){
  });
  if(t<3){
  cut('dart'+t,t,300,48,dartArt);
+ // Downsample only once to preserve a continuous outline at phone scale.
+ cut('flight'+t,t,130,48,()=>{
+ ctx.imageSmoothingQuality='high';
+ stamp('dart'+t,0,0,1-bowArt[t].shrink,0,1,.86)
+ });
  paint('bowHalf'+t,104,120,()=>{ctx.translate(50,108);bowLimb(t)})
  }
  cut('rig'+t,t,300,222,()=>{
@@ -1448,11 +1475,12 @@ function drawWeapon(t,menu){
  end()
 }
 const visualFlights=new WeakMap();
-function launchArt(s,target){
+function launchArt(s,target,lane=0){
  let t=s.t,p=roof[t],a=roofAngle(t,game.tower.weapon),q=t===3?-89:t<3?bowArt[t].track:0;
  let dx=p.x+cos(a)*p.tip-sin(a)*q-s.x,dy=p.y+sin(a)*p.tip+cos(a)*q-s.y;
  let length=Math.max(1,Math.hypot(target.x-s.x,target.y-target.z*26-s.y));
- visualFlights.set(s,{dx,dy,length,angle:a,step:C.tiers[t][5]*C.dt})
+ const spread=lane-(val('multi')-1)*.5;
+ visualFlights.set(s,{dx,dy,length,angle:a,step:C.tiers[t][5]*C.dt,spread})
 }
 // Reserve wing clearance under the boss bar on short landscape displays.
 function dragonScale(){return DRAGON_SIZE-(compact ? .14*clamp((328-H)/108) : 0)}
@@ -1989,7 +2017,84 @@ function fallen(e){
   if(coins.length<(compact?24:60))coins.push({x:e.x+(i-(COIN_COUNT-1)/2)*14,y:e.y-e.z*45,start:game.time,delay,duration:delay+COIN_FLY_MS/1000})
  }
 }
+// Keep the silhouettes saturated in daylight. Additive light sits behind the painted cores.
+function projectileArt(){
+ cut('shot-1',0,72,32,()=>{
+ line(umber,4,-17,0,19,0);line('#ffcc70',2,-17,-1,17,-1);
+ shape('M27 0 l-17 -6 3 6 -3 6Z',grad(-6,12,...iron),umber);
+ for(let d of [-1,1])poly('#cf4c2c',-17,0,-23,d*6,-13,d*6,-8,0)
+ });
+ // Rolling dark stone, with molten fissures and an incandescent leading rim.
+ cut('cinder',0,48,48,()=>{
+ oval(0,0,19,19,sun(-5,-7,26,'#fffbe4','#ffeb68','#ff7d0c','#b3260a','#5a142c'));
+ const d='M-15 -5 L-8 -15 5 -16 13 -9 17 3 10 14 -2 17 -13 9Z';
+ shape(d,grad(-16,33,'#cf5420','#782334','#431d35','#2d1830'),'#ff9815',1.6);
+ for(let str of ['M-15 -4 L-7 -5 -3 -1 4 -3 10 3 16 3','M-3 -1 L-5 7 -1 11 -2 16','M4 -3 L8 -10 6 -14']){
+ stroke(str,'#ff6510',4.2);stroke(str,'#ffe46c',1.9)
+ }
+ stroke('M-10 -11 L-6 -14 3 -14','#ffd26e',2.3)
+ });
+ for(let f=0;f<8;f++)cut('comet'+f,f,176,62,()=>{
+ const r=sin(f*PI/4),q=cos(f*PI/4);
+ local(57,0);
+ shape('M15 -15 Q-5 -28 -32 '+(-20+r*5)+' L-24 -13 Q-46 -22 -83 '+(-15+6*q)+' L-58 -8 Q-82 -9 -135 '+(7*r)+' Q-88 8 -74 6 L-90 14 Q-63 11 -49 17 L-56 21 Q-29 18 -18 22 Q9 30 21 4Z',wash(-132,0,148,0,'#ff4b1600','#e73813ad','#ff4112','#ed250b'));
+ shape('M13 -12 Q-13 -27 -47 '+(-12+5*r)+' L-34 -8 Q-68 -10 -103 '+(q*6)+' L-42 7 -56 13 Q-23 11 -16 18 Q9 23 19 0Z',wash(-99,0,114,0,'#ff870900','#ff830e','#ffbf19','#fff28f'));
+ shape('M8 -9 Q-14 -15 -35 -7 Q-46 -3 -73 '+(3*r)+' L-25 4 -30 9 Q0 18 11 4Z','#fff9a3');
+ end()
+ });
+ cut('crystal',0,88,50,()=>{
+ shape('M36 0 L-7 -19 -32 0 -7 19Z',grad(-19,38,'#e4feff','#43c7ff','#1753c6','#5124b1'),'#362069',3);
+ poly('#eaffff',32,0,-7,-16,-1,-6);
+ poly('#866fff',31,1,-6,16,-1,6);
+ poly('#344ed5',-27,0,-8,-16,-5,0,-8,15);
+ shape('M29 0 L-5 -8 -21 0 -5 8Z','#faffff','#37fff8',2);
+ poly('#83f5ff',-2,2,18,0,-5,6)
+ });
+ cut('orbit',0,74,72,()=>{
+ const a='M-28 1 C-19 -30 20 -30 28 -1 C19 30 -20 30 -28 1Z';
+ stroke(a,'#4530cb',4);stroke(a,'#84fbff',2.1);
+ for(let d of [-1,1]){jewel(0,22*d,5.5,'#53eafa');jewel(0,22*d,3,'#fff')}
+ });
+ cut('gleam',0,40,40,()=>{
+ shape('M0 -19 Q1 -2 17 0 Q2 1 0 19 Q-1 2 -17 0 Q-2 -2 0 -19Z','#fffde2')
+ })
+}
+// Transparent centers keep units legible when multiple shots land together.
+function impactArt(){
+ for(let t=0;t<5;t++)cut('impact'+t,t,180,180,()=>{
+ const [edge,tint,core]=trailPal[t];
+ if(t<3){
+ for(let j=0;j<8;j++){
+ local(0,0,1,TAU*j/8+.3*rand(j+3));
+ let r=37+rand(j)*37;
+ const d='M-4 -28 L0 -'+r+' 4 -28 0 -17Z';
+ shape(d,tint,edge,2);
+ poly('#fffcd8',0,-r+5,2,-31,0,-22,-2,-31);end()
+ }
+ return
+ }
+ if(t===4){
+ for(let i=0;i<8;i++){
+ local(0,0,1,i*PI/4);
+ const arc='M6 -60 Q24 -59 38 -47';
+ stroke(arc,edge,7);stroke(arc,core,3);
+ stroke('M5 -51 L33 -40',tint,2.5);
+ shape('M0 -81 L6 -62 0 -46 -6 -62Z',core,edge,2.2);
+ jewel(0,-62,4,'#fff');end()
+ }
+ }else{
+ for(let i=0;i<11;i++){
+ local(0,0,1,i*TAU/11);
+ const d='M-5 -52 Q0 -61 8 -60 L5 -'+(67+Math.floor(16*rand(i)))+' Q16 -62 22 -56 L23 -62 Q35 -57 32 -43 Q21 -54 18 -48 Q12 -55 -5 -52Z';
+ shape(d,grad(-76,30,'#ff480090',tint,core,'#fff9ac'));
+ stroke('M0 -53 Q13 -55 28 -45','#ffec82',3);
+ jewel(27,-66,2+2*rand(i),'#ffc832');end()
+ }
+ }
+ })
+}
 function effectArt(){
+ impactArt();
  for(let i=0;i<8;i++)cut('flame'+i,i,44,64,f=>{
  local(0,23);let a=sin(f*PI/4)*9;
  shape('M0 1 Q-21 -2 -10 -27 Q-9 -16 -6 -17 C-9 -31 8 -32 '+a+' -53 Q17 -35 8 -17 L14 -24 Q19 -4 0 1Z',grad(-46,49,'#ff3e14','#ff7818','#ffdf2b','#fff8ad'));
@@ -2003,20 +2108,7 @@ function effectArt(){
  cut('spark'+c,c,36,24,v=>{haze(0,0,12,v+'bb');poly(v,-15,0,-2,-2,15,0,0,2);oval(0,0,3,1,'#fffddd')})
  }
  cut('fragment',0,16,16,()=>shape('M-6 -3 L1 -7 7 -1 3 6 -4 4Z',grad(-6,12,...iron),umber));
- for(let i=-1;i<=4;i++)cut('shot'+i,i,90,48,t=>{
- if(t<3){
- let l=[17,20,14,32][t+1];
- line(umber,t===2?6:4,-l,0,l,0);line('#ffcc70',2,-l,-1,l,-1);
- shape('M'+(l+10)+' 0 l-17 -6 3 6 -3 6Z',grad(-6,12,...iron),umber);
- for(let d of [-1,1])poly(t===1?'#358ec5':'#e64722',-l,0,-l-6,d*6,-l+4,d*6,-l+9,0)
- }else if(t===3){
- shape('M-42 0 Q-22 -2 -15 -12 Q-20 -6 -5 -9 L4 9Z',wash(-37,0,42,0,'#ff3c0400','#ff4913','#ffc832'));
- oval(0,0,13,13,sun(-4,-5,20,'#fff7b1','#ff932a','#d4270b','#521c33'));stroke('M-8 9 L-2 3 -4 -4 7 -11','#ffef87',2)
- }else{
- shape('M-39 0 Q-14 -3 0 -11 L21 0 0 11 Q-14 3 -39 0',grad(-9,18,'#5735fc','#ffffff','#35dfe5'));
- stroke('M-25 -6 L-7 -3 0 -12 16 -6 20 0 3 14 -12 9','#c0fcff',1.4)
- }
- });
+ projectileArt();
  for(let k of ['blast','spell'])cut(k,k,192,192,v=>{
  let color=v==='spell'?'#61e9ff':'#ff9f38';
  haze(0,0,95,color+'ed');
@@ -2039,41 +2131,162 @@ function fireAt(x,y,s,smoking=false){
  light('shine',x,y-7*s,.56*r,.66);
  for(let i=0;i<3;i++){let f=(clock*.9+i/3)%1;light('shine',x+sin(f*8+i)*8*s,y-38*s*f,.096*s,1-f)}
 }
+// Reuse the same scratch strip across shots. The save stores each sample
+// before movement but with the following offset. Line the two up for drawing.
+const traceX=new Float32Array(ARROW_TRAIL_POINTS+1),traceY=new Float32Array(ARROW_TRAIL_POINTS+1);
+function flightTrace(s,v){
+ const path=s.path,n=Math.min(path.length,ARROW_TRAIL_POINTS),start=path.length-n;
+ const step=v?.step??(s.hostile?C.enemyShot:C.tiers[s.t][5])*C.dt;
+ const dy=step*sin(s.angle||0),frac=clamp(acc/C.dt);
+ let lastX,lastY;
+ for(let i=0;i<=n;i++){
+ const j=start+i,dist=s.travel-step*(n-i);
+ let x=i<n?path[j][0]:s.x,y;
+ if(i===n)y=s.y+(s.offset||0);
+ else if(dist<.01)y=s.y-dy*(n-i);
+ else if(j>0)y=path[j-1][1]+dy;
+ else y=path[j][1]-(n>1?path[1][1]-path[0][1]-dy:0);
+ if(v){
+ const a=shotWeight(v,dist);
+ if(v.breath)y=.12*y+.88*(s.y-dy*(n-i));
+ x+=v.dx*a;y+=v.dy*a;
+ // Separate overlapping shots in midair, with no shift at either endpoint.
+ if(v.spread)y-=v.spread*(s.t===4?18:9)*sin(PI*a)
+ }
+ traceX[i]=i?lastX+(x-lastX)*frac:x;
+ traceY[i]=i?lastY+(y-lastY)*frac:y;
+ lastX=x;lastY=y
+ }
+ return n
+}
+const trailPal=[
+ ['#bf6521','#ffc150',ARROW_TRAIL_COLOR],
+ ['#2554c7','#29cdff','#e6ffff'],
+ ['#a92e27','#ff942c','#fff6b0'],
+ ['#ae172d','#ff5412','#ffe046'],
+ ['#4922c9','#9c49ff','#80faff'],
+ ['#bc532f','#df6334',ENEMY_TRAIL_COLOR]
+];
+// Two tapered strokes, with color under the bright core for pale skies.
+function drawRibbon(n,width,palette,short,opacity){
+ const start=short?Math.max(0,n-5):0,len=n-start;
+ if(len<1)return;
+ const x=traceX[start],y=traceY[start],dx=traceX[n]-x,dy=traceY[n]-y;
+ const span=Math.hypot(dx,dy);
+ if(span<1)return;
+ const nx=-dy/span,ny=dx/span;
+ ctx.save();
+ ctx.globalAlpha*=opacity;
+ for(let k=0;k<2;k++){
+ const w=k?width*.32:width;
+ ctx.beginPath();ctx.moveTo(x,y);
+ for(let i=start+1;i<=n;i++){
+ const r=w*(i-start)/len;
+ ctx.lineTo(traceX[i]+nx*r,traceY[i]+ny*r)
+ }
+ for(let i=n;i>start;i--){
+ const r=w*(i-start)/len;
+ ctx.lineTo(traceX[i]-nx*r,traceY[i]-ny*r)
+ }
+ ctx.closePath();
+ ctx.fillStyle=wash(x,y,dx,dy,palette[k]+'00',palette[k]+'c5',palette[k+1]);ctx.fill()
+ }
+ ctx.restore()
+}
 function drawShot(s){
- const arc=s.t===4,hot=s.t===3||(!s.hostile&&(val('fire')||game.relic('ember'))),id=arc?'aura':hot?'heat':'shine';
- let v=visualFlights.get(s),weight=v?shotWeight(v,s.travel):0;
- let x=s.x+(v?v.dx*weight:0),y=s.y+(s.offset||0)*(v?.breath ? .12 : 1)+(v?v.dy*weight:0),angle=s.angle;
- function trailY(ty,j){return v?.breath ? .12*ty+.88*(s.y-sin(s.angle)*v.step*j):ty}
- // Orient the sprite along the visible arc, including the launch offset.
- if(v&&s.path.length){
- let [px,py]=s.path[s.path.length-1],a=shotWeight(v,s.travel-v.step);
- angle=Math.atan2(y-trailY(py,1)-v.dy*a,x-px-v.dx*a)
+ const v=visualFlights.get(s),n=flightTrace(s,v),x=traceX[n],y=traceY[n];
+ const deltaX=x-traceX[Math.max(0,n-2)],deltaY=y-traceY[Math.max(0,n-2)];
+ const angle=Math.abs(deltaX)+Math.abs(deltaY)>.001?Math.atan2(deltaY,deltaX):v?.angle??s.angle??0;
+ const t=s.t,quiet=reduced(),crowded=game.shots.length>(compact?3:5);
+ const flame=t===3||(!s.hostile&&t<3&&(val('fire')||game.relic('ember')));
+ const magic=t===4,palette=trailPal[flame?3:t===-1?5:t];
+ const anim=quiet?0:clock*21+s.arc*.047;
+ const phase=(Math.floor(anim)%8+8)%8;
+ const strength=quiet ? .38 : crowded ? .56 : 1;
+ const scale=crowded ? .74 : 1;
+ const emerge=clamp(s.travel/123);
+ if(n&&!quiet){
+ const w=magic?12:t===3?8:flame?7:t===2?6:ARROW_TRAIL_WIDTH;
+ // Keep the narrow end of the wake visible past the fletching.
+ const back=t>=0&&t<3 ? 31*emerge : 0;
+ if(back)local(-cos(angle)*back,-sin(angle)*back);
+ drawRibbon(n,w*(crowded ? .68 : 1),palette,crowded,strength*(t<3 ? ARROW_TRAIL_ALPHA+.3 : .88));
+ if(back)end();
+ // Embers and stardust follow the actual curve. No per-frame particle spawns.
+ if((flame||magic)&&!crowded)for(let i=1;i<n;i+=2){
+ const drift=sin(i*5+s.arc+anim*.31)*(21-i);
+ const size=1.6+i*.3;
+ jewel(traceX[i],traceY[i]+drift,size,magic?'#9afaff':'#ffcd5c');
+ if(i===3)stamp('gleam',traceX[i],traceY[i]+drift,.33,.17,.85)
  }
- let pts=[];
- for(let i=0;i<s.path.length;i++){
- let [tx,ty]=s.path[i];ty=trailY(ty,s.path.length-i);
- if(v){let a=shotWeight(v,s.travel-(s.path.length-i)*v.step);tx+=v.dx*a;ty+=v.dy*a}
- pts.push([tx,ty])
  }
- pts.push([x,y]);
- // Tapered streak: thin and transparent at the tail, solid at the arrow.
- if(!reduced()&&pts.length>1){
- let c=s.hostile?ENEMY_TRAIL_COLOR:arc?'#9ff6ff':hot?'#ffb050':ARROW_TRAIL_COLOR;ctx.lineCap='round';
- for(let i=1;i<pts.length;i++){let p=i/(pts.length-1);ctx.globalAlpha=ARROW_TRAIL_ALPHA*p*p;line(c,ARROW_TRAIL_WIDTH*(.3+.7*p),pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1])}
- ctx.globalAlpha=1;ctx.lineCap='butt'
- }
- if(arc||hot)for(let i=0;i<pts.length-1;i+=compact?2:1){let p=(i+1)/pts.length;light(id,pts[i][0],pts[i][1],.38*p,.74*p,angle,.22*p)}
- if(game.oath&&!s.hostile)light('runeGlow'+game.oath.school,x-10,y,.88,.96,angle,.48);
- if(!s.hostile&&s.t<3&&v){
- // Keep the same arrow on release. Blend from the tip to the flight center.
- const dist=Math.min(v.length*.6,C.tiers[s.t][5]*BOW_FLIGHT_MS/1000);
- const u=clamp((s.travel-v.step*(1-clamp(acc/C.dt)))/dist),p=u*u*(3-2*u);
- const scale=1-p*bowArt[s.t].shrink,heading=v.angle+(angle-v.angle)*p;
+ if(t===-1){stamp('shot-1',x,y,1,angle);return}
+ if(game.oath&&!s.hostile)light('runeGlow'+game.oath.school,x,y,1.17,.48*strength,angle,.6);
+ if(t<3){
+ // The nocked sprite becomes the flying arrow, then aligns to the arc.
+ const dist=v?Math.min(v.length*.6,C.tiers[t][5]*BOW_FLIGHT_MS/1000):0;
+ const u=v?clamp((s.travel-v.step*(1-clamp(acc/C.dt)))/dist):1,p=u*u*(3-2*u);
+ const sx=1-p*bowArt[t].shrink,heading=v?v.angle+(angle-v.angle)*p:angle;
+ const tip=roof[t].tip*sx*p;
  local(x,y,1,heading);
- stamp('dart'+s.t,-roof[s.t].tip*scale*(1-p),0,scale,0,1,1-p*.32);
+ if(flame){
+ light('heat',tip-9,0,1.33,.78*strength);
+ stamp('comet'+phase,tip-13-41*emerge,0,.73*emerge,0,.97,crowded ? .56 : .79);
+ }else light(t===1?'aura':'shine',tip-12,0,.92,.57*strength,0,.46);
+ if(p===1)stamp('flight'+t,0,0,1,0,1,crowded ? .82 : 1);
+ else stamp('dart'+t,tip-roof[t].tip*sx,0,sx,0,1,1-p*(crowded ? .295 : .14));
+ if(!quiet&&p>.3){
+ const shimmer=.32+.11*cos(anim*.5);
+ stamp('gleam',tip-9,-3,s.crit ? .74 : shimmer,.11,.92)
+ }
+ end();return
+ }
+ local(x,y,scale*(s.hostile ? .78 : 1),angle);
+ if(t===3){
+ light('heat',-17,0,1.85,.88*strength,0,1.08);
+ stamp('comet'+phase,-57*emerge,0,emerge,0,.97,.45+.55*emerge);
+ stamp('cinder',0,0,1,anim*.29);
+ stamp('gleam',-6,-10,.52,-.21,.92)
+ }else{
+ light('aura',-8,0,1.75,.84*strength,0,1.22);
+ stamp('orbit',-18,0,.5,.25,.97,1.12+.09*sin(anim*.4));
+ stamp('crystal',0,0,1,0,1,.94+.04*cos(anim*.43));
+ stamp('gleam',1,-3,.75+.15*cos(anim*.6),.28);
+ if(!quiet&&!crowded)stamp('orbit',-36,0,.27,-.09,.76,.66+.11*cos(anim*.35))
+ }
  end()
- }else stamp('shot'+s.t,x,y,s.hostile?1:1.18,angle);
- light(id,x,y,s.t>=3?.94:.36,.87)
+}
+// Separate artwork from the damage roll and merge coincident volleys.
+function shotImpact(s,e){
+ if(reduced())return;
+ const tier=s.t,x=e.x,y=e.y-26*e.z;
+ const type=tier===3?'blast':tier===4?'spell':'strike';
+ for(let i=flourishes.length-1;i>=0;i--){
+ const o=flourishes[i];
+ if(game.time-o.start>.07)break;
+ if(o.type===type&&Math.abs(o.x-x)<34&&Math.abs(o.y-y)<30){
+ if(s.crit)o.unit.crit=true;
+ return
+ }
+ }
+ const hot=tier===3||tier<3&&(val('fire')||game.relic('ember'));
+ addArt(type,x,y,tier<3 ? .23 : .43,{tier,hot,angle:s.angle,crit:s.crit})
+}
+function drawImpacts(){
+ if(reduced())return;
+ for(const {type,x,y,start,duration,unit} of flourishes){
+ if(type!=='strike'&&type!=='blast'&&type!=='spell')continue;
+ const t=clamp((game.time-start)/duration),a=(1-t)**1.45;
+ const {tier,angle,crit,hot}=unit,small=tier<3;
+ const size=(crit ? 1.19 : 1)*(small ? .71+.06*tier : 1.26);
+ const radius=size*(.29+.77*easeOutCubic(t));
+ const twist=small ? angle+.17*t : tier===3 ? .27*t : -.5*t;
+ const glow=hot?'heat':tier===1||tier===4?'aura':'shine';
+ stamp('impact'+tier,x,y,radius,twist,Math.min(1,1.32*a));
+ light(glow,x,y,size*(.55+t),.81*a);
+ stamp('gleam',x,y,size*(crit?1.65:1.26),angle+.36,a,1.66*size*a);
+ if(hot&&small)stamp('flame'+(Math.floor(t*8)&7),x,y-27*t,.7,0,a)
+ }
 }
 function animatedDetails(){
  let live=0;for(let o of flourishes)if(game.time-o.start<o.duration)flourishes[live++]=o;flourishes.length=live;
@@ -2086,7 +2299,7 @@ function animatedDetails(){
  for(let c of ['#8c43ed88','#faf7ff'])line(c,c==='#faf7ff'?3:10,0,0,dx*.35,dy*.35-22,dx*.53,dy*.53+7,dx*.73,dy*.73-13,dx,dy);end()
  }else if(type==='fall'){
  drawEnemy(unit,t);
- }else{
+ }else if(type==='blast'||type==='spell'){
  light(type,x,y,.21+t,t<.15?1:1-t,t*.77);
  light('mist',x,y,1.5-t,clamp(1-3*t));
  if(type==='blast')stamp('smoke',x,y-52*t,1+t,.45*t,t*(1-t)*1.6)
@@ -2107,6 +2320,8 @@ function rewards(){
 // Shared nine-slice-style frames. Only the inner texture stretches.
 
 function interfaceArt(){
+ // Short, high-contrast symbol shared by the archery upgrade buttons.
+ cut('arrowIcon',0,54,20,()=>stamp('dart1',-1,0,.22,0,1,.46));
  for(let [name,pal] of Object.entries({
  wood:['#955432','#563024','#39202a','#211520'],nightwood:['#425169','#233143','#1a2236','#131628'],
  paper:['#ffedb8','#f8d892','#eac584','#d49757'],ash:['#eadabb','#dac6a5','#c2ad8f','#a5927e'],
@@ -2152,14 +2367,14 @@ function interfaceArt(){
  }else if(v==='fire'){stamp('flame4',0,0,1)}
  else if(v==='range'){
  for(let j=4;j>0;j--)oval(0,0,j*5,j*5,j%2?'#a02225':'#ffe095');
- stamp('shot1',8,-8,.75,2.35)
+ stamp('arrowIcon',8,-8,.75,2.35)
  }else if(v==='rate'){
- stroke('M-19 -17 Q22 -24 18 19',g,5);line(cream,1,-19,-17,-1,2,18,19);stamp('shot1',0,0,1.05,-.79)
+ stroke('M-19 -17 Q22 -24 18 19',g,5);line(cream,1,-19,-17,-1,2,18,19);stamp('arrowIcon',0,0,1.05,-.79)
  }else if(v==='power'){
  local(0,0,1,.77);shape('M-5 9 L-6 -15 0 -27 6 -15 5 9Z',wash(-6,0,12,0,...iron),umber);
  line('#fff',1,0,-23,0,6);line('#ca8049',5,0,6,0,22);line('#ffdd74',5,-11,8,11,8);bolt(0,8,4);bolt(0,22,3);end()
  }else{
- for(let j of v==='multi'?[-1,0,1]:[0])stamp('shot1',j*12,0,1,-1.56+j*.37);
+ for(let j of v==='multi'?[-1,0,1]:[0])stamp('arrowIcon',j*12,0,1,-1.56+j*.37);
  if(v==='pierce'){stroke('M-15 6 Q0 16 15 6 M-17 0 Q0 10 17 0',gold,3)}
  }
  });
@@ -3866,7 +4081,7 @@ class UI{
  }
  world(menu){
  let j=paused||!prefs.shake||reduced()||game.state!=='playing'?0:Math.max(shake,clock<shakeEnd?HIT_SHAKE_PX*2*(shakeEnd-clock)*1000/HIT_SHAKE_MS:0);local((Math.random()-.5)*j,(Math.random()-.5)*j);let prior=clock;if(reduced())clock=0;scenery(menu);if(!reduced())weather(menu);fortress(menu);clock=prior;
- if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);for(let s of game.shots)drawShot(s);for(let p of fx)p.draw()}put('vignette',0,0,1440,menu?900:602);if(slowMo&&!menu)outline('SLOW MOTION  '+playRate()+'×',720,menu?870:578,22,'#9de7ff');end();
+ if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);drawImpacts();for(let s of game.shots)drawShot(s);for(let p of fx)p.draw()}put('vignette',0,0,1440,menu?900:602);if(slowMo&&!menu)outline('SLOW MOTION  '+playRate()+'×',720,menu?870:578,22,'#9de7ff');end();
  }
 }
 function isBoss(e){return e.boss&&e.hp>0}
