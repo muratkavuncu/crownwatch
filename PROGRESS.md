@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Zaferler ve oynama süresi (Claude)
+
+- [x] Records sekmesine iki satır eklendi:
+  - Zaferler: Standard ve Veteran modu için ayrı ayrı, "1 / 0" biçiminde.
+  - Toplam oynama süresi: dakika olarak ya da "1 h 3 min" biçiminde.
+- [x] Süre, oyunun sabit adımlı oyun zamanından hesaplanıyor. Duraklatma, menüler ve arka planda bekleyen sekme süreye eklenmiyor.
+- [x] Her oyun, zaferin sayılıp sayılmadığını (`winCounted`) ve sürenin ne kadarının eklendiğini (`timed`) kendi kaydında tutuyor. Bu sayede devam eden bir oyun yüklenince hiçbir şey iki kez sayılmıyor.
+- [x] Records sayfası artık telefonda da iki sütun gösteriyor. Sekiz satır tek sütuna sığmıyordu.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] 125,7 saniyelik oyunda süreye 125 saniye eklendi. Zaferli oyun dört kez kaydedildi ama zafer bir kez sayıldı.
+- [x] Oyun yeniden yüklenip 3700 saniye daha oynanınca toplam süre 3825 saniye oldu.
+- [x] Records sayfası 568×320, 844×390 ve 1440×900 boyutlarında sığdı. Konsolda hata yok.
+
 ## Klavyeyle vuruş (Claude)
 
 - [x] Masaüstünde F tuşuna basınca, kapıya en yakın düşmana güçlendirilmiş vuruş yapılıyor. Dokunarak vuruşla aynı kurallar geçerli: 12 saniye bekleme süresi ve aynı uyarı mesajları.

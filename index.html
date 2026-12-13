@@ -204,7 +204,7 @@ const CONFIG={
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
-const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0}};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0}};
 let courtDirty=false;
 try{
  const d=JSON.parse(localStorage.getItem(courtKey));
@@ -369,7 +369,7 @@ class Tower{
  hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');buzz(18);pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
- constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.counted=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
+ constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.counted=0;this.played=0;this.timed=0;this.winCounted=false;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
  relic(k){return this.relics.includes(k)?C.relics[k][2]:0}
  draft(){
  let pool=Object.keys(C.relics).filter(k=>!this.relics.includes(k)&&(C.relics[k][4]===undefined||C.relics[k][4]===this.oath?.school));
@@ -409,7 +409,7 @@ function frame(now){
  sound.update();
  if(portrait||document.hidden){requestAnimationFrame(frame);return}
  if(!paused&&!ui.settings&&!ui.sheet&&!ui.help){let step=dt*(game.state==='playing'?playRate():1);clock+=step;acc+=step;
- while(acc>=C.dt){if(game.state==='playing')game.tick(C.dt);let live=0;for(let f of fx){f.tick(C.dt);if(f.life>0)fx[live++]=f}fx.length=live;shake*=.86;acc-=C.dt}}
+ while(acc>=C.dt){if(game.state==='playing'){game.tick(C.dt);game.played=(game.played||0)+C.dt}let live=0;for(let f of fx){f.tick(C.dt);if(f.life>0)fx[live++]=f}fx.length=live;shake*=.86;acc-=C.dt}}
  if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen){let t0=performance.now();ui.draw();notePerf(performance.now()-t0)}requestAnimationFrame(frame)
 }
 // The line moves toward decreasing x. A shield covers units behind it, not
@@ -3311,6 +3311,10 @@ function save(){
  let r=court.rec,st=game.stats,before=JSON.stringify(r),gain=Math.max(0,st.kills-(game.counted||0));
  r.kills+=gain;game.counted=st.kills;r.hit=Math.max(r.hit,st.hit|0);r.relics=Math.max(r.relics,game.relics.length);
  if(game.wave.num>C.last)r.endless=Math.max(r.endless,game.wave.num);
+ // Play time comes from fixed-step game time, so pauses and background tabs do not count.
+ let played=Number.isFinite(game.played)?game.played:0,secs=Math.floor(played-(game.timed||0));
+ if(secs>0){r.secs+=secs;game.timed=(game.timed||0)+secs}
+ if(game.state==='won'&&!game.winCounted){game.winCounted=true;r[game.veteran?'winsV':'winsS']++}
  if(JSON.stringify(r)!==before)courtDirty=true,storeCourt();
  resume=game.state==='lost'?null:JSON.parse(JSON.stringify(game));
  try{localStorage.setItem(key+'veteran',veteranBest);localStorage.setItem(key+'best',best);localStorage.setItem(key,JSON.stringify(resume));localStorage.setItem(key+'mute',+muted)}catch{}
@@ -4136,8 +4140,9 @@ class UI{
  }
  records(w,h,top){
  let r=court.rec,rows=[['Best wave · Standard',best||'—'],['Best wave · Veteran',veteranBest||'—'],['Best Endless wave',r.endless||'—'],
- ['Highest hit',r.hit||'—'],['Most relics in one run',r.relics||'—'],['Foes defeated, all runs',r.kills]];
- let cols=w<700?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-34)/per);
+ ['Highest hit',r.hit||'—'],['Most relics in one run',r.relics||'—'],['Foes defeated, all runs',r.kills],
+ ['Victories · Std / Vet',r.winsS+' / '+r.winsV],['Time played',r.secs<3600?Math.floor(r.secs/60)+' min':Math.floor(r.secs/3600)+' h '+Math.floor(r.secs%3600/60)+' min']];
+ let cols=w<460?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-34)/per);
  rows.forEach(([name,val],i)=>{
  let c=Math.floor(i/per),x=20+c*(cw+12),y=top+(i%per)*rh;
  slab(x,y,cw,rh-6,false);
