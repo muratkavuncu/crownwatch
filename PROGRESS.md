@@ -1,5 +1,25 @@
 # Crownwatch
 
+## Akıllı test botu ve Veteran 10. dalga (Claude)
+
+- [x] Daha akıllı bir test botu yazıldı. Bot:
+  - Kademe parasını biriktiriyor.
+  - Boss dalgalarından önce zırh, can ve onarım alıyor.
+  - Kalkanlı düşman görünce delici ok tercih ediyor.
+  - Hazır olduğu her an dokunarak vuruşu en güçlü düşmana kullanıyor.
+- [x] Sonuçlar (10 tohum, Veteran):
+
+  | Bot | Kazanılan | 10. dalgada ölen |
+  |---|---|---|
+  | Eski bot | 1 | 8 |
+  | Akıllı bot | 9 | 0 |
+  | Akıllı alışveriş, vuruş yok | 4 | 4 |
+  | Eski alışveriş, vuruş var | 2 | 2 |
+
+  Akıllı bot Standart modda 10 oyunun 10'unu kazandı.
+- [x] Sonuç: 10. dalga duvarı bir denge hatası değil, bir strateji sınavı. Dengeye dokunulmadı.
+- [ ] Takip edilecek: dokunarak vuruş, kusursuz kullanıldığında oldukça güçlü. Gerçek oyuncular Veteran'ı kolay bulursa ilk adım `C.strike.power` değerini 3'ten 2,5'e indirmek.
+
 ## Kalıntı hatırlatıcısı (Claude)
 
 - [x] Oyuncunun elindeki kalıntılar artık savaş alanının sağ alt köşesinde, koyu bir şerit üzerinde küçük simgeler olarak görünüyor.

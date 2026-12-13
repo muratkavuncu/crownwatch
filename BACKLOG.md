@@ -17,7 +17,6 @@ Work loop rules:
 - [x] (276632f) Accessibility: a larger-text option in settings, and a colour-blind safe option for the damage, crit and status colours.
 - [x] (9505178) Mobile performance: measure frame time with many enemies at 3×. Cap particles and trail points adaptively if frames exceed 16 ms.
 - [x] (bc8e8a1) Relic reminder in battle: show small icons for held relics under the HUD (or in the pause menu on phones). Tapping one shows its name and effect, so players don't forget what they drafted ten waves ago.
-- [ ] Smarter test bot, then revisit the Veteran wave 10 wall: save gold for the next tier, buy armor before boss waves, and use tap-to-strike on the boss. Tune Veteran only if the smarter bot still dies at wave 10 in over 60% of seeds. (Follow-up to the parked Ogre item.)
 - [ ] Guide book entries for new systems: add short pages for relics (what each does), Endless modifiers, Aim and tap-to-strike, so the book matches the game.
 - [ ] Haptics on Android: a short `navigator.vibrate` on keep hits, boss arrival and execute, with a settings toggle. Skip silently where it is unsupported (iOS Safari).
 
@@ -28,6 +27,14 @@ Work loop rules:
   - Veteran still dies at wave 10 in 8/10 runs. Ogre −15% HP or −20% damage only moves that to 6/10, and changing the charge speed does nothing.
   - Veteran is the intended hard mode, and the bot's naive buying is the likely limit there. Retuning Codex's balance from this bot would be guesswork, so balance is unchanged.
   - Revisit with real Veteran play feedback, or with a smarter bot that saves for tiers and buys armor before boss waves.
+- Smarter bot follow-up, 13 Dec 2026, Claude: closed with no balance change. The smarter bot is `botRunSmart` in `qa/botsim.js` (10 seeds, Veteran):
+  - Naive bot: 1 win, 8 runs die at wave 10.
+  - Smart bot: 9 wins, none die at wave 10.
+  - Smart buying without strike: 4 wins, 4 die at wave 10.
+  - Naive buying with strike: 2 wins, 2 die at wave 10.
+  - Standard with the smart bot: 10 wins.
+  - The wall is a strategy check, not a tuning bug, and the 60% threshold for tuning was not met.
+  - Watch item: a perfect strike every 12 s is worth a lot, and the bot is an upper bound. If real players find Veteran easy, lower `C.strike.power` from 3 to 2.5 first.
 
 ## Done
 - [x] Relic drafts every 5 waves, plus 8 mechanic and seal-synergy relics (0b3f9eb)
