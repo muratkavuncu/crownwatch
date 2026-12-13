@@ -76,7 +76,7 @@ let game,ui,sound,fx=[],shake=0;
 class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
  tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt)}
- hurt(d){let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
+ hurt(d){let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
  constructor(){this.veteran=false;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
@@ -87,14 +87,14 @@ class Game{
  }
  choose(k){
  if(!this.offer.includes(k))return;
- this.relics.push(k);this.offer=[];sound.play('buy');burst(720,240,gold,34);save()
+ this.relics.push(k);this.offer=[];sound.play('relic');burst(720,240,gold,34);save()
  }
  active(k){let a=C.skills[k];return this.timers[k]>a.cooldown-a.duration}
  cast(k){
  if(paused||ui.sheet||ui.help||this.state!=='playing'||this.wave.rest||this.timers[k]>0)return;
  this.timers[k]=C.skills[k].cooldown;
  let a=C.skills[k];pop(265,226,a.name,a.color,29);
- burst(156,255,a.color,28);sound.play(k==='rally'?'horn':'magic');save()
+ burst(156,255,a.color,28);sound.play(k);save()
  }
  earn(n){this.gold+=n;this.stats.earned+=n}
  tick(dt){
@@ -102,14 +102,15 @@ class Game{
  for(let k in C.skills)this.timers[k]=Math.max(0,this.timers[k]-dt*(1+this.relic('bell')));
  this.time+=dt;this.wave.tick(dt);if(this.state!=='playing')return;
  this.tower.tick(dt);
- for(let e of this.enemies){e.tick(dt);if(this.tower.hp<=0){this.tower.hp=0;this.state='lost';save();return}}
- for(let s of this.shots){s.tick(dt);if(this.tower.hp<=0){this.tower.hp=0;this.state='lost';save();return}}
+ for(let e of this.enemies){e.tick(dt);if(this.tower.hp<=0){this.tower.hp=0;this.state='lost';sound.play('defeat');save();return}}
+ for(let s of this.shots){s.tick(dt);if(this.tower.hp<=0){this.tower.hp=0;this.state='lost';sound.play('defeat');save();return}}
  this.enemies=this.enemies.filter(e=>e.hp>0);this.shots=this.shots.filter(s=>!s.dead)
  }
 }
 let last=0,acc=0,speed=1,paused=false,clock=0;
 function frame(now){
  let dt=Math.min(.2,(now-last)/1000);last=now;
+ sound.update();
  if(portrait||document.hidden){requestAnimationFrame(frame);return}
  if(!paused&&!ui.sheet&&!ui.help){let step=dt*(game.state==='playing'?speed:1);clock+=step;acc+=step;
  while(acc>=C.dt){if(game.state==='playing')game.tick(C.dt);for(let f of fx)f.tick(C.dt);fx=fx.filter(f=>f.life>0);shake*=.86;acc-=C.dt}}
@@ -129,7 +130,7 @@ class Enemy{
  this.flash-=dt;if(game.active('frost'))dt*=1-C.skills.frost.amount;if(this.kind==="dragon")this.y=365+16*Math.sin(game.time*3);
  if(this.fire>0){this.hit(this.burn*Math.min(dt,this.fire),false,true);this.fire-=dt;if(this.fire<=0)this.burn=0;if(this.hp<=0)return}
  if(this.boss&&this.hp<=this.max*C.phase.threshold){
- if(!this.phase){this.phase=1;this.alarm=C.phase.warning;sound.play('roar')}
+ if(!this.phase){this.phase=1;this.alarm=C.phase.warning;sound.play('phase',this.kind)}
  if(this.phase===1){
  this.alarm-=dt;
  if(this.alarm>0)return;
@@ -161,10 +162,10 @@ class Enemy{
  if(dot&&this.hp>0&&(!this.nextTickLabel||game.time>=this.nextTickLabel)){
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
- if(!dot){this.flash=.1;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
+ if(!dot){sound.play('hit',this.kind);this.flash=.1;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
  damageLabel(this,n,crit);burst(this.x,this.y-25*this.z,'#ffe284',5);if(this.boss)shake=4}
  if(this.hp<=0){let g=Math.round(this.g*val('bounty')/100*(1+game.relic('seal')));game.earn(g);game.stats.kills++;fallen(this);
- pop(this.x,this.y-85*this.z,'+'+g+'g','#ffdc58',22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death');sound.play('coin')}
+ pop(this.x,this.y-85*this.z,'+'+g+'g','#ffdc58',22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
  }
 }
 function rosterFor(n){return C.roster.filter((_,i)=>C.unlock[i]<=n)}
@@ -187,14 +188,14 @@ class WaveManager{
  if(this.rest){this.rest-=dt;if(this.rest<=0){this.begin();sound.play('horn')}return}
  if(this.left){this.timer-=dt;if(this.timer<=0){
  let kind=unitAt(this.num,this.total,this.left,this.roster);
- if(C.bosses.includes(kind)){sound.play("roar");shake=12}let unit=new Enemy(kind);
+ if(C.bosses.includes(kind)){sound.play('arrival',kind);shake=12}let unit=new Enemy(kind);
  if(this.num===1)unit.x=Math.min(C.spawn,C.wall+C.upgrades.range[5]+C.openingGap*(1+this.total-this.left));
  game.enemies.push(unit);this.left--;this.timer=Math.max(C.minInterval,(C.interval-C.intervalDecay*this.num)*(C.assault.waves.includes(this.num)?C.assault.interval:1))}
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
  let income=C.waveGold+C.waveGrowth*this.num+Math.floor(game.gold*val('interest')/100);game.earn(income);
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
  ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
- if(this.num===C.last&&!this.endless)game.state='won';save()
+ if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
  }}
 }
 function val(k,extra=0){let a=C.upgrades[k];return a[5]+a[6]*(game.up.level[k]+extra)}
@@ -205,7 +206,7 @@ class UpgradeSystem{
  let a=C.upgrades[k];return this.level[k]>=a[4]?Infinity:Math.round(a[2]*a[3]**this.level[k])}
  can(k){return game.gold>=this.cost(k)&&(k!=='tier'||this.points>=C.tiers[this.tier+1][1])&&(k!=='fire'||this.tier>=C.fireTier)}
  buy(k){if(!this.can(k))return;game.gold-=this.cost(k);
- if(k==='tier'){this.tier++;burst(165,260,'#ffca47',35);sound.play('horn')}
+ if(k==='tier'){this.tier++;burst(165,260,'#ffca47',35);sound.play('relic')}
  else{this.level[k]++;if(k==='hp')game.tower.hp+=C.upgrades.hp[6];sound.play('buy')}save()}
 }
 class Weapon{
@@ -217,7 +218,7 @@ class Weapon{
  if(this.cd>0)return;
  let t=game.up.tier;this.cd=1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1));this.recoil=1;
  for(let i=0;i<val('multi');i++)game.shots.push(new Projectile(null,targets[i%targets.length],i));
- sound.play(['bow','bow','thunk','thunk','magic'][t])
+ sound.play(['bow','crossbow','ballista','catapult','magic'][t])
  }}
 class Projectile{
  constructor(from,target,i=0){
@@ -1117,20 +1118,241 @@ function damageLabel(enemy,n,crit){
  p.sum+=n;p.text=String(Math.round(p.sum));
  if(crit){p.size=26;p.c='#ffde42'}
 }
+// Preferences and tutorial history never enter the v1 campaign object.
+const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const settingsKey='crownwatch_preferences';
+const prefs={music:35,effects:75,shake:true,reduce:null,tips:0};
+try{
+ const d=JSON.parse(localStorage.getItem(settingsKey));
+ for(let k of ['music','effects'])if(Number.isFinite(d?.[k]))prefs[k]=clamp(d[k],0,100);
+ for(let k of ['shake','reduce'])if(typeof d?.[k]==='boolean')prefs[k]=d[k];
+ if(Number.isInteger(d?.tips))prefs.tips=d.tips
+}catch{}
+function reduced(){return prefs.reduce??!!motionQuery?.matches}
+function storePrefs(){try{localStorage.setItem(settingsKey,JSON.stringify(prefs));localStorage.setItem(key+'mute',+muted)}catch{}}
+function ease(t){return 1-(1-clamp(t))**3}
+function systemChanged(){prefs.reduce=null;storePrefs();ui?.draw()}
+motionQuery?.addEventListener?.('change',systemChanged);
+// Sound is intentionally separate from combat RNG and the serialized game.
+const VOICES={
+ // fundamental, body material resonance, length, timbre
+ militia:[195,760,.19,'triangle'],wolf:[410,1670,.26,'sine'],
+ knight:[123,1350,.25,'triangle'],archer:[347,2450,.23,'triangle'],
+ shield:[152,460,.21,'square'],ram:[67,285,.35,'triangle'],
+ ogre:[55,360,.64,'sawtooth'],dragon:[92,1170,.67,'sawtooth'],king:[110,2090,.73,'triangle']
+};
+const SCORES={
+ // Relative semitones, 8 eighth notes per bar. nulls leave space for combat.
+ day:{beat:.37,root:146.83,bass:[0,-5,-2,-7],phrase:[12,null,7,14,15,null,14,null,10,7,null,5,7,null,null,null,8,null,12,15,17,null,15,12,7,5,3,null,2,null,null,null]},
+ night:{beat:.53,root:130.81,bass:[0,-4,-2,-5],phrase:[19,null,null,15,null,12,null,null,8,null,12,null,15,null,null,null,14,null,null,17,null,14,null,null,7,null,10,null,7,null,null,null]},
+ boss:{beat:.28,root:110,bass:[0,0,-2,-5],phrase:[0,null,7,12,null,7,3,null,0,0,null,7,13,null,12,null,-2,null,5,10,null,5,8,null,-5,null,2,7,8,7,null,null]}
+};
+const moods=['day','night','boss'];
+const cues={
+ click:[486,451,.043],deny:[185,174,.15],coin:[1570,1566,.135],buy:[618,622,.16],relic:[659,660,.29],
+ horn:[194,196,.58],clear:[390,392,.29],victory:[292,294,.52],defeat:[196,195,.68],
+ rally:[328,330,.48],frost:[1045,1047,.52],boom:[115,32,.3],wall:[100,46,.18],
+ bow:[281,247,.118],crossbow:[628,597,.084],ballista:[164,78,.23],catapult:[143,72,.34],magic:[493,498,.31]
+};
 class Audio{
- init(){try{this.ac??=new (window.AudioContext||window.webkitAudioContext)();if(this.ac.state!=='running')this.ac.resume().catch(()=>{})}catch{}}
- play(name){
- let ac=this.ac;if(!ac||muted)return;
- let notes={click:[430,310,.08],deny:[160,85,.21],bow:[490,110,.12],thunk:[135,36,.22],boom:[95,22,.42],death:[315,63,.18],coin:[974,1640,.14],horn:[220,330,.78],roar:[120,29,1.3],buy:[510,780,.18],magic:[770,160,.22]}[name];
- let [f,to,d]=notes,t=ac.currentTime;
- if(t-(this[name]??-1)<.055)return;this[name]=t;
- let g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.065,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
- let o=ac.createOscillator();o.type=['roar','thunk','horn'].includes(name)?'sawtooth':name==='coin'?'sine':'triangle';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(to,t+d*.76);o.connect(g);o.start();o.stop(t+d);
- if(['boom','roar','thunk','death'].includes(name)){
- let b=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),v=b.getChannelData(0);
- for(let i=1;i<v.length;i++)v[i]=.83*v[i-1]+.59*(Math.random()-.5);
- let n=ac.createBufferSource();n.buffer=b;n.connect(g);n.start()}
- }}
+ constructor(){
+ this.last=Object.create(null);this.voices=Object.create(null);this.count=0;this.seed=Date.now()|0;
+ this.mood='';this.next=0;this.bar=0;this.chain=0;this.lastGold=-10
+ }
+ random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
+ gain(dest,level=1){
+ let g=this.ac.createGain();g.gain.value=level;g.connect(dest);return g
+ }
+ init(){
+ if(document.hidden||this.disabled)return;
+ try{
+ if(!this.ac){
+ let Context=window.AudioContext||window.webkitAudioContext;
+ if(!Context)return;
+ this.setup(new Context())
+ }
+ if(this.ac.state!=='running')this.ac.resume().catch(()=>{})
+ }catch{this.disabled=true}
+ }
+ setup(ac){
+ this.ac=ac;
+ const dynamics=ac.createDynamicsCompressor();
+ dynamics.threshold.value=-17;dynamics.knee.value=12;dynamics.ratio.value=8;
+ dynamics.attack.value=.004;dynamics.release.value=.19;
+ this.limit=dynamics;dynamics.connect(ac.destination);
+ this.master=this.gain(dynamics,muted?0:.85);
+ this.music=this.gain(this.master,prefs.music/100);this.effects=this.gain(this.master,prefs.effects/100);
+ this.ui=this.gain(this.master,prefs.effects/100);this.duck=this.gain(this.music);
+ this.tracks={day:this.gain(this.duck,0),night:this.gain(this.duck,0),boss:this.gain(this.duck,0)};
+ // Shared excitation and short stone-room impulse. The return goes through the master.
+ let rate=ac.sampleRate,ir=ac.createBuffer(2,Math.ceil(rate*.76),rate);
+ this.noise=ac.createBuffer(1,rate,rate);
+ let data=this.noise.getChannelData(0);
+ for(let i=0;i<rate;i++)data[i]=this.random()*2-1;
+ for(let ch=0;ch<2;ch++){
+ let p=ir.getChannelData(ch);
+ for(let i=0;i<p.length;i++)p[i]=i<rate*.013?0:(this.random()*2-1)*Math.pow(1-i/p.length,3.3)
+ }
+ this.room=ac.createConvolver();this.room.buffer=ir;this.room.connect(this.master);
+ this.music.connect(this.gain(this.room,.27));this.effects.connect(this.gain(this.room,.09));this.ui.connect(this.gain(this.room,.065));
+ this.ready=true;this.sync()
+ }
+ sync(){
+ if(!this.ready)return;
+ const t=this.ac.currentTime;
+ this.master.gain.setTargetAtTime(muted?0:.85,t,.015);
+ this.effects.gain.setTargetAtTime(prefs.effects/100,t,.018);this.ui.gain.setTargetAtTime(prefs.effects/100,t,.018);
+ this.music.gain.setTargetAtTime(prefs.music/100,t,.05)
+ }
+ hide(){
+ if(!this.ac)return;
+ this.ac.suspend().catch(()=>{})
+ }
+ show(){
+ if(!this.ac||document.hidden)return;
+ this.ac.resume().catch(()=>{});this.next=Math.max(this.next,this.ac.currentTime);this.sync()
+ }
+ lower(t){
+ let g=this.duck.gain;
+ g.cancelScheduledValues(t);g.setTargetAtTime(.28,t,.022);g.setTargetAtTime(1,t+.58,.38)
+ }
+ // All temporary nodes belong to a finite voice. Release its graph on source end.
+ voice(bus,wave,f,to,vol,length,at,attack=.006,cut=0,group=''){
+ let ac=this.ac,src,filter;if(group)group.remaining++;
+ if(wave==='noise'){
+ src=ac.createBufferSource();src.buffer=this.noise;
+ filter=ac.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(f,at);filter.frequency.exponentialRampToValueAtTime(to,at+length);filter.Q.value=cut||.8
+ }else{
+ src=ac.createOscillator();src.type=wave;
+ src.frequency.setValueAtTime(f,at);src.frequency.exponentialRampToValueAtTime(to,at+length*.84);
+ if(cut){filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=cut}
+ }
+ let env=this.gain(bus,0);
+ if(filter){src.connect(filter);filter.connect(env)}else src.connect(env);
+ let a=env.gain;
+ a.setValueAtTime(.0001,at);a.linearRampToValueAtTime(vol,at+attack);
+ a.exponentialRampToValueAtTime(.0001,at+length);
+ this.count++;
+ src.onended=()=>{
+ src.disconnect();if(filter)filter.disconnect();env.disconnect();src.onended=null;
+ this.count--;if(group&&!--group.remaining)this.voices[group.id]--
+ };
+ src.start(at);src.stop(at+length+.015)
+ }
+ play(name,kind=''){
+ if(!this.ready||muted||document.hidden||this.disabled)return;
+ const t=this.ac.currentTime,id=name+kind;
+ let enemy=name==='hit'||name==='death',boss=name==='arrival'||name==='phase';
+ let major=boss||name==='victory'||name==='defeat'||name==='relic'||name==='horn'||name==='clear';
+ let isUI=major||name==='click'||name==='deny'||name==='coin'||name==='buy';
+ let gap=name==='hit'?.082:name==='coin'?.066:name==='boom'?.1:.045;
+ if(!prefs.effects){if(major)this.lower(t);return}
+ if(t-(this.last[id]??-100)<gap||(this.voices[id]||0)>=(major?1:3)||this.count>(isUI?52:38))return;
+ // Spread mass hits and eliminations across the mix, even across different units.
+ if(enemy&&t-(this.last[name]??-100)<.038)return;
+ this.last[id]=t;if(enemy)this.last[name]=t;
+ this.voices[id]=(this.voices[id]||0)+1;
+ if(major)this.lower(t);
+ let pitch=.984+this.random()*.032,amp=.9+this.random()*.15,bus=isUI?this.ui:this.effects;
+ let instance={id,remaining:0};
+ let note=(wave,f,end,v,d,delay=0,cut=0)=>this.voice(bus,wave,f*pitch,end*pitch,v*amp,d,t+delay,Math.min(.009,d*.12),cut,instance);
+ if(enemy||boss){
+ let [f,r,len,wave]=VOICES[kind];
+ if(boss){
+ let a=name==='phase'?1.32:1;
+ // Stone, breath and resonant metal distinguish the three threats.
+ if(kind==='ogre'){
+ note('noise',193,96,.32,.84,0,1.65);note('sawtooth',78*a,53,.117,.84,0,274);
+ note('noise',456,231,.23,.61,.22,2);note('triangle',88,51,.146,.52,.3)
+ }else if(kind==='dragon'){
+ note('noise',520,2100,.24,.43,0,.55);note('noise',1840,314,.19,.89,.19,1.22);
+ note('sawtooth',194*a,79,.068,.85,.046,655);note('triangle',98,50,.14,.8,.2)
+ }else{
+ for(let n of [1,1.5,2.71,4.02])note('sine',110*a*n,109.5*a*n,.14/n,1.38,0);
+ note('sawtooth',109,107,.1,1.05,.2,332);note('noise',1450,770,.091,.25)
+ }
+ if(name==='phase'){note('triangle',146,70,.17,.39,.34);note('noise',850,132,.22,.62,.37)}
+ return
+ }
+ let dead=name==='death';
+ note(wave,f*(dead?1.09:1.16),f*(dead?.72:.94),dead?.063:.042,dead?len:.08,0,r);
+ note('noise',r*1.1,r*.6,dead?.166:.108,dead?len*.86:.072,.002,kind==='knight'?4:1.3);
+ if(kind==='knight'||kind==='king'||kind==='shield')note('sine',r,r*.93,.039,dead?.29:.13);
+ if(dead&&kind==='wolf')note('noise',1150,534,.13,len,.03,4);
+ if(dead&&kind==='archer')note('triangle',f*1.4,f*1.31,.037,len,.022);
+ return
+ }
+ let cue=cues[name]||cues.click;
+ let [f,end,d]=cue;
+ if(name==='coin'){this.chain=t-this.lastGold<.6?Math.min(6,this.chain+1):0;this.lastGold=t;pitch*=2**(this.chain/12)}
+ let wave=name==='coin'||name==='frost'||name==='magic'?'sine':'triangle';
+ note(wave,f,end,isUI?.071:.062,d);
+ switch(name){
+ case 'bow': note('noise',3700,730,.135,.13);note('sine',554,484,.036,.09);note('noise',800,110,.11,.1);break;
+ case 'crossbow':note('square',460,290,.037,.062,0,2050);note('noise',4200,2250,.115,.064);note('sine',1900,1380,.021,.1,.031);break;
+ case 'ballista':note('noise',860,202,.16,.19);note('triangle',94,52,.13,.23);note('noise',1860,730,.059,.1,.06);break;
+ case 'catapult':note('noise',330,870,.17,.35);note('sawtooth',93,151,.056,.22,0,481);note('noise',2100,420,.112,.27,.1);break;
+ case 'magic':note('sine',995,987,.056,.38,.035);note('triangle',247,246,.083,.42);note('noise',535,3400,.09,.26,.013,2);break;
+ case 'boom':case 'wall':note('noise',name==='wall'?980:460,130,.194,d);note('sine',120,40,.109,d);break;
+ case 'click':note('noise',1420,1100,.05,.045);break;
+ case 'coin':note('sine',2100,2110,.024,.147,.037);break;
+ case 'deny':note('triangle',150,97,.065,.19,.095);break;
+ case 'frost':case 'buy':case 'relic':case 'clear':
+ note('sine',end*1.25,end*1.25,.061,.32,.076);note('sine',end*1.5,end*1.5,.046,.48,.16);
+ if(name==='relic')note('sine',end*2,end*2,.037,.69,.28);break;
+ case 'horn':case 'rally':
+ note('sawtooth',f,f*1.01,.056,.32,0,780);note('triangle',end*1.49,end*1.5,.092,.55,.19);break;
+ case 'victory':case 'defeat':{
+ let notes=name==='victory'?[294,370,440,587,880]:[294,261,220,196,147];
+ for(let i=0;i<notes.length;i++){
+ note('triangle',notes[i],notes[i],.088,i===4?1.25:.66,i*.185);
+ note('sine',notes[i]/2,notes[i]/2,.085,.87,i*.185)
+ }break
+ }
+ }
+ }
+ // Run against AudioContext time with a short look-ahead. Game speed never changes pitch or tempo.
+ update(){
+ if(!this.ready||muted||document.hidden||this.ac.state!=='running')return;
+ this.sequence()
+ }
+ sequence(){
+ const t=this.ac.currentTime;
+ let nextMood=game.state==='playing'&&game.enemies.some(isBoss)?'boss':game.state!=='menu'&&(game.wave.num-1)%15>=8?'night':'day';
+ if(nextMood!==this.mood){
+ this.mood=nextMood;
+ for(let k of moods)this.tracks[k].gain.setTargetAtTime(k===nextMood?1:0,t,.44);
+ this.next=t+.025;this.bar=0
+ }
+ if(this.next<t-.1)this.next=t+.022;
+ if(t+.14<this.next)return;
+ const s=SCORES[this.mood],i=this.bar++%32,j=i>>3,bus=this.tracks[this.mood];
+ const at=Math.max(t+.01,this.next),base=s.root*2**(s.bass[j]/12),freq=s.root*2**(s.phrase[i]/12);
+ this.next=at+s.beat;
+ if(!prefs.music||this.count>34)return;
+ let night=this.mood==='night',battle=this.mood==='boss',vel=.92+.14*this.random();
+ if(i%4===0){
+ this.voice(bus,'sine',base/2,base/2,.15*vel,s.beat*6,at,.14);
+ this.voice(bus,'triangle',base*1.5,base*1.501,.059,s.beat*5.5,at,.22,740);
+ }
+ if(s.phrase[i]!==null){
+ let len=night?2.05:battle?.53:1.14;
+ let f=freq*(.997+.006*this.random());
+ this.voice(bus,night?'sine':'triangle',f*1.004,f,.098*vel,len,at,night?.07:.009,battle?630:1590);
+ this.voice(bus,'sine',f*2.002,f*2,.037,len*.61,at,.007);
+ if(!night){
+ this.voice(bus,'sine',f*3.01,f*3,.041,.19,at,.004);
+ this.voice(bus,'noise',2600,900,.056,.068,at,.003,1.3);
+ if(!battle&&i%4===0)this.voice(bus,'triangle',f*1.499,f*1.502,.044,1.58,at+.075,.03,1580)
+ }else this.voice(bus,'sine',f*3.008,f*3,.019,1.43,at+.035,.06)
+ }
+ if(i%8===0&&!battle)this.voice(bus,'triangle',base*2,base*2.005,.041,s.beat*7,at,.39,860);
+ if(battle&&i%2===0){
+ this.voice(bus,'sine',i%4?95:136,45,.157,.3,at);
+ this.voice(bus,'noise',900,218,.08,.16,at,.009,1)
+ }else if(!night&&i%8===6)this.voice(bus,'noise',3800,1710,.026,.15,at,.016,1)
+ }
+}
 const key='crownwatch_v1';
 let veteranBest=0,best=0,resume=null,muted=false;
 try{veteranBest=Number(localStorage.getItem(key+"veteran"))||0;best=Number(localStorage.getItem(key+'best'))||0;resume=JSON.parse(localStorage.getItem(key));muted=localStorage.getItem(key+'mute')==='1'}catch{}
@@ -1163,10 +1385,16 @@ function save(){
 function start(data,veteran=false){
  game=new Game();game.veteran=veteran;if(validRun(data)){let d=JSON.parse(JSON.stringify(data));Object.assign(game,d);
  for(let [o,k] of [[game.tower,Tower],[game.tower.weapon,Weapon],[game.up,UpgradeSystem],[game.wave,WaveManager],...game.enemies.map(e=>[e,Enemy]),...game.shots.map(s=>[s,Projectile])])Object.setPrototypeOf(o,k.prototype)}
- acc=0;shake=0;flourishes=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play('horn');save()
+ acc=0;shake=0;flourishes=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
 }
-window.addEventListener('pagehide',save);setInterval(save,3000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.state==='playing'){paused=true;ui.closePanels();save();ui.draw()}});
+setInterval(save,3000);
+function background(){
+ sound.hide();ui.down=null;
+ if(game.state==='playing'){paused=true;ui.closePanels();save();ui.draw()}
+}
+window.addEventListener('pagehide',background);
+window.addEventListener('pageshow',()=>sound.show());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)background();else sound.show()});
 
 function jewel(x,y,r,c){poly(c,x-r,y,x,y-r,x+r,y,x,y+r)}
 
@@ -1361,7 +1589,7 @@ class UI{
  audio(x,y,size=44){
  this.button(x,y,size,size,'',()=>{
  muted=!muted;try{localStorage.setItem(key+'mute',+muted)}catch{}
- if(!muted)sound.play('coin')
+ sound.sync();if(!muted)sound.play('coin')
  },'plain',16,muted?'mute':'sound')
  }
  message(t,bad=false){
@@ -1628,7 +1856,7 @@ result(){
  }
  primary(){
  if(paused)paused=false;
- else if(game.state==='won'){game.state='playing';game.wave.endless=true;game.wave.begin();save()}
+ else if(game.state==='won'){game.state='playing';game.wave.endless=true;game.wave.begin();sound.play('horn');save()}
  else start(null,game.veteran)
  }
  home(){save();this.reset();game=new Game();game.state='menu';paused=false;fx=[];flourishes=[]}
@@ -1690,6 +1918,7 @@ canvas.onpointerup=e=>{
 canvas.onpointercancel=()=>{ui.down=null;mx=my=-1;ui.draw()};
 canvas.onpointerleave=()=>{mx=my=-1};
 window.onkeydown=e=>{
+ if(!e.repeat)sound.init();
  if(!e.repeat)for(let k of skills)if(e.code==='Key'+C.skills[k].key)game.cast(k);
  if((e.code==='Space'||e.code==='Escape')&&!e.repeat&&game.state==='playing'){
  if(ui.sheet||ui.help)ui.closePanels();else if(!portrait)paused=!paused;
