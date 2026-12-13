@@ -4573,7 +4573,7 @@ class UI{
  relicPage(w,h){
  let lines=[
  ['Aim chooses targets: first in line, strongest, or fastest. Press T on a keyboard.'],
- ['Tap a foe for an empowered strike: '+C.strike.power+'× damage, ready every '+C.strike.cooldown+' seconds.'],
+ ['Tap a foe to strike: '+C.strike.power+'× damage, every '+C.strike.cooldown+'s. Press F on a keyboard.'],
  ['Pick a relic after waves '+C.milestones.join(', ')+'. Tap relic icons in battle to recall them.'],
  ['Endless: every 5th wave brings '+endlessMods.map(m=>m[0]).join(', ')+'.']];
  for(let k of game.relics){let [n,ic,,desc]=C.relics[k];lines.push([n+'  ·  '+desc.replace('|',' '),ic])}
@@ -4682,6 +4682,12 @@ canvas.onpointerleave=()=>{mx=my=-1;ui.wake(performance.now()+20)};
 window.onkeydown=e=>{
  if(!e.repeat)sound.init();
  if(e.code==='KeyS'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.slow();ui.draw();return}
+ if(e.code==='KeyF'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){
+ // Keyboard strike: aim at the foe nearest the gate, same rules as tapping.
+ let f=game.enemies.filter(u=>u.hp>0&&u.x<1400).sort((a,b)=>a.x-b.x)[0];
+ let note=f?strike(f.x,f.y-30*f.z):game.wave.rest?'Strike waits for the next wave':'No foe in sight';
+ if(note)ui.message(note,true);else if(!(prefs.tips&(1<<24))){prefs.tips|=1<<24;storePrefs()}
+ ui.draw();return}
  if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}

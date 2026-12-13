@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Klavyeyle vuruş (Claude)
+
+- [x] Masaüstünde F tuşuna basınca, kapıya en yakın düşmana güçlendirilmiş vuruş yapılıyor. Dokunarak vuruşla aynı kurallar geçerli: 12 saniye bekleme süresi ve aynı uyarı mesajları.
+- [x] Sahada düşman yoksa "No foe in sight" yazıyor. Dalga arasında basılırsa "Strike waits for the next wave" yazıyor.
+- [x] S tuşu zaten oyunu yavaşlatmak için kullanıldığından vuruş F tuşuna verildi ("fire").
+- [x] Rehber kitabın Relics sayfasındaki vuruş satırı kısaltıldı ve "Press F on a keyboard" eklendi. İlk uzun hali telefonda okunmayacak kadar küçülüyordu.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Biri 600, biri 900 konumunda iki düşmanla denendi. Vuruş 600'deki düşmana gitti (kimlik 8). Bekleme süresi 12 saniye oldu ve ikinci basışta "Strike ready in 12s" mesajı çıktı.
+- [x] Rehber sayfası 568×320, 844×390 ve 1440×900 boyutlarında sığdı. Konsolda hata yok.
+
 ## Yeni rekor etiketi (Claude)
 
 - [x] Oyun sonu ekranında "Highest hit" ya da "Best wave" önceki rekoru geçtiyse, o satırda altın renkli "★ New record" etiketi çıkıyor.
