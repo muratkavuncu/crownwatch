@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Kalıntı geri bildirimi (Claude)
+
+- [x] Headsman's Axe bir düşmanı bitirdiğinde ekranda beyaz-kırmızı bir kılıç izi beliriyor.
+- [x] Midas Coin 5 kat altın düşürdüğünde genişleyen altın bir halka ve parıltı çıkıyor.
+- [x] Split Fletching sektiğinde iki düşman arasında parlak bir çizgi beliriyor ve sekmenin vurduğu noktada kısa bir parıltı oluyor.
+- [x] Last Stand devredeyken kalenin çevresinde kırmızı bir nabız atıyor ve can barında "Last Stand" yazıyor. Etki ilk başladığında tek seferlik bir uyarı çıkıyor.
+- [x] Yeni efektler görsel rastgele sayı kullanmıyor; oyunun rastgele sayı dizisine dokunmuyor. Azaltılmış hareket açıkken vuruş efektleri gösterilmiyor; kale nabzı ise sabit bir parıltıya dönüşüyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Dört efekt tarayıcıda zaman dondurularak tek tek görüldü. Konsolda hata yok.
+- [x] Üst çubuk "150 / 500 · Last Stand" yazısıyla 568×320, 844×390 ve 1440×900 boyutlarında sığıyor. Fiziksel iPhone testi yapılmadı.
+
 ## Hedef seçimi ve ilk sefer (Claude)
 
 - [x] Üst çubuktaki "Aim" butonu kulenin hedefini değiştiriyor. Masaüstünde T tuşu da aynı işi yapıyor. Seçim kayıtta saklanıyor.

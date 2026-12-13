@@ -201,7 +201,7 @@ const CONFIG={
  enemyShot:490,openingGap:120,spawn:1480,last:30
 };
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-let game,ui,sound,fx=[],shake=0;
+let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
 const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0]};
 let courtDirty=false;
@@ -362,7 +362,8 @@ function paintLeaders(){
 }
 class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
- tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt)}
+ tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);
+ let on=lastStand();if(on&&!standOn)ui.message('Last Stand   ◆   volleys +'+Math.round(game.relic('stand')*100)+'%');standOn=on}
  hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
@@ -490,13 +491,13 @@ class Enemy{
  if(this.cover&&!dot&&!penetrates&&game.enemies.some(a=>a.id===this.cover&&a.hp>0))n*=1-C.tactics.block;
  if(!dot&&this.chilled>game.time)n*=1+game.relic('shatter');
  this.hp-=n;
- if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;if(!reduced())burst(this.x,this.y-40*this.z,'#fff1c8',9)}
+ if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;addArt('slash',this.x,this.y-34*this.z,.32,{z:this.z})}
  if(dot&&this.hp>0&&(!this.nextTickLabel||game.time>=this.nextTickLabel)){
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
  if(!dot){sound.play('hit',this.kind);this.flash=HIT_FLASH_MS/1000;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
  damageLabel(this,n,crit);hitFx(this,area);if(this.boss)shake=4}
- if(this.hp<=0){let g=loot(this),lucky=game.relic('midas')&&Math.random()<game.relic('midas');if(lucky)g*=C.relicRules.midas;
+ if(this.hp<=0){let g=loot(this),lucky=game.relic('midas')&&Math.random()<game.relic('midas');if(lucky){g*=C.relicRules.midas;addArt('midas',this.x,this.y-50*this.z,.6,{z:this.z})}
  game.earn(g);game.stats.kills++;track('kill');spreadOnDeath(this);
  if(game.stats.kills===C.honorKills)heraldry(4);
  if(this.kind==='dragon')heraldry(2);
@@ -505,6 +506,7 @@ class Enemy{
  pop(this.x,this.y-85*this.z,'+'+g+'g'+(lucky?'  ×'+C.relicRules.midas:''),'#ffdc58',lucky?30:22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
  }
 }
+function lastStand(){return !!game.relic('stand')&&game.tower.hp>0&&game.tower.hp<=val('hp')*C.relicRules.stand}
 // Living foes within reach of e, nearest first.
 function neighbors(e,reach,skip=[]){
  return game.enemies.filter(a=>a!==e&&a.hp>0&&!skip.includes(a.id)&&Math.abs(a.x-e.x)<=reach).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))
@@ -614,7 +616,7 @@ class UpgradeSystem{
  else{this.level[k]++;if(k==='hp')game.tower.hp+=C.upgrades.hp[6];sound.play('buy')}save()}
 }
 function volleyInterval(t){
- let stand=game.tower.hp<=val('hp')*C.relicRules.stand?1+game.relic('stand'):1;
+ let stand=lastStand()?1+game.relic('stand'):1;
  return 1/(val('rate')*C.tiers[t][4]*(game.active('rally')?1+C.skills.rally.amount:1)*stand)
 }
 // Target priority the player cycles in the header. First is the original rule: nearest the gate, counting reach.
@@ -703,7 +705,7 @@ this.travel=0;
  if(burn){a.fire=C.burnTime;a.burn=Math.max(a.burn,n*burn)}
  }
  let bounce=!radius&&game.relic('split')&&neighbors(e,C.relicRules.split,this.seen)[0];
- if(bounce){bounce.hit(this.damage*game.relic('split'),false,false,this.pen);burst(bounce.x,bounce.y-30*bounce.z,'#ffe7a8',5)}
+ if(bounce){addArt('bounce',e.x,e.y-30*e.z,.24,{x:bounce.x,y:bounce.y-30*bounce.z});bounce.hit(this.damage*game.relic('split'),false,false,this.pen)}
  this.seen.push(e.id);if(this.p-->0){this.dead=false;this.target=null;this.arc=0}
  }
 }
@@ -2561,6 +2563,18 @@ function animatedDetails(){
  }else if(type==='blast'||type==='spell'){
  light(type,x,y,.17+.58*t,.48*(1-t),t*.77);
  if(type==='blast')stamp('smoke',x,y-38*t,.78+.58*t,.45*t,t*(1-t))
+ }else if(type==='slash'){ // Headsman's Axe: a blade stroke that draws in, then thins out
+ let z=unit.z,grow=clamp(t/.3),a=1-clamp((t-.3)/.7);
+ local(x,y,z*1.35);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;
+ line('#ff4a3aaa',14*(1-t*.6),-30,-34,-30+60*grow,-34+64*grow);line('#fffaf0',5*(1-t*.6),-30,-34,-30+60*grow,-34+64*grow);end()
+ }else if(type==='bounce'){ // Split Fletching: a bright straight trail between the two foes
+ local(0,0);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-t;
+ line('#ffcf6a88',8,x,y,unit.x,unit.y);line('#fff8de',2.5,x,y,unit.x,unit.y);end();
+ light('shine',unit.x,unit.y,.35,.7*(1-t))
+ }else if(type==='midas'){ // Midas Coin: a widening gold ring and glow
+ local(x,y);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-t;
+ ctx.strokeStyle='#ffd955';ctx.lineWidth=5*(1-t)+1;ctx.beginPath();ctx.arc(0,0,(14+62*easeOutCubic(t))*unit.z,0,TAU);ctx.stroke();end();
+ light('shine',x,y,.6+.6*t,.8*(1-t))
  }
  }
 }
@@ -3699,7 +3713,7 @@ class UI{
  box(x,y,w,h,'#080e17',8,'#a9824a',1.5);
  box(x+2,y+2,(w-4)*ratio,h-4,grad(y,h,'#b83931','#9d2426','#721828'),6);
  rule(x+5,y+3,(w-10)*ratio,'#ffad816b');
- type(Math.ceil(game.tower.hp)+' / '+val('hp')+' HP',x+w/2,mid,size,U.text,w-10);
+ type(Math.ceil(game.tower.hp)+' / '+val('hp')+(lastStand()?'  ·  Last Stand':' HP'),x+w/2,mid,size,lastStand()?'#ffd2c4':U.text,w-10);
  let s=compact?1.12:1.5,pw=Math.min(gw,compact?118:170);
  box(gx,y,pw,h,'#080e17',h/2,'#a9824a',1.5);
  coin(gx+h/2,mid,s);let g=shownGold();type(shortGold(g),gx+h+4,mid,(size+6)*(1+GOLD_BUMP*goldBump),U.gold,pw-h-10,'left')
@@ -4455,6 +4469,11 @@ class UI{
  }
  world(menu){
  let j=paused||!prefs.shake||reduced()||game.state!=='playing'?0:Math.max(shake,clock<shakeEnd?HIT_SHAKE_PX*2*(shakeEnd-clock)*1000/HIT_SHAKE_MS:0);local((Math.random()-.5)*j,(Math.random()-.5)*j);let prior=clock;if(reduced())clock=0;scenery(menu);if(!reduced())weather(menu);fortress(menu);clock=prior;
+ if(!menu&&lastStand()){ // Last Stand: a red pulse around the keep while the relic is active
+ let a=reduced()?.3:.26+.16*sin(clock*7),g=ctx.createRadialGradient(118,380,30,118,380,260);
+ g.addColorStop(0,'rgba(255,60,40,'+a+')');g.addColorStop(1,'rgba(255,60,40,0)');
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(0,120,380,480);ctx.restore()
+ }
  if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);drawImpacts();for(let s of game.shots)drawShot(s);for(let p of fx)p.draw()}put('vignette',0,0,1440,menu?900:602);if(slowMo&&!menu)outline('SLOW MOTION  '+playRate()+'×',720,menu?870:578,22,'#9de7ff');end();
  }
 }
