@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Paylaşılan sonuçta hasar kaynakları (Claude)
+
+- [x] "Copy result" ile kopyalanan metne en çok hasar veren iki kaynak eklendi, örneğin "Damage: Arrows 57% · Seal powers 23%".
+- [x] Hiç hasar sayılmadıysa bu satır eklenmiyor.
+- [x] Kaynak adları artık tek bir yerde, `SOURCE_NAMES` sabitinde duruyor. Sonuç ekranı ve paylaşılan metin bu adları ortak kullanıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Kopyalanan metin denetlendi. Örnek değerlerle iki kaynak ve yüzdeleri doğru sırada çıktı. Kaynak verisi boşken satır hiç eklenmedi.
+- [x] Sonuç ekranındaki hasar paneli ortak adlarla doğru çizildi. Konsolda hata yok.
+- [x] Ekran düzeni değişmediği için tek boyutta kontrol yeterli görüldü.
+
 ## 1/2/3 tuşlarıyla oyun hızı (Claude)
 
 - [x] Klavyede üst sıradaki ve sayısal tuş takımındaki 1, 2 ve 3 tuşları oyun hızını doğrudan 1×, 2× ve 3× yapıyor.

@@ -2800,6 +2800,8 @@ function damageLabel(enemy,n,crit){
 // Preferences and tutorial history never enter the v1 campaign object.
 const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const settingsKey='crownwatch_preferences';
+// Names for the damage sources counted in Enemy.hit (result screen and shared text).
+const SOURCE_NAMES={arrows:'Arrows',fire:'Fire',seals:'Seal powers',moat:'Moat',strike:'Strike',relics:'Relics'};
 const prefs={music:35,effects:75,shake:true,reduce:null,tips:0,large:false,safe:false,buzz:true,speed:1};
 try{
  const d=JSON.parse(localStorage.getItem(settingsKey));
@@ -4501,7 +4503,7 @@ class UI{
  type(this.dmgView?'Tap for relics':'Tap for damage by source',px+pw/2,bottom-10,11,U.soft,pw-20)
  }
  if(src.length&&this.dmgView){
- const label={arrows:'Arrows',fire:'Fire',seals:'Seal powers',moat:'Moat',strike:'Strike',relics:'Relics'},hue={arrows:'#e9c37a',fire:'#ff8a3d',seals:'#8fd3ff',moat:'#6fb0e0',strike:'#ffe36a',relics:'#c99bff'};
+ const label=SOURCE_NAMES,hue={arrows:'#e9c37a',fire:'#ff8a3d',seals:'#8fd3ff',moat:'#6fb0e0',strike:'#ffe36a',relics:'#c99bff'};
  let total=src.reduce((t,e)=>t+e[1],0),px=w*.48+26,pw=w*.52-51,rh=Math.min(36,(bottom-top-30)/src.length),y0=top+10+(bottom-top-30-rh*src.length)/2;
  src.forEach(([k,v],i)=>{let y=y0+rh*(i+.5),lw=Math.min(118,pw*.36),bw=pw-lw-52;
  type(label[k]||k,px,y,13,U.text,lw-6,'left');
@@ -4538,6 +4540,8 @@ class UI{
  +(o?'\nSeal: '+C.schools[o.school].name:'')
  +(game.relics.length?'\nRelics: '+game.relics.map(k=>C.relics[k][0]).join(', '):'')
  +'\nBest hit '+game.stats.hit+'  ·  '+game.stats.kills+' foes  ·  '+game.stats.earned+'g'
+ +(()=>{let src=Object.entries(game.stats.src||{}).filter(e=>e[1]>=1).sort((p,q)=>q[1]-p[1]),all=src.reduce((t,e)=>t+e[1],0);
+ return src.length?'\nDamage: '+src.slice(0,2).map(([k,v])=>(SOURCE_NAMES[k]||k)+' '+Math.round(v/all*100)+'%').join('  ·  '):''})()
  +'\nhttps://muratkavuncu.github.io/crownwatch/';
  let done=()=>{this.copiedUntil=performance.now()+1800;this.wake(this.copiedUntil)};
  // Clipboard API needs a secure page; older or local pages fall back to a hidden textarea.
