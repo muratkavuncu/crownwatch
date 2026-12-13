@@ -3626,7 +3626,11 @@ const cardHints={3:'Wolves rush the gate. Save Frost Bell.',5:'Knights have armo
 function scoutReport(n){
  const counts=scouts(n),boss=C.bosses.find(k=>counts[k]),assault=C.assault.waves.includes(n);
  const names={wolf:'rider',militia:'militia',shield:'shield',archer:'archer',ram:'ram',knight:'knight'};
- return {n,boss,assault,threat:officer(n)?.[1]||(eliteType(n)==='iron'?'Iron elite   ·   extra HP':eliteType(n)?'Swift elite   ·   +48% speed':''),list:Object.keys(counts).filter(k=>!C.bosses.includes(k)).map(k=>counts[k]+' '+names[k]+(k!=='militia'&&counts[k]>1?'s':'')).join('   ·   ')}
+ // Weigh each foe by its total health toward its counter (rams answer to Frost Bell); first match wins ties.
+ const hp=k=>(counts[k]||0)*C.enemies[k][0];
+ let counter=null,best=0;
+ for(const [k,total] of Object.entries({pierce:hp('shield'),range:hp('archer')+hp('dragon'),rate:hp('wolf'),power:hp('knight')+hp('ogre')+hp('king')}))if(total>best){counter=k;best=total}
+ return {n,boss,assault,counter,threat:officer(n)?.[1]||(eliteType(n)==='iron'?'Iron elite   ·   extra HP':eliteType(n)?'Swift elite   ·   +48% speed':''),list:Object.keys(counts).filter(k=>!C.bosses.includes(k)).map(k=>counts[k]+' '+names[k]+(k!=='militia'&&counts[k]>1?'s':'')).join('   ·   ')}
 }
 // Shared by the phone's Tier tab and the desktop inspection screen.
 function armoryPair(x,y,w,h){
@@ -4066,6 +4070,8 @@ class UI{
  }
  card(k,x,y,w,h,phone){
  const u=game.up,a=C.upgrades[k],can=u.can(k),cost=u.cost(k),selected=phone?this.selected===k:this.tip===k;
+ if(game.wave.rest&&this.report?.n!==game.wave.num+1)this.report=scoutReport(game.wave.num+1);
+ const hint=game.wave.rest&&this.report.counter===k&&cost!==Infinity&&game.gold*10>=cost*7;
  const undo=this.undo?.k===k&&this.undo.until>this.clock&&u.level[k]===this.undo.level;
  if(undo)this.area(x,y+h*.62,w,h*.38,()=>this.undoBuy(),'undo-'+k);
  // On phones the price bar buys at once; the rest of the card selects it for details.
@@ -4079,11 +4085,18 @@ class UI{
  local(x+w/2+dx,y+h/2,scale);ctx.translate(-x-w/2,-y-h/2)
  }
  parchment(x,y,w,h,selected,can||selected);
- let narrow=h<73,sz=narrow?14:phone?U.type.body:20,c=x+w/2,ic=w>149&&!narrow;
+ let narrow=h<73,sz=narrow?14:phone?U.type.body:20,c=x+w/2,ic=w>149&&!narrow&&!hint;
  if(ic){let r=phone?17:22;oval(x+r+11,y+h*.38,r+1,r+1,U.brown);icon(k,x+r+11,y+h*.38)}
  let tx=c+(ic?phone?21:26:0),tw=w-(ic?phone?54:66:12);
  type(a[0]+'  ·  Lv '+u.level[k],tx,y+h*(narrow?.22:.23),sz,U.brown,tw,'center',!narrow);
- type(valuePreview(k),tx,y+h*(narrow?.5:.49),sz-1,U.brown,tw);
+ let vy=y+h*(narrow?.5:.49);
+ if(hint){
+ let tag=phone?58:78;
+ box(x+7,vy-(phone?8:10),tag,phone?16:20,U.gold,4,U.brown);
+ type('Next wave',x+7+tag/2,vy,phone?11:14,U.brown,tag-6,'center',true);
+ tx+=(tag+5)/2;tw-=tag+5
+ }
+ type(valuePreview(k),tx,vy,sz-1,U.brown,tw);
  let by=y+h*.79,bh=Math.min(h*.28,phone?25:28);
  let locked=k==='fire'&&u.tier<C.fireTier,short=cost-game.gold;
  let status=cost===Infinity?'Max level':locked?(w<175?'Tier III':'Locked  ·  Tier III'):can?(phone?'Buy  ':'')+cost+'g':cost+'g  ·  need '+short;

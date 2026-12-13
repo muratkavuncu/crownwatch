@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Mağazada "Next wave" ipucu (Codex, Claude inceledi)
+
+- [x] Dalga arasında, sıradaki dalgaya en iyi karşılık veren yükseltme kartına küçük, altın renkli bir "Next wave" etiketi konuyor.
+- [x] Eşleştirme:
+  - Kalkanlılara karşı Piercing.
+  - Okçu ve ejderhaya karşı Range.
+  - Kurt binicilerine karşı Fire rate.
+  - Şövalye, ogre ve krala karşı Damage.
+- [x] Etiket yalnızca oyuncunun parası maliyetin en az %70'ini karşılıyorsa çıkıyor. Seviyesi dolmuş yükseltmelere etiket konmuyor.
+- [x] Codex düşmanları sayıyla tartıyordu. Bu yüzden 3. ile 9. dalgalar arasında hep Fire rate önerildi. Claude ağırlığı düşmanın toplam canına göre hesaplanacak şekilde değiştirdi; koçbaşı Frost Bell'e kaldığı için hesaptan çıkarıldı. Şimdi öneriler 3–4. dalgada Fire rate, sonra Damage, 16. dalgada Piercing, 20. dalgada Range.
+- [x] Oyun dengesi değişmedi; sadece arayüze ipucu eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında etiket kartın içine sığdı; fiyatı ve değer önizlemesini örtmedi. Konsolda hata yok.
+
 ## Tüm oyunlarda yetenek kullanımı (Codex, Claude inceledi)
 
 - [x] Her oyunun Rally, Frost Bell ve Strike kullanım sayıları Royal court kaydına (`court.casts`) ekleniyor.
