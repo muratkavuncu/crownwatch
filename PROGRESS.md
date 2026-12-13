@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Royal Court · çalışma durumu
+
+- [x] Kral ve komutan seçimi, portreler ve kayıt uyumluluğu
+- [x] Kalıcı yetenek ağacı ve taç ekonomisi
+- [x] Dört element uzmanlığı
+- [x] Dört bölgeli sefer haritası ve değişen çevre
+- [x] Kalenin kademeli fiziksel gelişimi
+- [x] Elitler ve ara boss’lar
+- [x] Düşman birliklerinin ortak taktikleri
+- [ ] Günlük görevler
+- [ ] Başarımlar, unvanlar, sancaklar ve kale görünümleri
+- [ ] Sinematik girişler, hareketli ana menü ve arma
+- [ ] Denge, dokunma, kayıt, ses ve yayın doğrulaması
+
+Edge’de kalkan desteği, kaptan hızlandırması, süvari hücumu ve Frost Bell karşı hamlesi sınandı. Standart ve Veteran seferleri tamamlandı.
+
 ## What's new · 13 Aralık 2026
 
 Kulenin canını, altını, yeteneklerin etki ve bekleme sürelerini savaş ekranından takip edebilirsin. Mağaza sekiz silah geliştirmesini aynı sayfada gösteriyor. Relic seçimini onaylamadan önce değiştirebilirsin. Müzik gündüz, gece ve boss karşılaşmalarında değişiyor. Başlıktaki veya duraklatma ekranındaki dişliden müziği, efektleri, sarsıntıyı, hareketi ve ipuçlarını yönetebilirsin.
