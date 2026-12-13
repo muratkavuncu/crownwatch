@@ -17,7 +17,7 @@ Work loop rules:
 - [x] (276632f) Accessibility: a larger-text option in settings, and a colour-blind safe option for the damage, crit and status colours.
 - [x] (9505178) Mobile performance: measure frame time with many enemies at 3×. Cap particles and trail points adaptively if frames exceed 16 ms.
 - [x] (bc8e8a1) Relic reminder in battle: show small icons for held relics under the HUD (or in the pause menu on phones). Tapping one shows its name and effect, so players don't forget what they drafted ten waves ago.
-- [ ] Guide book entries for new systems: add short pages for relics (what each does), Endless modifiers, Aim and tap-to-strike, so the book matches the game.
+- [x] (7f7ab01) Guide book entries for new systems: add short pages for relics (what each does), Endless modifiers, Aim and tap-to-strike, so the book matches the game.
 - [ ] Haptics on Android: a short `navigator.vibrate` on keep hits, boss arrival and execute, with a settings toggle. Skip silently where it is unsupported (iOS Safari).
 
 ## Parked
