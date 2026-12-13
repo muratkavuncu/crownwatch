@@ -42,6 +42,9 @@ Work loop rules:
 - [x] (9b2bf0d) New best wave toast: the moment a run passes the player's previous best wave (when there is one), show a short gold "New best wave!" message with a sound, once per run, so records feel earned during play and not only on the result screen.
 - [x] (072fa44) Number keys 1/2/3 set game speed on a keyboard, listed in the keyboard help overlay.
 - [x] (15eec29) Copy result: add the top two damage sources (e.g. "Arrows 48% · Seals 19%") to the shared text.
+- [ ] Run time: show the battle time of the run (mm:ss) on the result/pause screen and in the copied result, so players can compare runs.
+- [ ] Lifetime damage by source on the Records tab: add each run's damage-by-source to court records and show the overall shares, so long-term play style is visible.
+- [ ] Ability use counts on the result screen hint: count Rally, Frost Bell and Strike casts per run and add them to the copied result.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:

@@ -1,5 +1,22 @@
 # Crownwatch
 
+## Savaş süresi (Claude)
+
+- [x] Yapılacaklar listesi bittiği için üç yeni madde eklendi:
+  - Savaş süresi.
+  - Records sekmesinde tüm oyunlardaki hasar dağılımı.
+  - Yetenek kullanım sayıları.
+- [x] Sonuç ve duraklama ekranına altıncı satır olarak "Battle time" eklendi. Süre dakika:saniye olarak, bir saati geçerse saat:dakika:saniye olarak gösteriliyor.
+- [x] Süre oyun zamanıyla sayılıyor; yani 3× hızda oynanan süre de 3 kat sayılıyor.
+- [x] "Copy result" metnine de süre eklendi, örneğin "Best hit … · 12:34".
+- [x] Eser olmadığında sağ panelde gösterilen silah çizimi, satır sayısı değişse bile eski aralıkla duruyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] `clockText` farklı değerlerle denendi: 5 saniye "0:05", 3725 saniye "1:02:05" ve geçersiz değer "0:00" oldu.
+- [x] 754,6 saniyelik bir oyun "12:34" olarak gösterildi ve paylaşılan metne de aynen yazıldı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında altı satır, "★ New record" etiketi de görünürken sığdı. Konsolda hata yok.
+
 ## Paylaşılan sonuçta hasar kaynakları (Claude)
 
 - [x] "Copy result" ile kopyalanan metne en çok hasar veren iki kaynak eklendi, örneğin "Damage: Arrows 57% · Seal powers 23%".
