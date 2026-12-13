@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Küçük telefonda ayar butonları (Claude)
+
+- [x] Ayarlardaki sağ sütunda altı buton tek sütuna 44 pikselden kısa sığıyorsa, butonlar iki sütun ve üç satıra diziliyor. Telefonda her buton yaklaşık 48 piksel yüksekliğinde. Bu, dokunma için önerilen 44 pikselin üstünde.
+- [x] İki sütunlu düzende etiketler kısalıyor: Shake, Less motion, Reset tips, Big text, Colour-safe, Vibrate.
+- [x] Masaüstünde tek sütun ve tam etiketler aynen kaldı.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] 568×320 ve 844×390 boyutlarında iki sütun, 1440×900 boyutunda tek sütun görüldü. Konsolda hata yok.
+
 ## Dokunarak vuruşu gösterme (Claude)
 
 - [x] 2. dalgadan itibaren, dokunarak vuruş ilk kez hazırken sahada bir düşman varsa, kapıya en yakın düşmanın üstünde yaklaşık 2 saniye nabız gibi atan turuncu bir nişangâh çıkıyor. Üstünde "Tap!" yazıyor.

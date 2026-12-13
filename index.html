@@ -4238,13 +4238,15 @@ class UI{
  let at=x+8+(ww-16)*prefs[k]/100;
  oval(at,cy,11,11,U.ink);oval(at,cy,9,9,U.gold);oval(at,cy,4,4,U.brown)
  }
- let x=half+18,bw=half-40;row=height/(canBuzz?6:5);const bh=Math.min(44,row-6);
- if(canBuzz)this.button(x,top+row*5.5-bh/2,bw,bh,'Vibration    '+(prefs.buzz?'On':'Off'),()=>{prefs.buzz=!prefs.buzz;storePrefs();buzz(30)},prefs.buzz?'on':'plain',15);
- this.button(x,top+row*3.5-bh/2,bw,bh,'Larger text    '+(prefs.large?'On':'Off'),()=>{prefs.large=!prefs.large;storePrefs()},prefs.large?'on':'plain',15);
- this.button(x,top+row*4.5-bh/2,bw,bh,'Colour-safe    '+(prefs.safe?'On':'Off'),()=>{prefs.safe=!prefs.safe;applyPalette();storePrefs()},prefs.safe?'on':'plain',15);
- this.button(x,top+row*.5-bh/2,bw,bh,'Screen shake    '+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
- this.button(x,top+row*1.5-bh/2,bw,bh,'Reduced motion    '+(reduced()?'On':'Off'),()=>{prefs.reduce=!reduced();storePrefs()},reduced()?'on':'plain',15);
- this.button(x,top+row*2.5-bh/2,bw,bh,this.resetUntil>this.clock?'Tips reset  ✓':'Reset tutorial tips',()=>{
+ let x=half+18,bw=half-40,n=canBuzz?6:5;row=height/n;let two=row-6<44,bh=two?Math.min(48,height/Math.ceil(n/2)-8):Math.min(44,row-6);
+ // Short screens: two columns so every toggle keeps a 44px touch target.
+ const slot=i=>two?[x+(i%2)*(bw/2+4),top+(Math.floor(i/2)+.5)*height/Math.ceil(n/2)-bh/2,bw/2-4,bh]:[x,top+row*(i+.5)-bh/2,bw,bh];
+ if(canBuzz)this.button(...slot(5),(two?'Vibrate  ':'Vibration    ')+(prefs.buzz?'On':'Off'),()=>{prefs.buzz=!prefs.buzz;storePrefs();buzz(30)},prefs.buzz?'on':'plain',15);
+ this.button(...slot(3),(two?'Big text  ':'Larger text    ')+(prefs.large?'On':'Off'),()=>{prefs.large=!prefs.large;storePrefs()},prefs.large?'on':'plain',15);
+ this.button(...slot(4),(two?'Colour-safe  ':'Colour-safe    ')+(prefs.safe?'On':'Off'),()=>{prefs.safe=!prefs.safe;applyPalette();storePrefs()},prefs.safe?'on':'plain',15);
+ this.button(...slot(0),(two?'Shake  ':'Screen shake    ')+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
+ this.button(...slot(1),(two?'Less motion  ':'Reduced motion    ')+(reduced()?'On':'Off'),()=>{prefs.reduce=!reduced();storePrefs()},reduced()?'on':'plain',15);
+ this.button(...slot(2),this.resetUntil>this.clock?'Tips reset  ✓':two?'Reset tips':'Reset tutorial tips',()=>{
  prefs.tips=0;storePrefs();this.tipWave=0;this.eventKey=-1;this.resetUntil=performance.now()+1600;this.wake(this.resetUntil)
  },'plain',15);
  if(!small)type(muted?'All audio muted. Tap the speaker to turn sound on.':'Sound may be muted when your iPhone is in Silent Mode.',half,h-17,14,U.soft,w-30)
