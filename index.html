@@ -3697,7 +3697,7 @@ class UI{
  a.id=id??(this.screen+'-'+i);
  this.buttons.push(a);return inside(a)
  }
- hit(){return this.buttons.find(inside)}
+ hit(){return this.keys?this.buttons.find(b=>b.id==='keys-close'):this.buttons.find(inside)}
  downOn(){return this.down&&this.down.id===this.buttons.at(-1)?.id&&inside(this.down)}
  button(x,y,w,h,t,fn,mode='plain',size=U.type.action,ico=null,id=null){
  let hover=this.area(x,y,w,h,fn,id),press=hover&&this.downOn();
@@ -4680,11 +4680,25 @@ class UI{
  this.unlayer()
  }
  this.toast();
+ if(this.keys)this.keyHelp();
  let age=this.clock-this.entered;
  if(age<215&&!reduced()){
  ctx.save();ctx.globalAlpha=.62*(1-ease(age/215));box(0,0,W,H,U.deep);ctx.restore()
  }
  canvas.style.cursor=this.hit()?'pointer':'default'
+ }
+ // Desktop shortcut sheet, opened with ? or H; any key or click closes it.
+ keyHelp(){
+ const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
+ ['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
+ let rh=compact?26:38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
+ box(0,0,W,H,'#050b14b0');box(x,y,w,h,U.deep,10,U.gold,2);
+ type('Keyboard',W/2,y+(compact?20:28),compact?17:24,U.gold,w-30);
+ rows.forEach(([k,t],i)=>{let ry=y+(compact?42:62)+i*rh+rh/2;
+ box(x+18,ry-rh*.38,compact?96:128,rh*.76,'#0d1d2e',5,U.line);
+ type(k,x+18+(compact?48:64),ry,compact?13:17,U.gold,compact?90:120);
+ type(t,x+(compact?128:166),ry,compact?13:17,U.text,w-(compact?140:180),'left')});
+ this.area(0,0,W,H,()=>{this.keys=false},'keys-close')
  }
  world(menu){
  let j=paused||!prefs.shake||reduced()||game.state!=='playing'?0:Math.max(shake,clock<shakeEnd?HIT_SHAKE_PX*2*(shakeEnd-clock)*1000/HIT_SHAKE_MS:0);local((Math.random()-.5)*j,(Math.random()-.5)*j);let prior=clock;if(reduced())clock=0;scenery(menu);if(!reduced())weather(menu);fortress(menu);clock=prior;
@@ -4730,6 +4744,8 @@ canvas.onpointercancel=()=>{if(ui.down?.id.startsWith('volume-'))storePrefs();ui
 canvas.onpointerleave=()=>{mx=my=-1;ui.wake(performance.now()+20)};
 window.onkeydown=e=>{
  if(!e.repeat)sound.init();
+ if(ui.keys){ui.keys=false;ui.draw();e.preventDefault();return}
+ if((e.key==='?'||e.code==='KeyH')&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.keys=true;if(game.state==='playing')paused=true;ui.draw();return}
  if(e.code==='KeyS'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.slow();ui.draw();return}
  if(e.code==='KeyF'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){
  // Keyboard strike: aim at the foe nearest the gate, same rules as tapping.

@@ -1,5 +1,24 @@
 # Crownwatch
 
+## Kısayol paneli (Claude)
+
+- [x] Klavyede ? ya da H tuşuna basınca bütün kısayolları gösteren bir panel açılıyor:
+  - Q: Rally
+  - E: Frost Bell
+  - F: vuruş
+  - T: Aim
+  - Space / Esc: duraklat
+  - M: ses
+  - S: ağır çekim
+  - ? / H: bu panel
+- [x] Panel oyun sırasında açılırsa oyun duraklıyor. Herhangi bir tuşa ya da ekrana basınca panel kapanıyor. Kapatmak için basılan tuş başka bir işe yaramıyor; örneğin Q basıldığında Rally kullanılmıyor.
+- [x] Panel açıkken arkadaki butonlara tıklanamıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] ? tuşuyla panel açıldı ve oyun duraklatıldı. Ekranın altına yapılan tıklama yalnızca paneli kapatma alanına gitti. Q panelin kapanmasını sağladı ama Rally kullanılmadı. H paneli yeniden açtı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında panel sığdı. Konsolda hata yok.
+
 ## İnternetsiz oynama ve ana ekrana ekleme (Claude)
 
 - [x] Projeye yeni dosyalar eklendi:
