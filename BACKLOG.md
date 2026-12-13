@@ -29,7 +29,7 @@ Work loop rules:
 - [x] (da46957) Undo a mis-tapped upgrade: for 3 s after buying an upgrade, show "Undo" on that card and refund in full. On phones the upgrade grid is dense and a wrong tap costs a wave's gold.
 - [x] (6cc340b) Run history in Records: keep the last 5 finished campaigns (mode, seal, wave reached, won/lost, relics) in the court save, validated on load, shown under the records.
 - [x] (4dc8d2d) Play offline / add to home screen (the in-app browser pane refuses service worker scripts on some origins; confirm offline launch on a phone): a web app manifest and a small service worker that caches index.html and assets, so a friend's phone can install the game and play without signal. This needs two small extra files next to index.html; check that GitHub Pages serves them.
-- [ ] Keyboard help overlay on desktop: press ? (or H) to show every shortcut (Q, E, F, T, S, Space, Esc, mute key) on one small panel. The keys exist but are only scattered through the guide.
+- [x] (f51a112) Keyboard help overlay on desktop: press ? (or H) to show every shortcut (Q, E, F, T, S, Space, Esc, mute key) on one small panel. The keys exist but are only scattered through the guide.
 - [ ] Daily quests at a glance: a small line on the main menu under Start Campaign ("Quests 1/3 · next crown: defeat 40 foes"), so the Royal court's daily goals are visible without opening it.
 - [ ] Erase progress in Settings: a two-step "Erase all progress" (tap, then confirm within 4 s) that clears the run, best waves, court and records. Useful for handing the phone to a friend for a fresh start.
 
