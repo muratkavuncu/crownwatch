@@ -27,7 +27,7 @@ Work loop rules:
 - [x] (bb807ff) Keyboard strike on desktop (F, since S is slow motion): press S to strike the foe nearest the gate, with the same cooldown and message as tapping. Mention it in the Relics guide page.
 - [x] (4f6b87d) Victories and play time in Records: count campaign wins per mode and total minutes played (from the fixed-step tick, not wall clock), validated like the other record fields.
 - [x] (da46957) Undo a mis-tapped upgrade: for 3 s after buying an upgrade, show "Undo" on that card and refund in full. On phones the upgrade grid is dense and a wrong tap costs a wave's gold.
-- [ ] Run history in Records: keep the last 5 finished campaigns (mode, seal, wave reached, won/lost, relics) in the court save, validated on load, shown under the records.
+- [x] (6cc340b) Run history in Records: keep the last 5 finished campaigns (mode, seal, wave reached, won/lost, relics) in the court save, validated on load, shown under the records.
 - [ ] Play offline / add to home screen: a web app manifest and a small service worker that caches index.html and assets, so a friend's phone can install the game and play without signal. This needs two small extra files next to index.html; check that GitHub Pages serves them.
 
 ## Parked
