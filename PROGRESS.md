@@ -1,5 +1,22 @@
 # Crownwatch
 
+## Kale canı azalınca uyarı (Claude)
+
+- [x] Yapılacaklar listesi bittiği için dört yeni madde eklendi:
+  - Kale canı azalınca uyarı.
+  - Oyun hızının hatırlanması.
+  - Dalga önizlemesindeki figürlere dokununca düşmanın rehber sayfasının açılması.
+  - Sonuç ekranında hasarın kaynağa göre dağılımı.
+- [x] Dalga sırasında kale canı %30'un altına düşünce can çubuğunun etrafında kırmızı, nabız gibi atan bir çerçeve görünüyor.
+- [x] Her dalgada bir kez kırmızı bir uyarı mesajı çıkıyor ("The keep is failing! Rally and Frost Bell can turn the tide") ve telefon kısa bir titreşim veriyor.
+- [x] Oyun dengesi değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Kale canı %20'ye indirildi. Uyarı mesajı göründü, aynı dalgada ikinci kez çıkmadı.
+- [x] Kırmızı çerçevenin çizildiği ölçülerek doğrulandı. İlk denemede şeffaflığı çok düşüyordu; en düşük değeri artırıldı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında mesaj sığdı. Konsolda hata yok.
+
 ## Sıradaki dalga simgelerle (Claude)
 
 - [x] Dalga arası şeridinin alt satırında, düz metin listesinin yerine artık sıradaki dalganın her düşman türü küçük bir figür ve sayıyla gösteriliyor (örneğin 5 milis, 4 kurt, 2 şövalye).

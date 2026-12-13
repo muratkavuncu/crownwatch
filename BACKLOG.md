@@ -35,6 +35,10 @@ Work loop rules:
 - [x] (54f1a38) Boss intro card: when a boss wave starts, show its name and one-line weakness for 2 s (e.g. "Ogre Warlord · slow, hits the wall hard: buy Stone walls"), so the hardest waves teach instead of just punishing.
 - [x] (already in place: background() on visibilitychange/pagehide) Auto-pause when the tab or app goes to the background mid-wave (visibilitychange), so a phone call or app switch never costs the keep.
 - [x] (a0dc38f) Wave preview on the break banner: small enemy icons with counts for the next wave, instead of text only, so players can plan Frost/Rally at a glance.
+- [ ] Low keep warning: when tower HP drops under 30% during a wave, pulse the HP bar red and show one hint per wave ("The keep is failing! Rally and Frost Bell can turn the tide"), so players notice in time to react.
+- [ ] Remember game speed: keep the chosen 1×/2×/3× across waves and runs (prefs), instead of resetting to 1× on every start.
+- [ ] Tap a figure in the break banner's wave preview to open that foe's guide page, since the icons replaced the names.
+- [ ] Damage by source on the result screen: arrows, fire, moat, strike and relics as small bars, so players see which upgrades paid off.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
