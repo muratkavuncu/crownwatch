@@ -3703,6 +3703,16 @@ class UI{
  message(t,bad=false){
  this.notice=t;this.bad=bad;this.until=performance.now()+1450;this.wake(this.until)
  }
+ undoBuy(){
+ let d=this.undo,u=game.up;this.undo=null;
+ if(!d||d.until<=performance.now()||u.level[d.k]!==d.level||game.state!=='playing')return;
+ // Undo also takes back daily 'buy' quest progress, and is refused once that progress paid a crown.
+ if(court.crowns!==d.crowns){this.message('A crown was earned, upgrade kept',true);return}
+ for(let i=0;i<3;i++)if(goal(i)[0]==='buy'&&court.progress[i]>d.prog[i]){court.progress[i]=d.prog[i];courtDirty=true}
+ u.level[d.k]--;game.gold+=d.cost;
+ if(d.k==='hp')game.tower.hp=Math.max(1,game.tower.hp-C.upgrades.hp[6]);
+ sound.play('aim');this.message(C.upgrades[d.k][0]+' undone    +'+d.cost+'g');save()
+ }
  purchase(k){
  let u=game.up,c=u.cost(k),diff=c-game.gold;this.feedbackKey=k;
  if(!u.can(k)){
@@ -3711,7 +3721,10 @@ class UI{
  this.message(c===Infinity?'Maximum level reached':locked?'Unlock the Ballista first':k==='tier'&&u.points<C.tiers[u.tier+1][1]?'Earn '+(C.tiers[u.tier+1][1]-u.points)+' more weapon levels':'Need '+diff+' more gold',true);
  sound.play('deny');return
  }
+ let prog=court.progress.slice(),crowns=court.crowns;
  u.buy(k);this.failedUntil=0;this.popUntil=performance.now()+340;
+ // A short window to take back a mis-tap; tier unlocks are not undoable.
+ this.undo=k==='tier'?null:{k,cost:c,level:u.level[k],until:performance.now()+3000,prog,crowns};if(this.undo)this.wake(this.undo.until);
  this.message(k==='tier'?C.tiers[u.tier][0]+' unlocked':C.upgrades[k][0]+'  •  Level '+u.level[k]+'    −'+c+'g');
  if(k==='tier'){this.selected=this.sheet?'tier':null;this.reveal=-1}
  }
@@ -3987,6 +4000,8 @@ class UI{
  }
  card(k,x,y,w,h,phone){
  const u=game.up,a=C.upgrades[k],can=u.can(k),cost=u.cost(k),selected=phone?this.selected===k:this.tip===k;
+ const undo=this.undo?.k===k&&this.undo.until>this.clock&&u.level[k]===this.undo.level;
+ if(undo)this.area(x,y+h*.62,w,h*.38,()=>this.undoBuy(),'undo-'+k);
  // On phones the price bar buys at once; the rest of the card selects it for details.
  if(phone&&cost!==Infinity)this.area(x,y+h*.62,w,h*.38,()=>{this.selected=k;this.purchase(k)},'buy-'+k);
  const over=this.area(x,y,w,h,this.control[k]);
@@ -4006,9 +4021,14 @@ class UI{
  let by=y+h*.79,bh=Math.min(h*.28,phone?25:28);
  let locked=k==='fire'&&u.tier<C.fireTier,short=cost-game.gold;
  let status=cost===Infinity?'Max level':locked?(w<175?'Tier III':'Locked  ·  Tier III'):can?(phone?'Buy  ':'')+cost+'g':cost+'g  ·  need '+short;
+ if(undo){
+ let left=(this.undo.until-this.clock)/3000;
+ box(x+8,by-bh/2,w-16,bh,'#7a4a12',5,'#ffcf6a',1.5);box(x+8,by+bh/2-3,(w-16)*clamp(left),3,'#ffcf6a',1);
+ type('Undo  +'+this.undo.cost+'g',c,by,phone?13:17,'#fff1c8',w-23)
+ }else{
  box(x+8,by-bh/2,w-16,bh,can?U.green:locked?'#2c2a3a':'#453c41',5);
  if(locked)padlock(x+22,by,phone?.8:1);
- type(status,c,by,phone?13:17,locked?U.soft:U.text,w-23);
+ type(status,c,by,phone?13:17,locked?U.soft:U.text,w-23)}
  if(k===this.feedbackKey)this.emphasis(x,y,w,h);
  if(over)box(x+1,y+1,w-2,h-2,this.downOn()?'#200a0430':'#ffffff20',6,'#ffe899',2);if(focus)end()
  }

@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Yükseltmeyi geri alma (Claude)
+
+- [x] Bir yükseltme satın alınınca o kartın fiyat çubuğu 3 saniyeliğine "Undo +Ng" olarak değişiyor. Altında süreyi gösteren ince bir çubuk azalıyor.
+- [x] Undo'ya dokunulursa yükseltme seviyesi bir düşüyor ve ödenen altının tamamı geri veriliyor. Kale canı yükseltmesi geri alınırsa eklenen can da geri alınıyor; can en az 1 kalıyor.
+- [x] Silah seviyesi atlama (tier) geri alınamıyor.
+- [x] Geri alma, günlük "buy" görevindeki ilerlemeyi de geri alıyor. Böylece al-geri al yaparak görev kasılamıyor. O 3 saniye içinde taç kazanıldıysa geri alma reddediliyor ve yükseltme kalıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Fire rate alınıp geri alındı: altın 475'ten 500'e döndü, seviye 1'den 0'a indi. Kale canı yükseltmesinde can 610'dan 500'e döndü.
+- [x] Süre dolduktan sonra ve taç kazanıldıktan sonra yapılan geri alma istekleri reddedildi.
+- [x] Görev testinde bir hata bulundu ve düzeltildi: görev ilerlemesinin kopyası alımdan sonra alındığı için geri alma ilerlemeyi geri getirmiyordu. Düzeltmeden sonra ilerleme 1'den 0'a döndü. Görevi tamamlayan alımda geri alma reddedildi.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında Undo çubuğu karta sığdı. Telefonda dokunma satın almaya değil "undo-rate" alanına gitti. Konsolda hata yok.
+
 ## Zaferler ve oynama süresi (Claude)
 
 - [x] Records sekmesine iki satır eklendi:
