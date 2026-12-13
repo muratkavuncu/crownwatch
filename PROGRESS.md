@@ -1,5 +1,21 @@
 # Crownwatch
 
+## İnternetsiz oynama ve ana ekrana ekleme (Claude)
+
+- [x] Projeye yeni dosyalar eklendi:
+  - `manifest.webmanifest`: Uygulamanın adı, tam ekran ve yatay açılması, renkler ve simgeler.
+  - `icon-192.png` ve `icon-512.png`: Kalkan içinde taç. Oyunun iPhone simgesiyle aynı çizim.
+  - `sw.js`: Service worker.
+- [x] Service worker önce ağdan almaya çalışıyor. Böylece internet varken her zaman en yeni sürüm geliyor. İnternet yoksa önbellekteki kopyayı açıyor.
+- [x] Service worker yalnızca http ya da https adresinde kaydediliyor. Bilgisayardan dosya olarak (`file://`) açınca hiçbir şey değişmiyor.
+- [x] Android Chrome'da "Ana ekrana ekle" ile oyun ayrı bir uygulama gibi kurulabilir. iPhone'da Safari'nin Paylaş menüsünden ana ekrana eklenebilir.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Yerel sunucuda (127.0.0.1:8799) service worker etkinleşti. `crownwatch-v1` önbelleğine 5 dosya yazıldı ve manifest iki simgeyle okundu.
+- [x] `file://` sayfası hatasız açıldı ve oyun başladı. Konsolda hata yok.
+- [ ] Sunucu kapalıyken açılış bu tarayıcı panelinde denenemedi: 8799'daki sunucu daha önceden açıktı ve ona dokunulmadı, 8798'de ise service worker kaydolmadı. Telefonda denenmeli: oyunu bir kez aç, uçak moduna geç, oyunu yeniden aç.
+
 ## Son oyunlar listesi (Claude)
 
 - [x] Records sekmesine "Recent runs" butonu eklendi. Bu buton biten son 5 oyunu en yeniden eskiye doğru listeliyor. Her satırda şunlar var:
