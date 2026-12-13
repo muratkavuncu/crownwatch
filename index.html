@@ -365,7 +365,7 @@ class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
  tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);game.strikeCd=Math.max(0,(game.strikeCd||0)-dt);
  let on=lastStand();if(on&&!standOn)ui.message('Last Stand   ◆   volleys +'+Math.round(game.relic('stand')*100)+'%');standOn=on}
- hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');pop(171,335,'−'+Math.round(n),'#ff9777',24);burst(221,418,'#edd098',7)}
+ hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
  constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
@@ -2775,23 +2775,28 @@ function damageLabel(enemy,n,crit){
  let dragon=enemy.kind==='dragon';
  let px=dragon?enemy.x+(enemy.x>1110?-215:212):enemy.x;
  let py=dragon?enemy.y-63:enemy.y-(enemy.kind==='wolf'?93:enemy.kind==='ram'?61:82)*enemy.z-DMG_TEXT_START_PX;
- p=pop(px,py,Math.round(n),DMG_TEXT_COLOR,DMG_TEXT_SIZE);
+ p=pop(px,py,Math.round(n),prefs.safe?safeColors.dmg:DMG_TEXT_COLOR,DMG_TEXT_SIZE*(prefs.large?1.2:1));
  if(!p)return;
  p.unit=enemy.id;p.sum=0;p.life=DMG_TEXT_MS/1000;p.rise=DMG_TEXT_RISE_PX;p.fade=true
  }
  p.sum+=n;p.text=String(Math.round(p.sum));if(p.age!==undefined)p.popAt=p.age;
- if(crit){p.size=DMG_CRIT_SIZE;p.c=DMG_CRIT_COLOR}
+ if(crit){p.size=DMG_CRIT_SIZE*(prefs.large?1.2:1);p.c=prefs.safe?safeColors.crit:DMG_CRIT_COLOR}
 }
 // Preferences and tutorial history never enter the v1 campaign object.
 const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const settingsKey='crownwatch_preferences';
-const prefs={music:35,effects:75,shake:true,reduce:null,tips:0};
+const prefs={music:35,effects:75,shake:true,reduce:null,tips:0,large:false,safe:false};
 try{
  const d=JSON.parse(localStorage.getItem(settingsKey));
  for(let k of ['music','effects'])if(Number.isFinite(d?.[k]))prefs[k]=clamp(d[k],0,100);
- for(let k of ['shake','reduce'])if(typeof d?.[k]==='boolean')prefs[k]=d[k];
+ for(let k of ['shake','reduce','large','safe'])if(typeof d?.[k]==='boolean')prefs[k]=d[k];
  if(Number.isInteger(d?.tips))prefs.tips=d.tips
 }catch{}
+// Colour-safe palette (Okabe–Ito): damage, crit, keep damage and the four seal schools stay apart for red–green colour blindness.
+const safeColors={dmg:'#ffffff',crit:'#56b4e9',hurt:'#e69f00',schools:['#e69f00','#56b4e9','#cc79a7','#f0e442']};
+const baseSchools=C.schools.map(s=>s.color);
+function applyPalette(){C.schools.forEach((s,i)=>s.color=prefs.safe?safeColors.schools[i]:baseSchools[i])}
+applyPalette();
 function reduced(){return prefs.reduce??!!motionQuery?.matches}
 function storePrefs(){try{localStorage.setItem(settingsKey,JSON.stringify(prefs));localStorage.setItem(key+'mute',+muted)}catch{}}
 function ease(t){return 1-(1-clamp(t))**3}
@@ -3406,6 +3411,8 @@ const catalogue=groups.map((_,i)=>Object.keys(C.upgrades).filter(k=>C.upgrades[k
 let mx=-1,my=-1;
 const inside=({x,y,w,h})=>mx>=x&&mx<x+w&&my>=y&&my<y+h;
 function type(t,x,y,s=U.type.body,c=U.text,max=1200,align='center',display=false,weight=700){
+ // Larger text grows body text only; maxWidth still keeps every label inside its box.
+ if(prefs.large&&!display&&s<22)s=Math.min(s*1.2,s+4);
  ctx.font=weight+' '+s+'px '+(display?'Georgia,serif':'-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif');
  ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillStyle=c;ctx.fillText(String(t),x,y,max)
 }
@@ -4171,7 +4178,7 @@ class UI{
  }
  preferences(){
  const w=this.vw,h=this.vh,small=h<320,half=w/2,top=small?55:69;
- const height=h-top-(small?8:36),row=height/3;
+ const height=h-top-(small?8:36);let row=height/3;
  type('Settings',half,small?26:32,small?24:29,U.gold,w-140,'center',true);
  this.button(w-54,5,44,44,'',()=>this.settings=false,'plain',15,'close');
  this.audio(10,5);
@@ -4191,7 +4198,9 @@ class UI{
  let at=x+8+(ww-16)*prefs[k]/100;
  oval(at,cy,11,11,U.ink);oval(at,cy,9,9,U.gold);oval(at,cy,4,4,U.brown)
  }
- let x=half+18,bw=half-40;
+ let x=half+18,bw=half-40;row=height/5;
+ this.button(x,top+row*3.5-22,bw,44,'Larger text    '+(prefs.large?'On':'Off'),()=>{prefs.large=!prefs.large;storePrefs()},prefs.large?'on':'plain',15);
+ this.button(x,top+row*4.5-22,bw,44,'Colour-safe    '+(prefs.safe?'On':'Off'),()=>{prefs.safe=!prefs.safe;applyPalette();storePrefs()},prefs.safe?'on':'plain',15);
  this.button(x,top+row*.5-22,bw,44,'Screen shake    '+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
  this.button(x,top+row*1.5-22,bw,44,'Reduced motion    '+(reduced()?'On':'Off'),()=>{prefs.reduce=!reduced();storePrefs()},reduced()?'on':'plain',15);
  this.button(x,top+row*2.5-22,bw,44,this.resetUntil>this.clock?'Tips reset  ✓':'Reset tutorial tips',()=>{

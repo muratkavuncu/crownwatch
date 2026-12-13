@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Erişilebilirlik (Claude)
+
+- [x] Ayarlar ekranına iki yeni seçenek eklendi: "Larger text" ve "Colour-safe". İkisi de tercihlerde saklanıyor.
+- [x] Larger text:
+  - 22 pikselden küçük gövde yazıları yaklaşık %20 büyüyor. Başlıklar değişmiyor.
+  - Hasar sayıları da %20 büyüyor.
+  - Metinler kutularının genişlik sınırını aşmıyor.
+- [x] Colour-safe, kırmızı-yeşil renk körlüğünde ayırt edilebilen Okabe–Ito paletini kullanıyor:
+  - Normal hasar beyaz, kritik vuruş mavi, kalenin aldığı hasar turuncu.
+  - Dört mühür okulu: Ember turuncu, Frost mavi, Storm pembe, Venom sarı. Eskiden turuncu ve açık yeşil olan Ember ile Venom birbirine karışıyordu.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Ayarlar ekranı 568×320 ve 1440×900 boyutlarında beş satırla sığdı. Savaş ekranı 844×390 boyutunda büyük yazıyla kontrol edildi.
+- [x] Hasar sayılarının rengi ve boyutu doğru çıktı: normal #ffffff/24, kritik #56b4e9/32, kale #e69f00. Seçenek kapatılınca orijinal renkler geri geldi. Konsolda hata yok.
+
 ## Sonsuz mod hedefleri (Claude)
 
 - [x] Sonsuz modda her 5. dalgaya (35, 40, 45...) isimli bir değiştirici geliyor. Dört değiştirici sırayla dönüyor:
