@@ -4497,6 +4497,12 @@ class UI{
  bottom-=small?24:36;
  type(info,w/2,bottom+(small?14:20),small?13:15,win?U.text:U.warning,w-28)
  }
+ else if(game.oath){
+ // While paused, the daily quests: how many are done and the next one's progress.
+ refreshDay();let done=[0,1,2].filter(i=>court.progress[i]>=goal(i)[1]).length,next=[0,1,2].find(i=>court.progress[i]<goal(i)[1]);
+ bottom-=small?24:36;
+ type(done===3?'Daily quests done ✓':'Quests '+done+'/3   ·   '+goal(next)[2]+'  '+court.progress[next]+'/'+goal(next)[1],w/2,bottom+(small?14:20),small?13:15,U.gold,w-28)
+ }
  let row=(bottom-top)/6;
  slab(10,top,w*.48-8,bottom-top,false);slab(w*.48+12,top,w*.52-23,bottom-top,false);
  const names=['Waves cleared','Enemies defeated','Gold earned','Highest hit','Best wave','Battle time'];

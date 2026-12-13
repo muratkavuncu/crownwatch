@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Duraklatma ekranında günlük görevler (Claude)
+
+- [x] Liste bittiği için üç yeni madde eklendi:
+  - Duraklatma ekranında görevler.
+  - Ayarlarda sürüm etiketi.
+  - Records'ta tüm oyunlardaki yetenek kullanımı.
+- [x] Oyun duraklatılınca istatistiklerin altında günlük görev durumu altın renkte görünüyor, örneğin "Quests 1/3 · Use 4 abilities 1/4". Üç görev de bittiyse "Daily quests done ✓" yazıyor.
+- [x] Görevler yalnızca mühür seçilen (oath'lu) seferlerde ilerlediği için satır sadece o seferlerde çıkıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Görev ilerlemesi üç durumla denendi: bir görev tamamlanmış, hepsi tamamlanmış, hiçbiri tamamlanmamış.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında satır sığdı. Konsolda hata yok.
+
 ## Yetenek kullanım sayıları (Claude)
 
 - [x] Her oyunda Rally, Frost Bell ve Strike'ın kaç kez kullanıldığı `game.stats.casts` içinde sayılıyor (`tally()`).
