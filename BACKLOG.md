@@ -47,7 +47,7 @@ Work loop rules:
 - [x] (b73464f) Ability use counts on the result screen hint: count Rally, Frost Bell and Strike casts per run and add them to the copied result.
 - [x] (c616c57) Daily quests on the pause screen: show "Quests 1/3 · next goal 3/4" under the stats while paused, so players can check progress mid-run without leaving.
 - [x] (14cdef0) Build label in Settings: a small "Build 2026-12-14" line, so a friend reporting a bug can say which version they played.
-- [ ] Lifetime ability uses on Records: total Rally, Frost Bell and Strike uses across runs, from the per-run counts.
+- [x] (2a7377c) Lifetime ability uses on Records: total Rally, Frost Bell and Strike uses across runs, from the per-run counts.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
