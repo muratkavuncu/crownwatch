@@ -1,5 +1,23 @@
 # Crownwatch
 
+## Kişisel rekorlar (Claude)
+
+- [x] Royal court'a beşinci sekme olarak "Records" eklendi. Bu sekmede şunlar görünüyor:
+  - Standard ve Veteran modlarında ulaşılan en iyi dalga
+  - Sonsuz modda ulaşılan en iyi dalga
+  - En yüksek vuruş
+  - Tek oyunda toplanan en çok kalıntı
+  - Tüm oyunlarda yenilen toplam düşman sayısı
+- [x] Rekorlar mevcut kayıt dosyasında (court) yeni bir `rec` alanında tutuluyor. Yüklenirken her değerin sıfır ya da pozitif bir tam sayı olduğu kontrol ediliyor.
+- [x] Oyun her kaydedildiğinde rekorlar güncelleniyor. Düşman sayısında yalnızca henüz sayılmamış olanlar ekleniyor. Böylece aynı oyun birden çok kez kaydedilse ya da yeniden yüklense de iki kez sayılmıyor.
+- [x] Telefonda rekorlar tek sütunda, geniş ekranda iki sütunda gösteriliyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Arka arkaya iki kayıtta değerler değişmedi. Kaydedilen oyun yeniden yüklendiğinde öldürme sayısı doğru arttı (40 + 5 = 45). 36. dalga, sonsuz mod rekoru olarak yazıldı.
+- [x] Test sırasında bir hata bulundu ve düzeltildi: Veteran oyunu Standard rekorunu da değiştiriyordu.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında görünüm sığdı. Konsolda hata yok.
+
 ## Küçük telefonda ayar butonları (Claude)
 
 - [x] Ayarlardaki sağ sütunda altı buton tek sütuna 44 pikselden kısa sığıyorsa, butonlar iki sütun ve üç satıra diziliyor. Telefonda her buton yaklaşık 48 piksel yüksekliğinde. Bu, dokunma için önerilen 44 pikselin üstünde.
