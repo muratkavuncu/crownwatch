@@ -8,7 +8,7 @@ Work loop rules:
 - Keep balance unchanged unless the item is about balance. Check it with the seeded bot sim: same seeds, old vs new.
 
 ## Up next
-- [ ] Relic feedback: give each new relic a visible moment when it fires. Ideas: a short white slash on Headsman's Axe kills, a gold sparkle and coin jingle on Midas drops, a red "Last Stand" pulse on the keep while it is active, and a bright trail on the Split Fletching bounce.
+- [x] (c0c51aa) Relic feedback: give each new relic a visible moment when it fires. Ideas: a short white slash on Headsman's Axe kills, a gold sparkle and coin jingle on Midas drops, a red "Last Stand" pulse on the keep while it is active, and a bright trail on the Split Fletching bounce.
 - [ ] First-run hints: in the first campaign only, pulse the Upgrades button the first time gold covers an upgrade. Explain the Aim button once, at wave 3. Explain Rally and Frost Bell once, at the first wave where an archer or wolf appears. All hints skippable, shown once, stored in prefs.
 - [ ] Ogre wall (wave 10): the seeded bot dies at wave 10 in about 80% of Standard runs. Look at the difficulty curve over waves 6–10 (enemy HP vs expected DPS) and smooth the spike without making waves 11–30 easier. Verify with the bot sim across 10 seeds.
 - [ ] Tap-to-strike: tapping the battlefield fires a single empowered bolt at the tapped enemy (e.g. 3× damage) on a 12 s cooldown, with a cooldown ring at the touch point. This adds agency between ability casts.
