@@ -1,6 +1,18 @@
 # Crownwatch
 
-## What's new · Kule ve atış hizası
+## What's new · Çatışma ve müzik
+
+- [x] Mancınık ve büyülü top isabetlerinin halkaları küçüldü. Parlama ve kıvılcımlar hafifledi, aynı noktadaki patlamalar daha sık birleşiyor.
+- [x] Hedef ölünce silah akıcı şekilde sıradaki düşmana dönüyor. Menzil boşken menzile ilk girecek düşmanı takip ediyor. Son düşman da öldüğünde yavaşça bekleme konumuna dönüyor.
+- [x] Gündüz lavta ve flüt, gece arp ve yaylılar, bölüm sonu savaşlarında korno ve davullar duyuluyor. Üç temanın her biri 16 ölçü. Temalar arasında yumuşak geçişler var. Müziği tarayıcı içinde Web Audio üretiyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Beş kademede 20 hedef değişimi ve boş menzil senaryosu, 816 atış hizası ölçümü ve 400 havadaki atışın kayıt yükleme kontrolü geçti. 4. ve 5. kademe isabetlerini tekli ve çoklu atışlarda karşılaştırdım.
+- [x] Gündüz, gece ve bölüm sonu geçişlerini tarayıcıda kontrol ettim. 103 saniyelik stereo kayıtta üç tema da çaldı. Zamanlayıcı vuruş atlamadı ve kayıt sonunda etkin ses kalmadı. Ses kısma, sessize alma ve sekme gizlendiğinde duraklatma çalışıyor.
+- [x] Normal ve Veteran seferlerinde önceki sürümle 32'şer kontrol noktası eşleşti. 15. dalgada eski kayıt, 30. dalgada zafer, 31. dalgada sonsuz mod ve yenilgi testleri geçti. Edge'de masaüstü ve 844×390 telefon görünümü kontrol edildi. Fiziksel iPhone testi yapılmadı.
+
+## Kule ve atış hizası
 
 - [x] Silah hedefi takip ediyor. Ok, kirişle birlikte ileri gidiyor. Her kademede atışın ilk noktası ve yönü silahın çiziminden geliyor. Çoklu atışlar aynı çizgide başlıyor.
 - [x] Üst platformu, kemerli kaideyi ve döner bağlantıyı birlikte tasarladım. Kademeye göre renk değiştiren taşlar, kapı kemeri ve ilerleme göstergesiyle aynı malzeme ve renkleri kullanıyor. Sağ kenarı alçalttım, böylece aşağı dönen silahın ucu da açıkta kalıyor.

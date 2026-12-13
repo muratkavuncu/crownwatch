@@ -475,7 +475,7 @@ class Enemy{
  if(this.r)game.shots.push(new Projectile(this,null));
  else{game.tower.hurt(this.d,this.kind);if(this.kind==='ram'||this.boss){shake=10;sound.play('boom')}}}
  }}
- hit(raw,crit=false,dot=false,penetrates=false){
+ hit(raw,crit=false,dot=false,penetrates=false,area=false){
  if(this.hp<=0)return;
  let n=dot?raw:Math.max(1,raw-this.a)*(this.kind==='shield'&&!penetrates?C.shield:1);
  if(this.cover&&!dot&&!penetrates&&game.enemies.some(a=>a.id===this.cover&&a.hp>0))n*=1-C.tactics.block;
@@ -484,7 +484,7 @@ class Enemy{
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
  if(!dot){sound.play('hit',this.kind);this.flash=HIT_FLASH_MS/1000;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
- damageLabel(this,n,crit);hitFx(this);if(this.boss)shake=4}
+ damageLabel(this,n,crit);hitFx(this,area);if(this.boss)shake=4}
  if(this.hp<=0){let g=loot(this);game.earn(g);game.stats.kills++;track('kill');
  if(game.stats.kills===C.honorKills)heraldry(4);
  if(this.kind==='dragon')heraldry(2);
@@ -658,9 +658,9 @@ this.travel=0;
  if(!e){game.tower.hurt(this.damage,this.t===3?'dragon':'archer');return}
  let radius=C.tiers[this.t][6];
  shotImpact(this,e);
- if(radius){burst(e.x,e.y-30,this.t===3?'#ff8124':'#75ffff',15);sound.play(this.t===4?'rupture':'boom')}
+ if(radius){burst(e.x,e.y-30,this.t===3?'#ff8124':'#75ffff',15,false,.42);sound.play(this.t===4?'rupture':'boom')}
  for(let a of game.enemies)if(a===e||(radius&&Math.hypot(a.x-e.x,a.y-e.y)<=radius)){
- let n=this.damage*(a===e?1:C.splash)*(1+game.relic('fang')+(a.boss?game.relic('rune'):0)+(a.x-C.wall<=val('range')/2?game.relic('thorn'):0));a.hit(n,this.crit,false,this.pen);
+ let n=this.damage*(a===e?1:C.splash)*(1+game.relic('fang')+(a.boss?game.relic('rune'):0)+(a.x-C.wall<=val('range')/2?game.relic('thorn'):0));a.hit(n,this.crit,false,this.pen,!!radius);
  if(a===e&&game.oath)imbue(this,a);
  let burn=val('fire')/100+game.relic('ember');
  if(burn){a.fire=C.burnTime;a.burn=Math.max(a.burn,n*burn)}
@@ -1423,33 +1423,38 @@ function armory(){
  cut('weapon'+t,t,310,t===3?294:236,()=>weaponBody(t,0,0,true))
  }
 }
-// Lead the first shot as a target approaches. Only the drawing looks ahead,
-// so a newly acquired target can still be hit on the original simulation tick.
-function weaponMotion(t,w,quiet){
- const period=volleyInterval(t),span=Math.min(WINDUP_MS/1000,period*.8);
- let wait=w.cd-acc;
- if(wait<span){
- let edge=C.wall+val('range'),eta=Infinity;
+// Look ahead to whoever reaches range first, including riders overtaking a
+// slower unit. This cue never changes the simulation's choice of target.
+function approaching(){
+ let unit=null,eta=Infinity;
+ const edge=C.wall+val('range'),frozen=game.active('frost');
  for(const e of game.enemies){
  if(e.hp<=0)continue;
- if(e.x<=edge){eta=0;break}
  let pace=e.v*(e.haste||1);
  if(e.chilled>game.time)pace*=1-C.schools[1].power;
- if(game.active('frost'))pace*=1-C.skills.frost.amount;
- eta=Math.min(eta,(e.x-edge)/pace)
+ if(frozen)pace*=1-C.skills.frost.amount;
+ const wait=Math.max(0,e.x-edge)/Math.max(.01,pace);
+ if(wait<eta){eta=wait;unit=e}
  }
- wait=Math.max(wait,eta)
- }
- const u=clamp(1-wait/span);
- // The sling and cannon return to their launch pose as the projectile leaves.
- if(t>=3){
- const load=clamp(Math.min(u/.77,(1-u)/.23));
- return {charge:load*load*(3-2*load)*(quiet ? .55 : 1)}
- }
- const tension=clamp(u/.88),draw=tension*tension*(3-2*tension);
+ return {unit,eta}
+}
+function windup(t,cd,eta){
+ const span=Math.min(WINDUP_MS/1000,volleyInterval(t)*.8);
+ const u=clamp(1-Math.max(cd,eta)/span);
+ const q=t<3?clamp(u/.88):clamp(Math.min(u/.77,(1-u)/.23));
+ return q*q*(3-2*q)
+}
+function weaponMotion(t,w,quiet){
+ const m=mounts.get(w),tracking=m?.t===t;
+ const eta=tracking?m.eta:approaching().eta;
+ const cue=windup(t,w.cd-acc,eta-acc);
+ // Let the last pose relax instead of dropping it when a unit disappears.
+ const draw=tracking&&m.release ? Math.max(cue,settlingLoad(m,acc)) : cue;
+ if(t>=3)return {charge:draw*(quiet ? .55 : 1)};
+ const period=volleyInterval(t);
  const age=w.recoil>0?(1-w.recoil)*WEAPON_RECOIL_MS+acc*1000:Infinity;
  const periodMs=period*1000;
- const snap=(mounts.get(w)?.snap||snapTime(t))*1000,reload=Math.min(BOW_RELOAD_MS,periodMs*.58);
+ const snap=(m?.snap||snapTime(t))*1000,reload=Math.min(BOW_RELOAD_MS,periodMs*.58);
  const free=clamp((age-snap)/(reload-snap));
  let pull=.3+.7*draw;
  if(age<snap)pull=snapPull(age,snap);
@@ -1511,21 +1516,40 @@ function targetTilt(t,e){
  const lift=t<3 ? .11+.31*clamp(dx/695) : .086;
  return clamp(Math.atan2(dy,dx)-lift,-.17,p.tilt)
 }
+function settlingLoad(m,offset){
+ const elapsed=game.time-m.lostAt+offset;
+ const k=elapsed*18;
+ return m.release*(1+k)*Math.exp(-k)
+}
 function trackMount(w,target){
  const t=game.up.tier;
+ let eta=0;
  if(!target){
- // Turn towards approaching units before the first volley.
- let nearest=C.wall+val('range')+180;
- for(const e of game.enemies)if(e.hp>0&&e.x<nearest){nearest=e.x;target=e}
+ const incoming=approaching();eta=incoming.eta;target=incoming.unit
  }
- const tilt=targetTilt(t,target);
+ // Hold the line of the incoming wave, even across brief gaps in range.
+ const rest=!target;
+ const sway=rest&&!reduced() ? .013*sin(game.time*2.1) : 0;
+ const tilt=targetTilt(t,target)+sway;
  let m=mounts.get(w);
  if(!m||m.t!==t){
- m={t,prev:tilt,tilt,lock:0,snap:0};
+ m={t,prev:tilt,tilt,velocity:0,lock:0,snap:0,eta,prepare:0,release:0,lostAt:-1};
  mounts.set(w,m)
  }
  m.prev=m.tilt;
- if(game.time>=m.lock)m.tilt+=clamp(tilt-m.tilt,-.049,.049);
+ // Only blend out a cancelled windup. A live shot must still release on time.
+ if(eta>m.eta+.08){m.release=m.prepare;m.lostAt=game.time}
+ else if(!eta||game.time-m.lostAt>.48)m.release=0;
+ m.eta=eta;
+ m.prepare=Math.max(windup(t,w.cd,eta),m.release?settlingLoad(m,0):0);
+ if(game.time>=m.lock){
+ // Critically damped tracking keeps velocity continuous when targets swap.
+ // Settle faster as firing approaches, and coast back at the end of a wave.
+ const omega=rest?8:eta>0?13:20+12*clamp(1-w.cd/.22);
+ const delta=m.tilt-tilt,j=m.velocity+omega*delta,k=Math.exp(-omega*C.dt);
+ m.tilt=tilt+(delta+j*C.dt)*k;
+ m.velocity=(m.velocity-omega*j*C.dt)*k
+ }
  return m
 }
 function mountAngle(t,w){
@@ -1580,7 +1604,8 @@ function launchArt(s,target,lane=0){
  // One pose per volley, even when the individual targets are far apart.
  m.prev=m.tilt;
  m.snap=snapTime(t);
- m.lock=game.time+Math.max(m.snap,.063)
+ m.lock=game.time+m.snap;
+ m.prepare=m.release=0
  }
  initFlight(s,target,lane,m.tilt,m.snap)
 }
@@ -1617,7 +1642,7 @@ function restoreFlights(){
  const v=initFlight(s,target,volley.lane++,volley.angle,snap);
  const age=s.travel/v.step*C.dt;
  if(s.t===m.t&&age<.08){
- m.prev=m.tilt=volley.angle;m.snap=snap;m.lock=game.time+Math.max(0,.08-age)
+ m.prev=m.tilt=volley.angle;m.snap=snap;m.lock=game.time+Math.max(0,snap-age);m.prepare=m.release=0
  }
  const left=Math.hypot(target.x-s.x,target.y-target.z*26-s.y);
  const tail=Math.min(ARROW_TRAIL_POINTS+1,Math.round(s.travel/v.step)-1);
@@ -2106,7 +2131,7 @@ function drawEnemy(e,fall=0){
  let r=e.boss||sheets[k]?300:Math.min(295,Math.ceil(86*z));
  let top=e.boss?360:r+62;
  ctx=m.getContext('2d');ctx.setTransform(1,0,0,1,r,top);ctx.clearRect(-r,-top,2*r,top+90);
- body(e,frame,attack,fall,stride,x);ctx.globalCompositeOperation='source-atop';box(-r,-top,2*r,top+90,'#fffefaa6');ctx.globalCompositeOperation='source-over';ctx=old;ctx.drawImage(m,0,0,2*r,top+90,-r,-top,2*r,top+90)
+ body(e,frame,attack,fall,stride,x);ctx.globalCompositeOperation='source-atop';box(-r,-top,2*r,top+90,state.softFlash?'#fffefa52':'#fffefaa6');ctx.globalCompositeOperation='source-over';ctx=old;ctx.drawImage(m,0,0,2*r,top+90,-r,-top,2*r,top+90)
  }else body(e,frame,attack,fall,stride,x);
  if(e.fire>0||e.emberEnd>game.time)fireAt(3,-17*z,z);
  if(e.poison>game.time)light('runeGlow3',0,-28*z,z*1.2,.9);
@@ -2159,11 +2184,12 @@ function settle(e,attack){
  ctx.translate(push,-idle);ctx.scale(1+sq*.6+hs,1-sq-hs)
 }
 let shakeEnd=0,hitStopReady=0;
-function hitFx(e){
- look(e).hitAt=clock;
+function hitFx(e,area){
+ const state=look(e);state.hitAt=clock;state.softFlash=area;
  let x=e.x,y=e.y-25*e.z;
  for(let i=0;i<HIT_SPARK_COUNT&&fx.length<(compact?88:410);i++){
   let a=-PI*(.15+vrand()*.7),v=HIT_SPARK_SPEED*(.45+vrand()*.75),p=new Particle(x,y,HIT_SPARK_COLOR,(1+vrand()*2.4)*HIT_SPARK_SIZE);
+  if(area)p.size*=.53;
   p.vx=cos(a)*v*(vrand()<.75?1:-1);p.vy=sin(a)*v;p.life=p.span=HIT_SPARK_MS/1000*(.75+vrand()*.25);fx.push(p)
  }
  shakeEnd=Math.max(shakeEnd,clock+HIT_SHAKE_MS/1000);
@@ -2454,24 +2480,25 @@ function shotImpact(s,e){
  if(reduced())return;
  const tier=s.t,x=e.x,y=aimHeight(e);
  const type=tier===3?'blast':tier===4?'spell':'strike';
+ const area=tier>=3;
  for(let i=flourishes.length-1;i>=0;i--){
  const o=flourishes[i];
- if(game.time-o.start>.07)break;
- if(o.type===type&&Math.abs(o.x-x)<34&&Math.abs(o.y-y)<30){
+ if(game.time-o.start>(area ? .13 : .07))break;
+ if(o.type===type&&Math.abs(o.x-x)<(area?62:34)&&Math.abs(o.y-y)<(area?44:30)){
  if(s.crit)o.unit.crit=true;
  return
  }
  }
  const hot=tier===3||tier<3&&(val('fire')||game.relic('ember'));
- addArt(type,x,y,tier<3 ? .23 : .43,{tier,hot,angle:s.angle,crit:s.crit})
+ addArt(type,x,y,area ? .30 : .23,{tier,hot,angle:s.angle,crit:s.crit})
 }
 function drawImpacts(){
  if(reduced())return;
  for(const {type,x,y,start,duration,unit} of flourishes){
  if(type!=='strike'&&type!=='blast'&&type!=='spell')continue;
- const t=clamp((game.time-start)/duration),a=(1-t)**1.45;
  const {tier,angle,crit,hot}=unit,small=tier<3;
- const size=(crit ? 1.19 : 1)*(small ? .71+.06*tier : 1.26);
+ const t=clamp((game.time-start)/duration),a=(1-t)**1.45*(small ? 1 : .61);
+ const size=(crit ? 1.19 : 1)*(small ? .71+.06*tier : .9);
  const radius=size*(.29+.77*easeOutCubic(t));
  const twist=small ? angle+.17*t : tier===3 ? .27*t : -.5*t;
  const glow=hot?'heat':tier===1||tier===4?'aura':'shine';
@@ -2493,9 +2520,8 @@ function animatedDetails(){
  }else if(type==='fall'){
  drawEnemy(unit,t);
  }else if(type==='blast'||type==='spell'){
- light(type,x,y,.21+t,t<.15?1:1-t,t*.77);
- light('mist',x,y,1.5-t,clamp(1-3*t));
- if(type==='blast')stamp('smoke',x,y-52*t,1+t,.45*t,t*(1-t)*1.6)
+ light(type,x,y,.17+.58*t,.48*(1-t),t*.77);
+ if(type==='blast')stamp('smoke',x,y-38*t,.78+.58*t,.45*t,t*(1-t))
  }
  }
 }
@@ -2651,7 +2677,10 @@ class Particle{
  this.life-=dt;this.x+=this.vx*dt;this.y+=this.vy*dt;this.vy+=dt*370}
  draw(){ctx.globalAlpha=this.fade?clamp(1-((this.age||0)/(this.span||1))**2):this.span&&!this.text?clamp(this.life/this.span):clamp(this.life*3);if(this.text){let k=reduced()?1:easeOutBack(((this.age||0)-(this.popAt||0))*1000/TEXT_POP_IN_MS,TEXT_POP_OVERSHOOT);outline(this.text,this.x,this.y,Math.max(1,this.size*k),this.c)}else if(this.smoke)stamp('dust',this.x,this.y,this.size*.1);else light(atlas.has('spark'+this.c)?'spark'+this.c:'shine',this.x,this.y,.12+this.size*.13,.94,Math.atan2(this.vy,this.vx));ctx.globalAlpha=1}
 }
-function burst(x,y,c,n,smoke=false){for(let i=0;i<n&&fx.length<(compact?88:410);i++)fx.push(new Particle(x,y,c,1+Math.random()*(smoke?9:3),null,smoke))}
+function burst(x,y,c,n,smoke=false,scale=1){
+ // Smaller sparks preserve the original particle budget and random sequence.
+ for(let i=0;i<n&&fx.length<(compact?88:410);i++)fx.push(new Particle(x,y,c,scale*(1+Math.random()*(smoke?9:3)),null,smoke))
+}
 function pop(x,y,t,c,s){
  if(fx.length>=(compact?120:480))return;
  let p=new Particle(clamp(x,48,1392),y,c,s,String(t));
@@ -2696,13 +2725,33 @@ const VOICES={
  militia:[195,760],wolf:[410,1670],knight:[123,1350],archer:[347,2450],
  shield:[152,460],ram:[67,285],ogre:[55,360],dragon:[92,1170],king:[110,2090]
 };
+// Original modal themes. Each character lasts an eighth note, a dot holds
+// the previous pitch and a dash leaves a breath. The middle D is D4.
+const scoreNotes={v:-5,w:-4,x:-3,C:-2,D:0,E:2,F:3,G:5,A:7,B:8,b:9,c:10,d:12,e:14,f:15};
+const harmony={
+ // Bass, then three notes of a broken chord, in semitones from D4.
+ D:[-24,-12,-5,3],G:[-19,-7,0,9],g:[-19,-7,0,8],C:[-26,-14,-7,2],
+ F:[-21,-9,-2,7],B:[-28,-16,-9,0],A:[-29,-17,-10,-2],a:[-29,-17,-10,-1]
+};
 const SCORES={
- // Relative semitones, 8 eighth notes per bar. nulls leave space for combat.
- day:{beat:.37,root:146.83,bass:[0,-5,-2,-7],phrase:[12,null,7,14,15,null,14,null,10,7,null,5,7,null,null,null,8,null,12,15,17,null,15,12,7,5,3,null,2,null,null,null]},
- night:{beat:.53,root:130.81,bass:[0,-4,-2,-5],phrase:[19,null,null,15,null,12,null,null,8,null,12,null,15,null,null,null,14,null,null,17,null,14,null,null,7,null,10,null,7,null,null,null]},
- boss:{beat:.28,root:110,bass:[0,0,-2,-5],phrase:[0,null,7,12,null,7,3,null,0,0,null,7,13,null,12,null,-2,null,5,10,null,5,8,null,-5,null,2,7,8,7,null,null]}
+ day:{beat:.303,chords:'DCGDBFCADCGFBgaD',
+ tune:['D.EF.A','G.EC..','x.DG.E','F..D.-','F.GA.d','c.AF..','G.ECD.','E..v.-',
+       'A.cd.A','G.EG.c','b.AG.D','F..A.-','d.cA.F','G.BA.G','E.FGE.','D...-v']},
+ night:{beat:.424,chords:'DBFgDCgABFDgBgaD',
+ tune:['A...FG','F...--','C.FA..','G...FG','A..d..','c..G.-','B.AG..','E...--',
+       'F...A.','c.A.F.','D...-F','G..B..','A...FD','G..FE.','E...v.','D...--']},
+ boss:{beat:.236,chords:'DDBCDgAaDBFCgBaD',
+ tune:['D..vD.F.','A...GF..','B.A.F.D.','E..FG...','D.D.F.A.','G..DB.G.','A...v.E.','E.F.E.--',
+       'A..Dc.d.','B..AF.D.','F.A.c.A.','G..EC...','B.B.AG..','F..Dd.A.','E..FE.v.','D.....--']}
 };
 const moods=['day','night','boss'];
+const scoreHz=n=>293.665*2**(n/12);
+// Timbre, bloom time, release time, vibrato depth in cents, vibrato rate.
+const ensemble={
+ pipe:[[1,.18,.29,.066,.071,.021,.015],.054,.12,10,5.14],
+ viol:[[1,.51,.31,.22,.081,.095,.062,.026,.017],.195,.30,5,4.58],
+ horn:[[1,.72,.46,.36,.20,.126,.056,.021],.069,.16,3,4.8]
+};
 // Short, locally synthesized instruments. Each sound is painted into a mono
 // buffer on first use. A busy volley only needs one source and one gain node.
 const strikeNames=['bow','crossbow','ballista','catapult','magic'];
@@ -2763,6 +2812,10 @@ function compose(ac,name,kind,seed){
  air(t+.046,d,v*.7,240,133,.55,.012)
  }
  switch(name){
+ case 'harp':
+ partial(0,1.95,.29,294.07,293.66,.007);partial(.003,1.48,.105,587.6,587.52,.006);
+ partial(.006,1.71,.049,884,881.5,.008);partial(0,.37,.042,1469,1468,.003);
+ air(0,.059,.022,3100,810,.85);break;
  case 'lute':
  string(0,293.66,.28,1.6,.006);partial(.006,1.35,.06,294.65,294.33,.009);wood(0,196,.033);break;
  case 'drum':
@@ -2896,6 +2949,16 @@ class Audio{
  this.music=this.gain(this.master,prefs.music/100);this.effects=this.gain(this.master,prefs.effects/100);
  this.ui=this.gain(this.master,prefs.effects/100);this.duck=this.gain(this.music);
  this.tracks={day:this.gain(this.duck,0),night:this.gain(this.duck,0),boss:this.gain(this.duck,0)};
+ // Keep a stable stereo stage across scene changes, with a mono fallback.
+ this.sections={};this.waves={};
+ for(const mood of moods){
+ const center=this.tracks[mood];
+ const place=pan=>{
+ if(!ac.createStereoPanner)return center;
+ const out=ac.createStereoPanner();out.pan.value=pan;out.connect(center);return out
+ };
+ this.sections[mood]={center,lead:place(.09),strings:place(.21),pluck:place(-.29)}
+ }
  // Shared excitation and short stone-room impulse. The return goes through the master.
  let rate=ac.sampleRate,ir=ac.createBuffer(2,Math.ceil(rate*.76),rate);
  this.noise=ac.createBuffer(1,rate,rate);
@@ -2906,7 +2969,7 @@ class Audio{
  for(let i=0;i<p.length;i++)p[i]=i<rate*.013?0:(this.random()*2-1)*Math.pow(1-i/p.length,3.3)
  }
  this.room=ac.createConvolver();this.room.buffer=ir;this.room.connect(this.master);
- this.music.connect(this.gain(this.room,.27));this.effects.connect(this.gain(this.room,.09));this.ui.connect(this.gain(this.room,.065));
+ this.music.connect(this.gain(this.room,.36));this.effects.connect(this.gain(this.room,.09));this.ui.connect(this.gain(this.room,.065));
  this.ready=true;this.sync();
  // Optional sound files replace the synthesized hit, coin, death and upgrade sounds.
  this.files={};
@@ -3019,41 +3082,96 @@ class Audio{
  if(!this.ready||muted||document.hidden||this.ac.state!=='running')return;
  this.sequence()
  }
+// A sustained part uses one band-limited oscillator. Its envelope has a
+ // held middle and a short release, so adjacent notes can lean into each other.
+ sustain(bus,name,hz,level,at,duration){
+ const ac=this.ac,[coeff,rise,tail,depth,rate]=ensemble[name];
+ if(!this.waves[name]){
+ const imag=new Float32Array([0,...coeff]);
+ this.waves[name]=ac.createPeriodicWave(new Float32Array(imag.length),imag)
+ }
+ const src=ac.createOscillator(),env=this.gain(bus,0);
+ src.setPeriodicWave(this.waves[name]);src.frequency.value=hz;
+ const len=duration+tail,curve=new Float32Array(Math.ceil(len*36)+2);
+ const phase=this.random()*TAU;
+ for(let i=0;i<curve.length;i++){
+ const t=len*i/(curve.length-1);
+ curve[i]=-12*Math.exp(-t*44)+depth*clamp((t-.07)*4)*sin(phase+t*TAU*rate)
+ }
+ src.detune.setValueCurveAtTime(curve,at,len);
+ const a=env.gain,attack=Math.min(rise,duration*.38);
+ a.setValueAtTime(0,at);a.linearRampToValueAtTime(level,at+attack);
+ a.linearRampToValueAtTime(.86*level,at+duration*.68);
+ a.linearRampToValueAtTime(.6*level,at+duration);
+ a.exponentialRampToValueAtTime(.0001,at+len);
+ src.connect(env);this.count++;
+ src.onended=()=>{src.disconnect();env.disconnect();this.count--;src.onended=null};
+ src.start(at);src.stop(at+len+.006)
+ }
+ scoreBeat(s,bar,step,at,pass){
+ const day=this.mood==='day',boss=this.mood==='boss',night=!day&&!boss;
+ const {lead,strings,pluck,center}=this.sections[this.mood];
+ const phrase=s.tune[bar],beat=s.beat,meter=phrase.length,chord=harmony[s.chords[bar]];
+ const vel=.95+.09*this.random(),rest=game.state==='menu'||game.wave.rest>0;
+ const answer=(bar>=8)!==!!(pass%2);
+ // Sustain the bass across the bar. A second bowed voice answers in alternate phrases.
+ if(step===0){
+ const bass=scoreHz(chord[0]);
+ this.sustain(strings,'viol',bass,boss ? .128:.096,at,beat*meter*.93);
+ if(answer||night)this.sustain(strings,'viol',scoreHz(chord[2])*.998,night ? .04:.047,at+.047,beat*(meter-.57));
+ }
+ const letter=phrase[step];
+ if(letter!=='.'&&letter!=='-'){
+ let beats=1;
+ while(phrase[step+beats]==='.')beats++;
+ const pitch=scoreNotes[letter],dur=beat*(beats-.105);
+ const hz=scoreHz(pitch)*(boss ? .5:1);
+ const color=boss?'horn':'pipe';
+ const amp=boss ? .13:night ? .087:.103;
+ const emphasis=step===0 ? 1.07 : beats===1 ? .87 : 1;
+ // The whistle leans into an occasional long note with a grace note.
+ const ornament=!boss&&step===0&&beats>=2&&(bar+pass)%4===2;
+ if(ornament)this.sustain(lead,'pipe',hz*2**(2/12),.065,at,.061);
+ if(!boss)this.voice(lead,'noise',2050,1020,.031,.19,at,.023,1.6);
+ this.sustain(lead,color,hz,amp*vel*emphasis,at+(ornament ? .065 : .012),dur-(ornament ? .05 : 0));
+ if(boss&&step===0)this.sustain(lead,'horn',hz*2.003,.041,at+.022,dur*.86);
+ if(!boss&&answer&&beats>=2)this.clip(pluck,'harp','',at+.041,scoreHz(pitch)/293.66,.16)
+ }
+ // A changing picking pattern keeps the lilting 6/8 pulse under the tune.
+ const pattern=boss?[1,0,2,1,3,0,2,0]:night?[1,0,2,3,0,2]:
+  (bar+pass)%2?[1,2,3,2,1,2]:[1,2,3,1,3,2];
+ const pick=pattern[step];
+ if(pick&&!(night&&bar%2&&step===5)){
+ const accent=step===0?1:step===3 ? .86:.67;
+ const pitch=scoreHz(chord[pick])/293.66;
+ this.clip(pluck,night?'harp':'lute','',at+.013*this.random(),pitch,vel*accent*(boss ? .28:night ? .37:.32));
+ if(!boss&&step===0&&bar%4===0)this.clip(pluck,'harp','',at+.045,pitch*1.5,.18)
+ }
+ if(!night&&!rest){
+ const rhythm=boss?(bar%4===3?[1,0,.45,.33,.8,.24,.46,.53]:[1,0,0,.53,.82,0,.45,0]):[.53,0,0,.32,0,0];
+ if(rhythm[step])this.clip(center,'drum','',at,step===0 ? .91:1.18,vel*rhythm[step]*(boss ? .56:.36));
+ if((step%2&&boss)||(day&&step===5))this.voice(center,'noise',4200,2170,.019,.134,at,.008,.92)
+ }
+ }
  sequence(){
  const t=this.ac.currentTime;
- let nextMood=game.state==='playing'&&game.enemies.some(isBoss)?'boss':game.state!=='menu'&&(game.wave.num-1)%15>=8?'night':'day';
+ const nextMood=game.state==='playing'&&game.enemies.some(isBoss)?'boss':game.state!=='menu'&&(game.wave.num-1)%15>=8?'night':'day';
  if(nextMood!==this.mood){
  this.mood=nextMood;
- for(let k of moods)this.tracks[k].gain.setTargetAtTime(k===nextMood?1:0,t,.44);
+ for(const k of moods){
+ const g=this.tracks[k].gain;
+ g.cancelScheduledValues(t);g.setTargetAtTime(k===nextMood?1:0,t,k==='boss' ? .21:.37)
+ }
  this.next=t+.025;this.bar=0
  }
+ const s=SCORES[this.mood],meter=s.tune[0].length;
  if(this.next<t-.1)this.next=t+.022;
- if(t+.14<this.next)return;
- const s=SCORES[this.mood],i=this.bar++%32,j=i>>3,bus=this.tracks[this.mood];
- const at=Math.max(t+.01,this.next),base=s.root*2**(s.bass[j]/12),freq=s.root*2**(s.phrase[i]/12);
+ if(t+.17<this.next)return;
+ const i=this.bar++,bar=Math.floor(i/meter)%s.tune.length;
+ const at=Math.max(t+.01,this.next);
  this.next=at+s.beat;
- if(!prefs.music||this.count>34)return;
- let night=this.mood==='night',battle=this.mood==='boss',vel=.92+.14*this.random();
- if(i%4===0){
- this.voice(bus,'sine',base/2,base/2,.15*vel,s.beat*6,at,.14);
- this.voice(bus,'triangle',base*1.5,base*1.501,.059,s.beat*5.5,at,.22,740);
- }
- if(s.phrase[i]!==null){
- let len=night?2.05:battle?.53:1.14;
- let f=freq*(.997+.006*this.random());
- if(night){
- this.voice(bus,'sine',f*1.004,f,.118*vel,len,at,.072);
- this.voice(bus,'sine',f*2.002,f*2,.032,len*.76,at,.045);
- this.clip(bus,'lute','',at+.025,f/293.66,.24*vel)
- }else{
- this.clip(bus,'lute','',at,f/293.66,(battle?.55:.68)*vel);
- if(!battle&&i%4===0)this.clip(bus,'lute','',at+.064,f/293.66*.75,.4*vel)
- }
- }
- if(i%8===0&&!battle)this.voice(bus,'triangle',base*2,base*2.005,.041,s.beat*7,at,.39,860);
- if(battle&&i%2===0){
- this.clip(bus,'drum','',at,i%4?1.24:.93,i%4?.29:.49)
- }else if(!night&&i%8===6)this.voice(bus,'noise',3800,1710,.026,.15,at,.016,1)
+ if(!prefs.music||this.count>32)return;
+ this.scoreBeat(s,bar,i%meter,at,Math.floor(i/(s.tune.length*meter)))
  }
 }
 const key='crownwatch_v1';
