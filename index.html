@@ -376,7 +376,7 @@ class Game{
  }
  choose(k){
  if(!this.offer.includes(k))return;
- this.relics.push(k);this.offer=[];sound.play('relic');burst(720,240,gold,34);save()
+ this.relics.push(k);this.offer=[];sound.play('relic',C.relics[k][4]??'');burst(720,240,gold,34);save()
  }
  active(k){let a=C.skills[k];return this.timers[k]>a.cooldown-a.duration}
  cast(k){
@@ -492,13 +492,13 @@ class Enemy{
  if(this.cover&&!dot&&!penetrates&&game.enemies.some(a=>a.id===this.cover&&a.hp>0))n*=1-C.tactics.block;
  if(!dot&&this.chilled>game.time)n*=1+game.relic('shatter');
  this.hp-=n;
- if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;addArt('slash',this.x,this.y-34*this.z,.32,{z:this.z})}
+ if(this.hp>0&&!this.boss&&this.hp<this.max*game.relic('axe')){this.hp=0;addArt('slash',this.x,this.y-34*this.z,.32,{z:this.z});sound.play('chop')}
  if(dot&&this.hp>0&&(!this.nextTickLabel||game.time>=this.nextTickLabel)){
  this.nextTickLabel=game.time+.6;burst(this.x,this.y-10,'#ff9e32',3)
  }
  if(!dot){sound.play('hit',this.kind);this.flash=HIT_FLASH_MS/1000;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
  damageLabel(this,n,crit);hitFx(this,area);if(this.boss)shake=4}
- if(this.hp<=0){let g=loot(this),lucky=game.relic('midas')&&Math.random()<game.relic('midas');if(lucky){g*=C.relicRules.midas;addArt('midas',this.x,this.y-50*this.z,.6,{z:this.z})}
+ if(this.hp<=0){let g=loot(this),lucky=game.relic('midas')&&Math.random()<game.relic('midas');if(lucky){g*=C.relicRules.midas;addArt('midas',this.x,this.y-50*this.z,.6,{z:this.z});sound.play('midas')}
  game.earn(g);game.stats.kills++;track('kill');spreadOnDeath(this);
  if(game.stats.kills===C.honorKills)heraldry(4);
  if(this.kind==='dragon')heraldry(2);
@@ -2824,7 +2824,7 @@ const ensemble={
 // Short, locally synthesized instruments. Each sound is painted into a mono
 // buffer on first use. A busy volley only needs one source and one gain node.
 const strikeNames=['bow','crossbow','ballista','catapult','magic'];
-const sounds=new Set([...strikeNames,'coin','buy','forge','relic','click','deny','boom','wall','clear','horn','rally','frost','victory','defeat','rupture','hit','death']);
+const sounds=new Set([...strikeNames,'coin','buy','forge','relic','click','deny','aim','midas','chop','boom','wall','clear','horn','rally','frost','victory','defeat','rupture','hit','death']);
 function compose(ac,name,kind,seed){
  const rate=24000,full=new Float32Array(rate*(name==='victory'||name==='defeat'?3:2));
  let used=0;
@@ -2950,11 +2950,17 @@ function compose(ac,name,kind,seed){
  wood(0,370,.084);metal(.003,1525,.034);
  string(.027,493.88,.078,.34);chime(.085,740,.074,.42);chime(.126,988,.048,.52);break;
  case 'relic':case 'frost':{
- let a=name==='frost';
- air(0,.78,.169,a?245:1370,a?2512:496,.65,.036);
- for(let i=0;i<5;i++)chime(.035+i*.069,(a?[659,988,1318,1760,1976]:[440,554,659,880,1318])[i],.075-i*.009,.87);
- string(0,a?330:220,.075,.81);break
+ // Relic variants: seal relics (kind 0–3) are transposed so each school has its own sting.
+ let a=name==='frost',k=a?1:[1.122,1.26,.891,.794][kind]??1;
+ air(0,.78,.169,a?245:1370*k,a?2512:496*k,.65,.036);
+ for(let i=0;i<5;i++)chime(.035+i*.069,(a?[659,988,1318,1760,1976]:[440,554,659,880,1318])[i]*k,.075-i*.009,.87);
+ string(0,a?330:220*k,.075,.81);break
  }
+ case 'aim':wood(0,560,.07);metal(.004,2640,.022);air(.002,.05,.05,3100,1200);break;
+ case 'midas':
+ metal(0,2093,.04);for(let i=0;i<4;i++)chime(.03+i*.055,[1568,1976,2349,3136][i],.05-i*.007,.4);
+ chime(.25,2637,.03,.5);break;
+ case 'chop':wood(0,140,.17);metal(.002,620,.06);air(0,.16,.12,2200,300,.8);rumble(.01,.08,.22);break;
  case 'forge':{
  let f=[196,220,246.94,293.66,329.63][kind]||220;
  metal(0,988,.082);wood(.003,165,.17);rumble(.012,.095,.68);
@@ -4545,7 +4551,7 @@ canvas.onpointerup=e=>{
  const b=ui.hit(),d=ui.down,slider=adjustVolume(e);ui.down=null;
  if(slider){storePrefs();sound.play('click')}else
  if(d&&d.pointer===e.pointerId&&d.screen===ui.screen&&inside(d)&&d.id===b?.id){
- sound.play('click');b.fn()
+ sound.play(b.id==='aim'?'aim':'click');b.fn()
  }
  if(e.pointerType==='touch')mx=my=-1;
  ui.draw()
@@ -4555,7 +4561,7 @@ canvas.onpointerleave=()=>{mx=my=-1;ui.wake(performance.now()+20)};
 window.onkeydown=e=>{
  if(!e.repeat)sound.init();
  if(e.code==='KeyS'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.slow();ui.draw();return}
- if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.aim();ui.draw();return}
+ if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}
  if(ui.plan&&e.code==='Escape'){if(ui.sealing)ui.sealing=false;else ui.plan=false;ui.draw();return}

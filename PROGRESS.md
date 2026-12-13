@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Yeni sesler (Claude)
+
+- [x] Tüm yeni sesler mevcut `compose()` sentezleyicisiyle üretildi, dosya indirilmedi.
+- [x] Kalıntı seçimi: mühür kalıntılarının her okulu kendi perdesinde çalıyor (Fire, Frost, Storm ve Venom için ayrı ton). Genel kalıntılar eski sesi koruyor.
+- [x] Aim: butona basınca ya da T tuşuna basınca genel tıklama yerine kendine özgü kısa, metalik bir tık çalıyor.
+- [x] Midas Coin: 5 kat altın düşünce yükselen dört notalık bir çan sesi çalıyor.
+- [x] Headsman's Axe: düşmanı bitirince tok bir balta sesi çalıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Dokuz ses varyantı da hatasız oluştu. Tepe seviyeleri mevcut seslerle uyumlu: infaz 0,36, kale darbesi 0,42, vuruş 0,14. Infaz ve Midas kodu konsolda hata vermeden çalıştı.
+- [x] Arayüzde değişiklik olmadığı için ekran boyutu kontrolüne gerek görülmedi.
+
 ## Dalga arası özet (Claude)
 
 - [x] Bir dalga bitince mola panelinin alt satırında yaklaşık 4,6 saniye boyunca dalganın özeti görünüyor: kaç düşman öldürüldüğü, ne kadar altın kazanıldığı ve kalenin ne kadar hasar aldığı.
