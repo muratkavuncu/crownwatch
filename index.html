@@ -391,7 +391,7 @@ class Game{
  active(k){let a=C.skills[k];return this.timers[k]>a.cooldown-a.duration}
  cast(k){
  if(paused||ui.settings||ui.sheet||ui.help||this.state!=='playing'||this.wave.rest||this.timers[k]>0)return;
- this.timers[k]=C.skills[k].cooldown;track('skill');
+ this.timers[k]=C.skills[k].cooldown;track('skill');tally(k);
  let a=C.skills[k];pop(265,226,a.name,a.color,29);
  burst(156,255,a.color,28);sound.play(k);save()
  }
@@ -524,6 +524,8 @@ class Enemy{
  pop(this.x,this.y-85*this.z,'+'+g+'g'+(lucky?'  ×'+C.relicRules.midas:''),'#ffdc58',lucky?30:22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
  }
 }
+// Ability uses this run (Rally, Frost Bell, Strike), for the shared result.
+function tally(k){let c=game.stats.casts||(game.stats.casts={});c[k]=(c[k]||0)+1}
 // Tap-to-strike: an empowered bolt at the foe nearest the tapped world point. Returns a message for the player.
 function strike(wx,wy){
  if(game.state!=='playing'||game.wave.rest)return 'Strike waits for the next wave';
@@ -531,7 +533,7 @@ function strike(wx,wy){
  let best=null,d=C.strike.reach;
  for(let e of game.enemies)if(e.hp>0){let r=Math.hypot(e.x-wx,e.y-30*e.z-wy);if(r<d){d=r;best=e}}
  if(!best)return null;
- let p=new Projectile(null,best,0);p.damage*=C.strike.power;p.empowered=true;game.shots.push(p);
+ tally('strike');let p=new Projectile(null,best,0);p.damage*=C.strike.power;p.empowered=true;game.shots.push(p);
  game.strikeCd=C.strike.cooldown;addArt('mark',best.x,best.y-30*best.z,.45,{z:best.z});sound.play(strikeNames[game.up.tier]);
  return ''
 }
@@ -4553,7 +4555,8 @@ class UI{
  +(game.relics.length?'\nRelics: '+game.relics.map(k=>C.relics[k][0]).join(', '):'')
  +'\nBest hit '+game.stats.hit+'  ·  '+game.stats.kills+' foes  ·  '+game.stats.earned+'g  ·  '+clockText(game.played)
  +(()=>{let src=Object.entries(game.stats.src||{}).filter(e=>e[1]>=1).sort((p,q)=>q[1]-p[1]),all=src.reduce((t,e)=>t+e[1],0);
- return src.length?'\nDamage: '+src.slice(0,2).map(([k,v])=>(SOURCE_NAMES[k]||k)+' '+Math.round(v/all*100)+'%').join('  ·  '):''})()
+ let c=game.stats.casts||{},uses=[['rally',C.skills.rally.name],['frost',C.skills.frost.name],['strike','Strike']].filter(([k])=>c[k]).map(([k,n])=>n+' '+c[k]).join('  ·  ');
+ return (uses?'\nAbilities: '+uses:'')+(src.length?'\nDamage: '+src.slice(0,2).map(([k,v])=>(SOURCE_NAMES[k]||k)+' '+Math.round(v/all*100)+'%').join('  ·  '):'')})()
  +'\nhttps://muratkavuncu.github.io/crownwatch/';
  let done=()=>{this.copiedUntil=performance.now()+1800;this.wake(this.copiedUntil)};
  // Clipboard API needs a secure page; older or local pages fall back to a hidden textarea.

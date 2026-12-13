@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Yetenek kullanım sayıları (Claude)
+
+- [x] Her oyunda Rally, Frost Bell ve Strike'ın kaç kez kullanıldığı `game.stats.casts` içinde sayılıyor (`tally()`).
+- [x] "Copy result" metnine "Abilities: Rally 1 · Frost Bell 1 · Strike 2" satırı eklendi.
+- [x] Hiç yetenek kullanılmadıysa bu satır eklenmiyor.
+- [x] Oyun dengesi değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Kısa bir oyunda yetenekler ve Strike kullanıldı. Sayılar doğru çıktı, paylaşılan metin doğru oluştu.
+- [x] Kullanım yokken satır eklenmedi.
+- [x] İlk denemede fazladan bir parantez sözdizimi hatası verdi; düzeltildi. Konsolda hata yok.
+- [x] Ekran düzeni değişmedi.
+
 ## Tüm oyunlarda hasar dağılımı (Claude)
 
 - [x] Her oyunun kaynağa göre hasarı artık Royal court kaydına (`court.dmg`) ekleniyor.
