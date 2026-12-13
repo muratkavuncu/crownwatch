@@ -1,5 +1,22 @@
 # Crownwatch
 
+## Sonsuz mod hedefleri (Claude)
+
+- [x] Sonsuz modda her 5. dalgaya (35, 40, 45...) isimli bir değiştirici geliyor. Dört değiştirici sırayla dönüyor:
+  - Iron Tide: düşmanların canı %50 daha fazla.
+  - Wolf Moon: kurtlu süvari sayısı iki katına çıkıyor.
+  - Quickstep: düşmanlar %30 daha hızlı yürüyor.
+  - Gilded Host: düşmanlar iki kat altın düşürüyor.
+- [x] Değiştiricinin adı dalga başlığında görünüyor. Mola panelinde, sıradaki dalganın satırında değiştiricinin adı ve açıklaması yazıyor.
+- [x] Wolf Moon, `unitAt` üzerinden çalıştığı için keşif listesine de yansıyor. Boss dalgalarında boss yerinde kalıyor.
+- [x] Ana menüde en iyi dalga 30'u geçtiyse satır "Best wave 30 ◆ Endless 42" şeklinde görünüyor. Kayıt yapısı değişmedi; mevcut en iyi dalga değeri kullanılıyor.
+- [x] Kampanyanın 1–30. dalgalarına dokunulmadı. Değiştiriciler yalnızca 30. dalgadan sonra etkili.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] 35. dalgada can ×1,5, 45. dalgada hız ×1,3 çıktı. 40. dalgada kurt sayısı 9'dan 25'e çıktı ve Ogre yerinde kaldı. 55. dalgada döngü yeniden Iron Tide'dan başladı.
+- [x] Mola paneli 844×390'da, menü satırı 568×320, 844×390 ve 1440×900'de kontrol edildi. Konsolda hata yok.
+
 ## Yeni sesler (Claude)
 
 - [x] Tüm yeni sesler mevcut `compose()` sentezleyicisiyle üretildi, dosya indirilmedi.
