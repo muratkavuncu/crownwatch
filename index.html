@@ -3812,9 +3812,21 @@ class UI{
  this.area(0,compact?54:85,W*.216,compact?H-111:452,this.control.inspect,'inspect');
  let ww=compact?(W-254)*.32:312;
  if(this.area(2,2,ww-2,compact?46:75,this.control.help,'wave-book'))box(2,2,ww-2,compact?46:75,this.downOn()?'#0004':'#fff2b318',7,U.gold);
+ this.relicRow();
  // Tap anywhere on the battlefield (right of the keep) to strike. Registered last so buttons win.
  this.area(W*.216,compact?54:85,W*.784,compact?H-111:452,()=>this.strikeTap(),'strike');
  this.strikeBadge(compact?W*.216+26:W*.216+40,compact?H-81:500,compact?17:24)
+ }
+ // Held relics as small icons in the bottom-right corner of the field. Tap one for its name and effect.
+ relicRow(){
+ let r=game.relics;if(!r.length)return;
+ let sz=compact?30:42,y=compact?H-81:500,x0=W-12-sz*r.length;
+ box(x0-6,y-sz/2-4,sz*r.length+12,sz+8,'#0b1524b0',8,'#a87e4866');
+ for(let i=0;i<r.length;i++){
+ let k=r[i],[n,ic,,desc]=C.relics[k],x=x0+i*sz+sz/2;
+ local(x,y,sz/58);icon(ic,0,0);end();
+ this.area(x-sz/2,y-sz/2-4,sz,sz+8,()=>this.message(n+'   ◆   '+desc.replace('|',' ')),'relic-'+k)
+ }
  }
  strikeTap(){
  let wx=mx,wy=my;

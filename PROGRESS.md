@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Kalıntı hatırlatıcısı (Claude)
+
+- [x] Oyuncunun elindeki kalıntılar artık savaş alanının sağ alt köşesinde, koyu bir şerit üzerinde küçük simgeler olarak görünüyor.
+- [x] Bir simgeye dokununca kısa bir mesajla kalıntının adı ve etkisi çıkıyor, örneğin "Midas Coin ◆ 1 in 10 kills drops 5× gold".
+- [x] Simgelerin dokunma alanları, dokunarak vuruş alanından önce kaydediliyor. Böylece simgeye dokunmak yanlışlıkla atış yapmıyor.
+- [x] Duraklatma ekranındaki tam liste olduğu gibi kaldı.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Altı kalıntıyla denendi. Midas simgesinin merkezindeki ilk dokunma alanı `relic-midas` çıktı ve doğru mesaj göründü.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında kontrol edildi. Konsolda hata yok.
+
 ## Mobil performans (Claude)
 
 - [x] Ölçüm: masaüstünde 89 düşman ve 3× hızla bir kare yaklaşık 10 ms'de çiziliyor. Telefon işlemcisi 3–4 kat yavaş olduğu için orada 30 ms'yi aşabilir. Parçacık ve iz için sabit üst sınırlar zaten vardı.
