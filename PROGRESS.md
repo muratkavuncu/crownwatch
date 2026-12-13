@@ -1,6 +1,19 @@
 # Crownwatch
 
-## Royal Court · çalışma durumu
+## What's new · Royal Court
+
+**Start Campaign** ile Kral Aldric, İzci Mira veya Muhafız Bram’ı seç. Ardından ateş, buz, yıldırım veya zehir mührüyle kuleye özel bir güç kat. Dört bölgeyi geçerken silah kademenle birlikte kalen de değişiyor. 5, 15 ve 25. dalgalarda birer kaptan çıkıyor. Kalkanlar arkadaki birlikleri koruyor, kaptanlar çevrelerindekileri hızlandırıyor. Süvariler öncü birlikleri yakalayınca hücuma kalkıyor. Frost Bell bu düzeni bozuyor.
+
+Ana menüden veya duraklatma ekranından **Royal court** bölümüne gir.
+
+- **Talents** üç daldaki dokuz yeteneği açar. İlk 30 dalga boyunca her beşinci dalgada taç kazanırsın. Ana boss dalgaları iki taç verir. İade ücretsizdir. Yetenek değişiklikleri sonraki seferde uygulanır.
+- **Map** dört bölgenin dalga aralıklarını ve tehlikelerini gösterir. Haritadaki bir bölgeye dokunarak keşif bilgilerini inceleyebilirsin. Bölgeler sırayla geçilir.
+- **Quests** cihazın yerel saatine göre gece yarısında yenilenen üç görev sunar. Tamamlanan her görev otomatik olarak bir taç kazandırır.
+- **Regalia** altı başarımla açılan sancakları, kale görünümlerini ve unvanları kuşanmanı sağlar. Bu seçimler savaş gücünü değiştirmez.
+
+Eski v1 seferlerine **Continue** ile devam edebilirsin. Eski seferin savaş kuralları korunur. Komutan, mühür, yeni düşman taktikleri ve taç kazanımı yeni seferlerle başlar. Yeni seferin başlangıç tercihleri kendi kaydında saklanır. Kalıcı taçlar, yetenekler ve koleksiyon aynı tarayıcının `crownwatch_court_v1` kaydında kalır.
+
+### Royal Court · çalışma durumu
 
 - [x] Kral ve komutan seçimi, portreler ve kayıt uyumluluğu
 - [x] Kalıcı yetenek ağacı ve taç ekonomisi
@@ -9,12 +22,18 @@
 - [x] Kalenin kademeli fiziksel gelişimi
 - [x] Elitler ve ara boss’lar
 - [x] Düşman birliklerinin ortak taktikleri
-- [ ] Günlük görevler
-- [ ] Başarımlar, unvanlar, sancaklar ve kale görünümleri
-- [ ] Sinematik girişler, hareketli ana menü ve arma
-- [ ] Denge, dokunma, kayıt, ses ve yayın doğrulaması
+- [x] Günlük görevler
+- [x] Başarımlar, unvanlar, sancaklar ve kale görünümleri
+- [x] Sinematik girişler, hareketli ana menü ve arma
+- [x] Denge, dokunma, kayıt, ses ve yayın doğrulaması
 
-Edge’de kalkan desteği, kaptan hızlandırması, süvari hücumu ve Frost Bell karşı hamlesi sınandı. Standart ve Veteran seferleri tamamlandı.
+### Royal Court · kontroller
+
+- Eski kayıt kurallarını a19f077 sürümüyle karşılaştırdım. Aynı rastgele sayı dizisiyle çizimden bağımsız Standard ve Veteran karşılaştırmalarında 32’şer kontrol noktası eşleşti. Havada mermi olan eski bir 15. dalga kaydı Edge’de devam etti. Bozuk veya yazmaya kapalı depolama için de başlangıç testi geçti.
+- Edge’de 750 × 369 güvenli alan ve 844 × 390 yatay ölçülerinde gerçek zamanlı dokunma akışıyla 10. dalgaya ulaştım. Dokuz boyutta başlık, seçim, saray sekmeleri, oyun, mağaza, relic, sonuç ve ayar hedeflerini taradım. 568 × 220’de iade düğmesini yukarı taşıdım. Test edilen etkin hedefler en az 44 × 44 CSS piksel ve birbirinden ayrı. Masaüstünde fare, Info, Q/E, Space ve Escape çalıştı.
+- İki zorluk, dört mühür, iki ekonomi yatırımı ve yetenek kullanımına göre 32 savaş simülasyonu koştum. Altına yüksek yatırım yapan stratejiler 16 denemenin tamamında kazandı. Düşük yatırım yapanlar 16 denemenin 8’inde kazandı. Kayıplar 29. dalgada yoğunlaştı. Bu sonuçlar belirli otomatik stratejiler içindir. Yeni elitlerin geç dalga dayanıklılığı ve ödülleri bu karşılaştırmaya göre ayarlandı.
+- Hızlandırılmış Edge seferinde 686 öldürmeyle zafer, altı başarım, sonsuz mod, 31. dalgayı yeniden yükleme, yenilgi ve tekrar başlatma doğrulandı. Taç iadesi mevcut seferi etkilemedi. Görevlerin bir kez ödeme yaptığı ve tarih değişince yenilendiği sınandı. Sesin ilk dokunuşla açılması, askıya alınması ve devam etmesi çalıştı. Test edilen akışlarda konsol hatası görülmedi.
+- Tek dosyalık oyun sürümü `9b66d65` GitHub Pages üzerinden okundu ve doğrulanan yerel dosyayla eşleşti. Tarayıcı testleri Edge’de yapıldı. Fiziksel iPhone Safari performansı, ana ekran modu, hoparlör çıkışı ve sürdürülebilir 60 fps ölçülmedi.
 
 ## What's new · 13 Aralık 2026
 
