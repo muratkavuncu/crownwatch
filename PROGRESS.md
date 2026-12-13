@@ -1,5 +1,25 @@
 # Crownwatch
 
+## Kaynağa göre hasar (Claude)
+
+- [x] Oyun artık verilen hasarı kaynağına göre sayıyor. Kaynaklar:
+  - Oklar (sıçrama dahil).
+  - Ateş (yanma ve kor).
+  - Mühür güçleri (şimşek ve zehir).
+  - Hendek.
+  - Strike (dokunarak vuruş).
+  - Eserler (sekme ve Headsman's Axe infazı).
+- [x] Yalnızca düşmandan gerçekten eksilen can sayılıyor; fazla vurulan hasar eklenmiyor.
+- [x] Sonuç ve duraklama ekranının sağ paneline dokununca eserler ile "kaynağa göre hasar" görünümü arasında geçiş yapılıyor. Hasar görünümünde her kaynak için renkli bir çubuk ve yüzde var.
+- [x] Panelin altında "Tap for damage by source" ipucu var. Eser listesi ipucuna yer açmak için biraz kısaltıldı.
+- [x] Oyun dengesi değişmedi: hasar değerlerine dokunulmadı, sadece sayılıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Gerçek bir oyunda oklar ve ateş sayıldı. Diğer kaynaklar örnek değerlerle denendi; çubuklar ve yüzdeler doğru sıralandı.
+- [x] İlk denemede ipucu yazısı beşinci eserin üstüne biniyordu; düzeltildi.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında 1 ve 5 eserle denendi. Konsolda hata yok.
+
 ## Önizleme figürlerine dokunma (Claude)
 
 - [x] Dalga arası şeridindeki düşman figürlerine dokununca rehber, Scouts sayfasında o düşman seçili olarak açılıyor. Böylece figürlerin isimsiz olması sorun olmaktan çıkıyor.
