@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Mobil performans (Claude)
+
+- [x] Ölçüm: masaüstünde 89 düşman ve 3× hızla bir kare yaklaşık 10 ms'de çiziliyor. Telefon işlemcisi 3–4 kat yavaş olduğu için orada 30 ms'yi aşabilir. Parçacık ve iz için sabit üst sınırlar zaten vardı.
+- [x] Uyarlanabilir hafif mod eklendi:
+  - Her karenin çizim süresi yumuşatılarak izleniyor.
+  - Ortalama 16 ms'yi geçince "lean" moda geçiliyor. Bu modda kıvılcım ve dumanların yarısı çizilmiyor. Hasar ve altın yazıları her zaman çiziliyor.
+  - Ortalama 9 ms'nin altına inince tam moda dönülüyor. Aradaki boşluk, modun sürekli gidip gelmesini önlüyor.
+- [x] Simülasyon ve rastgele sayı sırası değişmedi; yalnızca çizim etkileniyor. Bu yüzden oyun dengesi aynı kaldı.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] `notePerf` yapay değerlerle test edildi. Kare başına 30 ms ile 15 karede hafif moda geçti. 6/20 ms karışık yükte hiç gidip gelmedi. 4 ms ile 12 karede tam moda döndü.
+- [x] Hafif modda ve normal modda yapılan çizimlerde konsolda hata yok.
+- [ ] Gerçek bir telefonda henüz denenmedi.
+
 ## Erişilebilirlik (Claude)
 
 - [x] Ayarlar ekranına iki yeni seçenek eklendi: "Larger text" ve "Colour-safe". İkisi de tercihlerde saklanıyor.

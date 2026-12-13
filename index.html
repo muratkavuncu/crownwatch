@@ -398,13 +398,18 @@ class Game{
  }
 }
 let last=0,acc=0,speed=1,paused=false,clock=0,slowMo=false;
+// Adaptive effects: when drawing a frame costs more than ~16 ms on average, thin out
+// decorative sparks and smoke while drawing. Simulation and RNG stay untouched.
+const perf={avg:0,lean:false};
+// Smoothed draw cost with hysteresis: lean above 16 ms, back to full below 9 ms.
+function notePerf(cost){perf.avg+=(cost-perf.avg)*.05;if(perf.lean?perf.avg<9:perf.avg>16)perf.lean=!perf.lean}
 function frame(now){
  let dt=Math.min(MAX_FRAME_MS,now-last)/1000;last=now;
  sound.update();
  if(portrait||document.hidden){requestAnimationFrame(frame);return}
  if(!paused&&!ui.settings&&!ui.sheet&&!ui.help){let step=dt*(game.state==='playing'?playRate():1);clock+=step;acc+=step;
  while(acc>=C.dt){if(game.state==='playing')game.tick(C.dt);let live=0;for(let f of fx){f.tick(C.dt);if(f.life>0)fx[live++]=f}fx.length=live;shake*=.86;acc-=C.dt}}
- if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen)ui.draw();requestAnimationFrame(frame)
+ if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen){let t0=performance.now();ui.draw();notePerf(performance.now()-t0)}requestAnimationFrame(frame)
 }
 // The line moves toward decreasing x. A shield covers units behind it, not
 // enemies already ahead of the shield. No enemy can wait indefinitely.
@@ -4543,7 +4548,9 @@ class UI{
  g.addColorStop(0,'rgba(255,60,40,'+a+')');g.addColorStop(1,'rgba(255,60,40,0)');
  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(0,120,380,480);ctx.restore()
  }
- if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);drawImpacts();for(let s of game.shots)drawShot(s);for(let p of fx)p.draw()}put('vignette',0,0,1440,menu?900:602);if(slowMo&&!menu)outline('SLOW MOTION  '+playRate()+'×',720,menu?870:578,22,'#9de7ff');end();
+ if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);drawImpacts();for(let s of game.shots)drawShot(s);
+ // In lean mode every second spark or smoke puff is skipped; damage and gold text always draw.
+ for(let i=0;i<fx.length;i++){let p=fx[i];if(perf.lean&&!p.text&&i%2)continue;p.draw()}}put('vignette',0,0,1440,menu?900:602);if(slowMo&&!menu)outline('SLOW MOTION  '+playRate()+'×',720,menu?870:578,22,'#9de7ff');end();
  }
 }
 function isBoss(e){return e.boss&&e.hp>0}
