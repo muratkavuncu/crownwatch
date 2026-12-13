@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Yeni rekor etiketi (Claude)
+
+- [x] Oyun sonu ekranında "Highest hit" ya da "Best wave" önceki rekoru geçtiyse, o satırda altın renkli "★ New record" etiketi çıkıyor.
+- [x] Karşılaştırma için kullanılan rekorlar, oyun başlarken `game.recBase` alanına kaydediliyor. Devam eden bir oyun yüklenince bu değerler de birlikte geliyor. Eski kayıtlarda bu alan yok; onlarda etiket hiç çıkmıyor.
+- [x] İlk oyunda karşılaştırılacak önceki rekor olmadığı için etiket çıkmıyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Önceki rekorlar vuruş 300 ve dalga 10 iken, 412 vuruş ve 14. dalga ile iki satırda da etiket çıktı.
+- [x] Önceki rekorlar 500 ve 20 iken etiket çıkmadı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında görünüm sığdı. Konsolda hata yok.
+
 ## Kişisel rekorlar (Claude)
 
 - [x] Royal court'a beşinci sekme olarak "Records" eklendi. Bu sekmede şunlar görünüyor:

@@ -3316,7 +3316,10 @@ function save(){
  try{localStorage.setItem(key+'veteran',veteranBest);localStorage.setItem(key+'best',best);localStorage.setItem(key,JSON.stringify(resume));localStorage.setItem(key+'mute',+muted)}catch{}
 }
 function start(data,veteran=false,hero=0,school=0){
- game=new Game();game.veteran=veteran;if(validRun(data)){let d=JSON.parse(JSON.stringify(data));Object.assign(game,d);
+ game=new Game();game.veteran=veteran;
+ // Records as they stood when this campaign began; a resumed save carries its own copy.
+ game.recBase={hit:court.rec.hit,wave:veteran?veteranBest:best};
+ if(validRun(data)){let d=JSON.parse(JSON.stringify(data));Object.assign(game,d);
  for(let [o,k] of [[game.tower,Tower],[game.tower.weapon,Weapon],[game.up,UpgradeSystem],[game.wave,WaveManager],...game.enemies.map(e=>[e,Enemy]),...game.shots.map(s=>[s,Projectile])])Object.setPrototypeOf(o,k.prototype);
  restoreFlights()
  }
@@ -4394,6 +4397,8 @@ class UI{
  for(let i=0;i<5;i++){
  let y=top+row*(i+.5);
  type(names[i],25,y,15,U.soft,w*.26,'left');type(nums[i],w*.48-14,y,17,U.gold,w*.15,'right');
+ let rb=game.recBase,fresh=!paused&&rb&&(i===3?rb.hit>0&&st.hit>rb.hit:i===4?rb.wave>0&&game.wave.num>rb.wave:false);
+ if(fresh)type('★ New record',w*.31,y,small?11:13,'#ffd76a',w*.1);
  if(i<4)rule(24,y+row*.5,w*.48-46,'#ffc46a42')
  }
  let x=w*.74;
