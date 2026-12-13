@@ -4384,15 +4384,16 @@ class UI{
  const w=this.vw,h=this.vh;
  if(!this.squad)this.selectWave(game.wave.num+(game.wave.rest?1:0));
  this.button(w-51,5,44,44,'',()=>this.help=false,'plain',16,'close','book-close');
- const tw=Math.min(122,(w-277)/3);
- for(let i=0;i<3;i++){
- this.button(9+i*tw,5,tw-6,44,['Scouts','My keep','Tactics'][i],()=>this.book=i,this.book===i?'on':'plain',15,null,'book-tab'+i)
+ const tw=Math.min(122,(w-277)/4);
+ for(let i=0;i<4;i++){
+ this.button(9+i*tw,5,tw-6,44,['Scouts','My keep','Tactics','Relics'][i],()=>this.book=i,this.book===i?'on':'plain',15,null,'book-tab'+i)
  }
  if(this.book===0){
- this.roster(w,h,tw*3+11);return
+ this.roster(w,h,tw*4+11);return
  }
  this.button(w-235,5,172,44,'Slow motion   '+(slowMo?'On':'Off'),this.control.slow,slowMo?'on':'plain',15,null,'toggle-slow');
  if(this.book===1)this.ledger(w,h);
+ else if(this.book===3)this.relicPage(w,h);
  else this.tactics(w,h)
  }
  roster(w,h,nav){
@@ -4499,6 +4500,23 @@ class UI{
  let y=56+(i+.5)*step;
  if(i<2)emblem(skills[i],39,y,Math.min(.87,step/48));else jewel(39,y,5,U.gold);
  type(lines[i],66,y,h<270?13:16,i<2?C.skills[skills[i]].color:U.text,w-95,'left');
+ if(i!==lines.length-1)rule(29,y+step/2,w-58)
+ }
+ }
+ // Guide page for the newer systems: aim, tap-to-strike, relic drafts, Endless modifiers, then each held relic.
+ relicPage(w,h){
+ let lines=[
+ ['Aim chooses targets: first in line, strongest, or fastest. Press T on a keyboard.'],
+ ['Tap a foe for an empowered strike: '+C.strike.power+'× damage, ready every '+C.strike.cooldown+' seconds.'],
+ ['Pick a relic after waves '+C.milestones.join(', ')+'. Tap relic icons in battle to recall them.'],
+ ['Endless: every 5th wave brings '+endlessMods.map(m=>m[0]).join(', ')+'.']];
+ for(let k of game.relics){let [n,ic,,desc]=C.relics[k];lines.push([n+'  ·  '+desc.replace('|',' '),ic])}
+ let step=(h-63)/lines.length,size=h<270||step<30?13:16;
+ slab(9,57,w-18,h-64,false);
+ for(let i=0;i<lines.length;i++){
+ let y=56+(i+.5)*step,[t,ic]=lines[i];
+ if(ic){local(39,y,Math.min(.6,step/60));icon(ic,0,0);end()}else jewel(39,y,5,U.gold);
+ type(t,66,y,size,ic?U.gold:U.text,w-95,'left');
  if(i!==lines.length-1)rule(29,y+step/2,w-58)
  }
  }

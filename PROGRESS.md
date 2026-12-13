@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Rehber kitapta Relics sayfası (Claude)
+
+- [x] Rehber kitaba dördüncü bir sekme eklendi: "Relics".
+- [x] Sayfanın üstünde dört satır var: Aim, dokunarak vuruş, kalıntı seçimlerinin yapıldığı dalgalar ve sonsuz mod değiştiricileri.
+- [x] Altında, oyuncunun elindeki her kalıntı simgesi, adı ve etkisiyle birlikte listeleniyor.
+- [x] Sayılar doğrudan oyun ayarlarından okunuyor (`C.strike`, `C.milestones`, `endlessMods`). Ayarlar değişirse kitap da kendiliğinden güncellenecek.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] Altı kalıntıyla on satır, 568×320, 844×390 ve 1440×900 boyutlarında sığdı.
+- [x] Dört sekme olunca Scouts sayfasındaki dalga seçici de sığmaya devam ediyor. Konsolda hata yok.
+
 ## Akıllı test botu ve Veteran 10. dalga (Claude)
 
 - [x] Daha akıllı bir test botu yazıldı. Bot:
