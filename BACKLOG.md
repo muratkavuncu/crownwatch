@@ -24,7 +24,7 @@ Work loop rules:
 - [x] (8b6d11b) Settings touch size on small phones: with six rows the right-hand buttons are 37 px tall at 568×320, under the 44 px touch guideline. Use two columns for the toggles on short screens.
 - [x] (5bcc509) Personal records page in the Royal court: best wave per mode, best Endless wave, highest hit, most relics in one run, total kills. Track these as new fields in the existing save, with validation.
 - [x] (4193da0) New record callout: on the victory/defeat screen, mark any stat that beat its Records value (gold "New record" tag beside the row), so the Records tab pays off right away.
-- [ ] Keyboard strike on desktop: press S to strike the foe nearest the gate, with the same cooldown and message as tapping. Mention it in the Relics guide page.
+- [x] (bb807ff) Keyboard strike on desktop (F, since S is slow motion): press S to strike the foe nearest the gate, with the same cooldown and message as tapping. Mention it in the Relics guide page.
 - [ ] Victories and play time in Records: count campaign wins per mode and total minutes played (from the fixed-step tick, not wall clock), validated like the other record fields.
 
 ## Parked
