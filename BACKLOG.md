@@ -16,7 +16,7 @@ Work loop rules:
 - [x] (2ec5345) Endless mode goals: after wave 30, give every 5th endless wave a named modifier (e.g. "Iron tide: +armor", "Wolf moon: riders double") and track best endless wave on the menu.
 - [x] (276632f) Accessibility: a larger-text option in settings, and a colour-blind safe option for the damage, crit and status colours.
 - [x] (9505178) Mobile performance: measure frame time with many enemies at 3×. Cap particles and trail points adaptively if frames exceed 16 ms.
-- [ ] Relic reminder in battle: show small icons for held relics under the HUD (or in the pause menu on phones). Tapping one shows its name and effect, so players don't forget what they drafted ten waves ago.
+- [x] (bc8e8a1) Relic reminder in battle: show small icons for held relics under the HUD (or in the pause menu on phones). Tapping one shows its name and effect, so players don't forget what they drafted ten waves ago.
 - [ ] Smarter test bot, then revisit the Veteran wave 10 wall: save gold for the next tier, buy armor before boss waves, and use tap-to-strike on the boss. Tune Veteran only if the smarter bot still dies at wave 10 in over 60% of seeds. (Follow-up to the parked Ogre item.)
 - [ ] Guide book entries for new systems: add short pages for relics (what each does), Endless modifiers, Aim and tap-to-strike, so the book matches the game.
 - [ ] Haptics on Android: a short `navigator.vibrate` on keep hits, boss arrival and execute, with a settings toggle. Skip silently where it is unsupported (iOS Safari).
