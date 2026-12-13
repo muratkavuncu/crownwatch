@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Boss can çubuğunda yarı-can çentiği (Codex, Claude inceledi)
+
+- [x] Boss can çubuğunun tam ortasına açık renkli ince bir çentik ve küçük bir üçgen eklendi. Bütün bosslar canları yarıya inince davranış değiştiriyor; çentik o noktayı gösteriyor. Eskiden ortada yalnızca süs amaçlı bir taş vardı.
+- [x] Boss yarı cana ilk kez indiğinde çentik 0,8 saniye altın renginde parlıyor. "Hareketi azalt" açıkken yanıp sönmüyor, sabit parlak kalıyor. Bu her boss için bir kez oluyor.
+- [x] Çentik, bossun ekrana geliş anındaki büyük çubukta da, normal çubukta da aynı şekilde çalışıyor.
+- [x] Oyun dengesi değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Canı %60 olan bir Ogre canı %45'e indirildi; parlama süresi 800 ms olarak başladı.
+- [x] Çentik 568×320 ve 1440×900 boyutlarında çubuğun ortasında görünüyor; boss adıyla ve ipucu satırıyla çakışmıyor. Konsolda hata yok.
+
 ## Menzil halkası (Codex, Claude düzeltti)
 
 - [x] Range satın alınınca kulenin menzili savaş alanında altın renkli bir halka olarak 1,5 saniye görünüyor, sonra soluyor. Satın alma geri alınırsa halka eski menzile döner, çünkü her karede güncel değerle çiziliyor.

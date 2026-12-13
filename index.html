@@ -4018,7 +4018,7 @@ class UI{
  type(t,x+width-14*s,top+hh*.4,14*s,boss.phase?U.warning:U.gold,width*.59,'right');
  box(x+10*s,top+hh-8*s,width-20*s,5*s,'#361c2d',3);
  box(x+10*s,top+hh-8*s,(width-20*s)*h,5*s,'#fa6543',3);
- jewel(x+width/2,top+hh-5.5*s,4*s,U.gold);return
+ this.halfNotch(boss,x+width/2,top+hh-8*s,5*s,s);return
  }
  box(x,y,width,52*s,U.deep,8,U.line,1.6);
  if(age<1100){
@@ -4028,10 +4028,24 @@ class UI{
  this.herald(p.names[boss.kind],x+width*.223,y+17*s,17*s,width*.39,age,U.text);
  type(t,x+width-14*s,y+17*s,15*s,boss.phase?U.warning:U.gold,width*.52,'right');
  box(x+13*s,y+33*s,width-26*s,9*s,'#000b',3);
- box(x+13*s,y+33*s,(width-26*s)*h,9*s,'#ec6057',3);jewel(x+width/2,y+37*s,6*s,U.gold);
+ box(x+13*s,y+33*s,(width-26*s)*h,9*s,'#ec6057',3);
+ this.halfNotch(boss,x+width/2,y+33*s,9*s,s);
  return
  }
  this.moment(w);this.teaching(w)
+ }
+ halfNotch(boss,x,y,h,s){
+ // Keep one deadline across the arrival and the regular bar, even after it expires.
+ if(boss.hp<=boss.max/2&&boss.halfUntil==null)boss.halfUntil=this.clock+800;
+ let active=this.clock<boss.halfUntil,c=active?'#ffdf49':'#fff4da';
+ ctx.save();
+ if(active){
+ this.wake(boss.halfUntil);
+ ctx.shadowColor='#ffb600';ctx.shadowBlur=(reduced()?7:6+4*Math.cos((boss.halfUntil-this.clock)*Math.PI/200))*s
+ }
+ box(x-s,y-s,2*s,h+2*s,c,0,'#251625',.75*s);
+ poly(c,x-3*s,y-5*s,x+3*s,y-5*s,x,y-2*s);
+ ctx.restore()
  }
  arrival(boss,age,t,hp,s,y){
  const f=ease(age/240),out=1-ease((age-1420)/290);
@@ -4063,7 +4077,7 @@ class UI{
  type(t,center,height*.6,16*scale,winged?'#ffb17d':accent,avail);
  box(left,height*.8,avail,7*scale,'#080711',3);
  box(left,height*.8,avail*hp,7*scale,accent,3);
- jewel(center,height*.8+3*scale,5*scale,U.gold);
+ this.halfNotch(boss,center,height*.8,7*scale,scale);
  end();ctx.restore()
  }
  captainBar(e,y,s){
