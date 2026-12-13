@@ -1,5 +1,19 @@
 # Crownwatch
 
+## What's new · Keşif rehberi
+
+**Dalga numarasına** veya **kitaba** dokun. Oyun durur ve **Scouts** açılır. Mola sırasında soldaki dalga özetine dokunursan sıradaki birlikleri görürsün. Oklarla dalgalar arasında gez, bir düşmana dokunarak başlangıç canını, vuruş gücünü, zırhını, altın ödülünü ve ona karşı öneriyi incele. Bu bilgi dalganın başlangıç kadrosunu gösterir. Kralın savaş sırasında çağırdığı iki muhafız ayrıca açıklanır.
+
+- **My keep** komutanı, mührü, atışları, savunmayı, altın çarpanını ve şu anki altınla kazanılacak faizi gösterir.
+- **Tactics** yetenek sürelerini ve birlik taktiklerini açıklar. Yavaş çekim için **My keep** veya **Tactics** içindeki **Slow motion** düğmesini kullan. Masaüstündeki S ve M kısayolları da çalışır. Yetenek ve mola sayaçları seçilen hıza göre gösterilir. Geri sayım kısa vuruş duraklamalarında ve menülerde bekler.
+- Ana menü kayıttaki bölgeyi, kale kademesini ve yatırımları yansıtır. Geçersiz mermiler ve negatif kadro sayıları içeren kayıtlar oyun açılırken elenir.
+
+### Doğrulama · 13 Aralık 2026
+
+- `47bd9d3` sürümündeki animasyon ve oyun dengesi ayarları korundu. Standard ve Veteran seferlerinde aynı rastgele sayı dizisi ve beceri kullanımıyla 32’şer kontrol noktası eşleşti. İki sefer de 30. dalgayı kazandı. Yeteneksiz denemede Standard zaferle, Veteran 29. dalgada yenilgiyle sonuçlandı. İki sürümde de sonuç aynıydı.
+- Eski ve yeni sefer kurallarında iki zorlukta 1–65. dalgaları ürettim. 11.296 düşmanın türü, rütbesi, sayısı, canı, hızı, hasarı, zırhı, boyutu ve temel ödülü önizlemeyle eşleşti. Rehberde gezinmek sefer durumunu değiştirmedi.
+- Edge’de dokuz pencere boyutunda ana ekranlar ve üç rehber sekmesi sınandı. Düğmeler en az 44 × 44 CSS piksel kaldı. Eski 15. dalga kaydı, zafer, sonsuz modun 31. dalgasına yeniden giriş, yenilgi, tekrar deneme, ses, arka plan ve kısayol kontrolleri geçti. Fiziksel iPhone denemesi yapılmadı.
+
 ## Animasyon güncellemesi (Claude)
 
 Bütün süre ve güç ayarları `index.html` başındaki ANIMATION TUNING bloğunda. Oyun mantığı, denge ve kayıt formatı değişmedi; yeni efektler kendi rastgele sayı akışını kullanıyor.
@@ -17,9 +31,9 @@ Bütün süre ve güç ayarları `index.html` başındaki ANIMATION TUNING bloğ
 
 - [x] Mevcut sürüm ve kayıtlı sefer baştan sona incelendi. Tasarım kararları DESIGN_REVIEW.md içinde.
 - [x] Kayıt güvenliği ve menü önizlemesi.
-- [ ] Düşman kadrosu, portreler ve canlı keşif bilgileri.
-- [ ] Sefer özeti, rehber erişimi ve hız göstergeleri.
-- [ ] Tam sefer, uyumluluk ve ekran kontrolleri.
+- [x] Düşman kadrosu, portreler ve canlı keşif bilgileri.
+- [x] Sefer özeti, rehber erişimi ve hız göstergeleri.
+- [x] Tam sefer, uyumluluk ve ekran kontrolleri.
 
 ## What's new · Kale ve cephanelik
 
