@@ -25,9 +25,14 @@ canvas{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%
 <script>
 "use strict";
 const CONFIG={
+ honorKills:100,regalia:[
+ ['Royal Red','',['#fd9250','#c42637','#4f1120']],['Sea Glass','Clear wave 5',['#56fff3','#007c8b','#003d63']],['Night Orchid','Slay the Dragon',['#ff97f7','#aa36be','#420572']],
+ ['Granite','',['#ecc69e','#88655a','#3d3345']],['Icebound','100 kills in a run',['#a2f2ff','#468bd3','#243e85']],['Sun Palace','Reach tier V',['#ffe388','#bb6b19','#711926']],
+ ['Watchkeeper',''],['Ogrebane','Slay the Ogre'],['High Sovereign','Beat wave 30']
+ ],
  tactics:{first:5,reach:164,rally:1.32,gap:114,duration:1.55,burst:1.58,escort:1.22,block:.34},
  ranks:{captains:{5:['knight','Iron Captain',2.8],15:['shield','Banner Lord',5.4],25:['knight','Dread Marshal',6.2]},
- scale:1.56,attack:1.65,reward:4,first:6,second:16,slot:.77,lateSlot:.32,eliteSize:1.18,eliteGold:2,tough:1.82,sprint:1.48},
+ scale:1.56,attack:1.65,reward:4,first:6,second:16,slot:.77,lateSlot:.32,eliteSize:1.18,eliteGold:1.5,eliteRamp:11,eliteSpan:16,lateHP:.49,veteranHP:.68,captainRamp:8,captainSpan:17,captainHP:1.1,tough:1.82,sprint:1.48},
  regions:[[1,'Greenmarch','The forest road. Wolves arrive on wave 3. Watch for the assault on wave 7.'],[8,'Sunreach','Desert shields and rams cover the Ogre Warlord on wave 10.'],[16,'Frostvale','Snow slows no invader. Prepare for the Dragon on wave 20.'],[23,'Ashen Crown','Three assault waves guard the road to the Dark King on wave 30.']],
  schools:[
  {name:'Ember',power:.16,time:1.8,color:'#ff975c',detail:['Burn 16% per second','for 1.8 seconds']},
@@ -35,7 +40,10 @@ const CONFIG={
  {name:'Storm',power:.23,range:198,color:'#d9afff',detail:['Arc to a neighbor','for 23% damage']},
  {name:'Venom',power:.12,time:3,color:'#a4f57c',detail:['12% per second','for 3s past shields']}
  ],
- court:{every:5,normal:1,major:2,costs:[1,2,3],tree:[
+ daily:[['kill',45,'Defeat 45 enemies','power'],['wave',5,'Clear 5 waves','range'],
+ ['skill',4,'Use 4 abilities','rate'],['buy',10,'Buy 10 upgrades','bounty'],
+ ['tier',2,'Advance 2 weapon tiers','pierce'],['captain',2,'Defeat 2 captains','armor']],
+ court:{daily:1,every:5,normal:1,major:2,costs:[1,2,3],tree:[
  ['power',.06,'+6% base damage'],['crit',2,'+2% crit chance'],['boost',15,'+15% crit damage'],
  ['hp',40,'+40 tower HP'],['regen',1,'+1 HP per second'],['armor',2,'+2 armor'],
  ['bounty',4,'+4% kill gold'],['range',30,'+30 range'],['interest',1,'+1% interest']
@@ -94,10 +102,18 @@ const CONFIG={
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let game,ui,sound,fx=[],shake=0;
 const courtKey='crownwatch_court_v1';
-const court={crowns:0,perks:0};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0]};
 let courtDirty=false;
 try{
  const d=JSON.parse(localStorage.getItem(courtKey));
+ court.unseen=d?.unseen===true;
+ if(Number.isInteger(d?.honors))court.honors=d.honors&511;
+ if(Array.isArray(d?.style))for(let i=0;i<3;i++){
+ let a=d.style[i];if(Number.isInteger(a)&&Math.floor(a/3)===i&&earned(a))court.style[i]=a
+ }
+ if(Number.isInteger(d?.day)&&Array.isArray(d.progress)&&d.progress.length===3&&d.progress.every(v=>Number.isSafeInteger(v)&&v>=0)){
+ court.day=d.day;court.progress=d.progress
+ }
  if(Number.isSafeInteger(d?.crowns)&&d.crowns>=0)court.crowns=d.crowns;
  if(Number.isInteger(d?.perks)&&d.perks>=0&&d.perks<512)court.perks=d.perks
 }catch{}
@@ -109,6 +125,8 @@ function earnCrowns(n){
 }
 function clearReward(n){
  ui.purse=0;
+ if(n===C.court.every)heraldry(1);
+ if(n===C.last)heraldry(8);
  if(game.oath&&n<=C.last&&n%C.court.every===0){
  ui.purse=n%10?C.court.normal:C.court.major;
  earnCrowns(ui.purse)
@@ -125,7 +143,68 @@ function refund(){
  for(let i=0;i<C.court.tree.length;i++)if(court.perks&(1<<i))court.crowns+=perkCost(i);
  court.perks=0;storeCourt();sound.play('coin');ui.message('All spent crowns returned')
 }
-const courts=['Talents','Map'];
+const courts=['Talents','Map','Quests','Regalia'];
+function earned(i){return i%3===0||!!(court.honors&(1<<i))}
+function heraldry(i){
+ if(!game.oath||earned(i))return;
+ court.honors|=1<<i;court.unseen=true;courtDirty=true;ui.newHonor=i;
+ sound.play('relic');ui.message('Unlocked   ◆   '+C.regalia[i][0])
+}
+function equip(i){
+ if(!earned(i))return;
+ court.style[Math.floor(i/3)]=i;storeCourt();sound.play('buy')
+}
+// Preserve the highlights, masonry and cloth folds in the original sprites.
+function livery(id,slot){
+ let variant=court.style[slot];
+ if(variant%3===0)return id;
+ const name=id+'-livery-'+variant,original=atlas.get(id);
+ if(!atlas.has(name))paint(name,original.width/2,original.height/2,(w,h)=>{
+ put(id);ctx.globalCompositeOperation='source-atop';
+ ctx.globalAlpha=slot?.42:.79;
+ let p=C.regalia[variant][2];box(0,0,w,h,wash(0,0,w,h,p[0],p[1],p[2]));
+ ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+ if(slot===1){
+ let a=variant===4?'#93efff':'#ffc266';
+ for(let x of [36,210]){
+ line(umber,7,x,66,x,225);line(a,3,x,66,x,225);
+ for(let y of [86,142,202]){jewel(x,y,10,umber);jewel(x,y,7,a);jewel(x,y,4,p[2])}
+ }
+ for(let j=0;j<6;j++)jewel(36+j*36,24,6,a)
+ }else if(id.startsWith('drape')){
+ let a=variant===1?'#b1ffff':'#fbe1ff';
+ line(gold,2,11,10,17,91,36,112,55,91,61,10);
+ crown(36,54,.86,a);jewel(36,82,6,a)
+ }else crown(30,30,.64,U.text)
+ });
+ return name
+}
+// Local calendar, not a 24-hour timeout. A quest pays only on the first
+// transition to its target. The counters and wallet persist together.
+function refreshDay(date=new Date()){
+ const now=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
+ if(court.day===now)return;
+ court.day=now;court.progress=[0,0,0];courtDirty=true
+}
+function goal(i){return C.daily[i*2+((court.day>>i)&1)]}
+function track(event){
+ if(!game.oath)return;
+ refreshDay();
+ for(let i=0;i<3;i++){
+ let [name,count]=goal(i);
+ if(name!==event||court.progress[i]>=count)continue;
+ court.progress[i]++;courtDirty=true;
+ if(court.progress[i]===count){
+ earnCrowns(C.court.daily);storeCourt();sound.play('buy');
+ ui.message('Daily quest complete   ◆   +1 crown')
+ }
+ }
+}
+refreshDay();
+setInterval(()=>{
+ let old=court.day;refreshDay();
+ if(old!==court.day&&ui.hall===2)ui.draw()
+},30000);
 // Royal Court. Running campaigns snapshot their bonuses, so changing the court
 // or loading a pre-Court save cannot silently alter combat in progress.
 function enlist(hero,school){
@@ -133,7 +212,7 @@ function enlist(hero,school){
  game.tower.hp=val('hp')
 }
 function validOath(o){
- return o===undefined||o&&Number.isInteger(o.hero)&&!!C.leaders[o.hero]&&Number.isInteger(o.school)&&o.school>=0&&o.school<4&&Number.isInteger(o.perks)&&o.perks>=0&&o.perks<512
+ return o===undefined||o&&Number.isInteger(o.hero)&&!!C.leaders[o.hero]&&Number.isInteger(o.school)&&!!C.schools[o.school]&&Number.isInteger(o.perks)&&o.perks>=0&&o.perks<512
 }
 function benefit(k){
  const o=game.oath;if(!o)return 0;
@@ -205,7 +284,7 @@ class Game{
  active(k){let a=C.skills[k];return this.timers[k]>a.cooldown-a.duration}
  cast(k){
  if(paused||ui.settings||ui.sheet||ui.help||this.state!=='playing'||this.wave.rest||this.timers[k]>0)return;
- this.timers[k]=C.skills[k].cooldown;
+ this.timers[k]=C.skills[k].cooldown;track('skill');
  let a=C.skills[k];pop(265,226,a.name,a.color,29);
  burst(156,255,a.color,28);sound.play(k);save()
  }
@@ -228,7 +307,7 @@ function frame(now){
  if(portrait||document.hidden){requestAnimationFrame(frame);return}
  if(!paused&&!ui.settings&&!ui.sheet&&!ui.help){let step=dt*(game.state==='playing'?speed:1);clock+=step;acc+=step;
  while(acc>=C.dt){if(game.state==='playing')game.tick(C.dt);let live=0;for(let f of fx){f.tick(C.dt);if(f.life>0)fx[live++]=f}fx.length=live;shake*=.86;acc-=C.dt}}
- if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen)ui.draw();requestAnimationFrame(frame)
+ if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen)ui.draw();requestAnimationFrame(frame)
 }
 // The line moves toward decreasing x. A shield covers units behind it, not
 // enemies already ahead of the shield. No enemy can wait indefinitely.
@@ -265,6 +344,8 @@ class Enemy{
  tick(dt){
  if(this.hp<=0)return;
  this.flash-=dt;
+ if(this.emberEnd>game.time){this.hit(this.ember*dt,false,true);if(this.hp<=0)return}
+ else if(this.ember)this.ember=0;
  if(this.poison>game.time){this.hit(this.venom*dt,false,true);if(this.hp<=0)return}
  else if(this.venom)this.venom=0;
  if(this.chilled>game.time)dt*=1-C.schools[1].power;
@@ -307,7 +388,11 @@ class Enemy{
  }
  if(!dot){sound.play('hit',this.kind);this.flash=.1;game.stats.hit=Math.max(game.stats.hit,Math.round(n));
  damageLabel(this,n,crit);burst(this.x,this.y-25*this.z,'#ffe284',5);if(this.boss)shake=4}
- if(this.hp<=0){let g=Math.round(this.g*val('bounty')/100*(1+game.relic('seal')));game.earn(g);game.stats.kills++;fallen(this);
+ if(this.hp<=0){let g=Math.round(this.g*val('bounty')/100*(1+game.relic('seal')));game.earn(g);game.stats.kills++;track('kill');
+ if(game.stats.kills===C.honorKills)heraldry(4);
+ if(this.kind==='dragon')heraldry(2);
+ if(this.kind==='ogre')heraldry(7);
+ if(this.rank==='captain')track('captain');fallen(this);
  pop(this.x,this.y-85*this.z,'+'+g+'g','#ffdc58',22);burst(this.x,this.y-24*this.z,'#ebe2bf',17,true);sound.play('death',this.kind);sound.play('coin')}
  }
 }
@@ -322,10 +407,11 @@ function promote(unit,n,left,total){
  let special=officer(n),r=C.ranks;
  if(special&&left===Math.ceil(total*C.bossPosition)){
  unit.rank='captain';unit.title=special[1];unit.z*=r.scale;
- unit.hp=unit.max*=special[2];unit.d*=r.attack;unit.g*=r.reward;
+ unit.hp=unit.max*=special[2]*(1+r.captainHP*clamp((n-r.captainRamp)/r.captainSpan));unit.d*=r.attack;unit.g*=r.reward;
  sound.play('horn')
  }else if(onlyElite(n,left,total)){
  unit.rank=eliteType(n);unit.z*=r.eliteSize;unit.g*=r.eliteGold;
+ unit.hp=unit.max*=1+clamp((n-r.eliteRamp)/r.eliteSpan)*(game.veteran?r.veteranHP:r.lateHP);
  if(unit.rank==='iron')unit.hp=unit.max*=r.tough;
  else unit.v*=r.sprint
  }
@@ -372,7 +458,7 @@ class WaveManager{
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
  let income=C.waveGold+C.waveGrowth*this.num+Math.floor(game.gold*val('interest')/100);game.earn(income);
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
- clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
+ track('wave');clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
  pop(130,400,'+'+income+'g','#ffdf66',26);
  if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
  }}
@@ -385,7 +471,7 @@ class UpgradeSystem{
  let a=C.upgrades[k];return this.level[k]>=a[4]?Infinity:Math.round(a[2]*a[3]**this.level[k])}
  can(k){return game.gold>=this.cost(k)&&(k!=='tier'||this.points>=C.tiers[this.tier+1][1])&&(k!=='fire'||this.tier>=C.fireTier)}
  buy(k){if(!this.can(k))return;game.gold-=this.cost(k);
- if(k==='tier'){this.tier++;burst(165,260,'#ffca47',35);sound.play('relic')}
+ track('buy');if(k==='tier'){this.tier++;track('tier');if(this.tier===C.tiers.length-1)heraldry(5);burst(165,260,'#ffca47',35);sound.play('relic')}
  else{this.level[k]++;if(k==='hp')game.tower.hp+=C.upgrades.hp[6];sound.play('buy')}save()}
 }
 class Weapon{
@@ -403,7 +489,7 @@ class Weapon{
 function imbue(shot,e){
  let s=game.oath.school,k=C.schools[s],x=e.x,y=e.y-e.z*38;
  if(s===0){
- e.burn=Math.max(e.burn,shot.damage*k.power);e.fire=Math.max(e.fire,k.time);
+ e.ember=Math.max(e.ember||0,shot.damage*k.power);e.emberEnd=game.time+k.time;
  }else if(s===1){e.chilled=game.time+k.time}
  else if(s===2){
  let to=null,d=k.range;
@@ -710,7 +796,7 @@ function landscapeArt(){
 }
 const lightLevels=[0,0];
 function lighting(){
- let p=game.state==='menu'?.11:((game.wave.num-1)%15)/14;
+ let p=game.state==='menu'?.11+.32*(1-cos(clock*.092)):((game.wave.num-1)%15)/14;
  lightLevels[0]=clamp(1-Math.abs(p-.47)*3);lightLevels[1]=clamp((p-.47)*3.1);return lightLevels
 }
 function province(n){
@@ -1031,14 +1117,14 @@ function stronghold(t){
 function fortress(menu){
  if(menu)local(-39,-109,1.69);else local(0,0);
  stamp('shadow',139,540,2.64,0,.9,1.5);
- put('mast',37,107);put('flag'+Math.floor(clock*10)%8,54,119);
- drawWeapon();put('tower',0,262);
+ put('mast',37,107);put(livery('flag'+Math.floor(clock*10)%8,0),54,119);
+ drawWeapon();put(livery('tower',1),0,262);
  let night=lighting()[1],hp=game.tower.hp/val('hp');
  if(night){ctx.globalAlpha=night;put('lit',0,262);ctx.globalAlpha=1;for(let x of [82,173])light('heat',x,389,1.2,night*.8)}
  if(hp<.72)put('crack0',0,262);
  if(hp<.42)put('crack1',0,262);
  stronghold(game.up.tier);
- put('drape'+Math.floor(clock*8)%8,92,311);
+ put(livery('drape'+Math.floor(clock*8)%8,0),92,311);
  for(let x of [69,186]){stamp('sconce',x,468);fireAt(x,457,.85)}
  if(hp<.55)fireAt(193,324,1.55,true);
  if(hp<.28){fireAt(46,363,2,true);fireAt(155,494,1,true)}
@@ -1287,7 +1373,7 @@ function drawEnemy(e,fall=0){
  ctx=m.getContext('2d');ctx.setTransform(1,0,0,1,305,462);ctx.clearRect(-305,-462,620,620);
  pose(e,frame,attack);ctx.globalCompositeOperation='source-atop';box(-305,-462,620,620,'#fffefaee');ctx.globalCompositeOperation='source-over';ctx=old;ctx.drawImage(m,-305,-462)
  }else pose(e,frame,attack);
- if(e.fire>0)fireAt(3,-17*z,z);
+ if(e.fire>0||e.emberEnd>game.time)fireAt(3,-17*z,z);
  if(e.poison>game.time)light('runeGlow3',0,-28*z,z*1.2,.9);
  if(e.chilled>game.time)light('runeGlow1',0,-24*z,z*1.3,.85);
  if(game.active('frost'))light('aura',0,-26*z,z,.76);
@@ -1484,8 +1570,44 @@ function panel(x,y,w,h,key,fancy=true,r=6){
  }
 }
 
+function royalCrest(x,y,s){
+ let t=reduced()?0:clock;
+ if(!atlas.has('royal'))cut('royal',0,390,148,()=>{
+ for(let side of [-1,1]){
+ local(0,0);ctx.scale(side,1);
+ const goldleaf=wash(40,12,66,51,...brass);
+ shape('M26 19 Q98 9 159 -31 L147 -11 L181 -14 Q135 21 145 43 Q81 21 28 53Z',grad(-20,69,'#da3739','#811a39','#430f2e'),goldleaf,3);
+ stroke('M59 42 Q132 17 167 -10','#ecad4c',1.5);
+ stroke('M26 40 Q110 69 146 -33',goldleaf,4);
+ for(let j=0;j<9;j++){
+ let a=j*.166;local(35+108*sin(a),46-66*(1-cos(a)),1,-a);
+ shape('M0 1 Q8 -12 24 -9 Q18 2 0 1',grad(-11,13,...brass),umber,.8);
+ shape('M10 0 Q20 10 29 5 Q22 0 10 0',grad(0,10,...brass),umber,.7);end()
+ }
+ end()
+ }
+ stamp('crest',0,0);
+ for(let j of [-1,1]){bolt(j*34,-23,3);bolt(j*26,21,2.8)}
+ jewel(0,-48,12,umber);jewel(0,-48,10,gold);jewel(0,-48,7,'#51d7ef');jewel(-1,-50,3,cream);
+ jewel(0,46,7,gold);jewel(0,46,4,'#380d31')
+ });
+ local(x,y+sin(t*1.85)*2,s);
+ light('shine',0,0,3,.46+.14*sin(t*2));
+ stamp('royal',0,0);
+ if(!reduced()){
+ let a=t%4.25;
+ for(let j=0;j<3;j++){
+ let b=clamp(1-Math.abs(a-j*.5-.4)*3);
+ if(b<=0)continue;
+ let x=(j-1)*117,y=j===1?-48:-33;
+ light('shine',x,y,.82,b);
+ local(x,y,b,a);poly('#ffffde',-3,-3,0,-24,3,-3,19,0,3,3,0,24,-3,3,-19,0);end()
+ }
+ }
+ end()
+}
 function wordmark(x){
- stamp('crest',x,151,1.13);
+ royalCrest(x,145,1.15);
  local(x,275);
  ctx.font='bold 104px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
  let text='CROWNWATCH';
@@ -1800,7 +1922,7 @@ function background(){
  if(game.state==='playing'){paused=true;ui.closePanels();save();ui.draw()}
 }
 window.addEventListener('pagehide',background);
-window.addEventListener('pageshow',()=>sound.show());
+window.addEventListener('pageshow',()=>{refreshDay();sound.show()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)background();else sound.show()});
 
 function jewel(x,y,r,c){poly(c,x-r,y,x,y-r,x+r,y,x,y+r)}
@@ -1985,8 +2107,8 @@ class UI{
  }
  }
  reset(){
- this.region=null;this.sealing=false;this.hall=-1;this.purse=0;this.plan=false;this.closePanels();this.chosen=null;this.notice='';this.failedUntil=0;this.popUntil=0;this.damageUntil=0;this.confirm=false;
- this.report=null;this.catchKey='';this.reward=0;this.eventKey=-1;this.tipWave=0;this.pendingTip=null;this.animateUntil=0;this.source='';this.bossId=0;this.resetUntil=0
+ this.newHonor=0;this.region=null;this.sealing=false;this.hall=-1;this.purse=0;this.plan=false;this.closePanels();this.chosen=null;this.notice='';this.failedUntil=0;this.popUntil=0;this.damageUntil=0;this.confirm=false;
+ this.report=null;this.reward=0;this.eventKey=-1;this.tipWave=0;this.pendingTip=null;this.animateUntil=0;this.source='';this.bossId=0;this.resetUntil=0
  }
  closePanels(){this.sheet=this.help=this.info=this.settings=false;this.tip=this.selected=null}
  layer(){
@@ -2050,7 +2172,7 @@ class UI{
  if(!compact)wordmark(x);
  else {
  let cy=mid-(small?75:94);
- if(!small)stamp('crest',x,cy-52,Math.min(.54,(H-244)/235));
+ if(!small)royalCrest(x,cy-52,Math.min(.57,(H-244)/238));
  outline('CROWNWATCH',x,cy,Math.min(U.type.hero,width*.101),U.gold);
  }
  let y=mid+(compact?(small?-43:-54):-68),h=compact?small?153:188:218;
@@ -2072,7 +2194,13 @@ class UI{
  this.button(l,y+(small?39:57),bw,r+5,'Continue',()=>start(resume),'cta',compact?19:26);
  this.button(l,y+(small?95:67+r),bw,r,'New campaign',()=>this.confirm=true,'plain',compact?15:20)
  }
+ if(court.crowns>0){
+ let cx=compact?12+Math.min(194,W*.283)/2:183,cy=H-(compact?77:138),s=compact?1:1.45;
+ box(cx-66*s,cy-14*s,132*s,28*s,U.ink,14*s,U.line);
+ crown(cx-42*s,cy,.45*s,U.gold);type(court.crowns+(court.crowns===1?' crown':' crowns'),cx+12*s,cy,14*s,U.gold,92*s)
+ }
  this.button(compact?12:42,H-(compact?56:108),compact?Math.min(194,W*.283):282,compact?44:69,'Royal court',()=>this.hall=0,'plain',compact?16:24,'book');
+ if(court.unseen)jewel(compact?5+Math.min(194,W*.283):317,H-(compact?51:101),7,U.gold);
  let side=compact?44:60;this.audio(12,12,side);this.button(20+side,12,side,side,'',()=>this.settings=true,'plain',16,'gear')
  }
  vitality(x,y,w,h,gx,gw){
@@ -2133,7 +2261,7 @@ class UI{
  let b=174*s;
  let f=reduced()?1:ease((this.clock-this.eventAt)/225);
  type(this.eventName+(this.reward?'   +'+this.reward+'g':'')+(this.purse?'   +'+this.purse+(this.purse===1?' crown':' crowns'):''),x+16*s,y+(20+5*(1-f))*s,(15+2*f)*s,U.gold,width-b-40*s,'left',true);
- type('Next in '+Math.ceil(w.rest)+'s   •   '+(r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed':r.threat||cardHints[n]||'Wave '+n),x+16*s,y+44*s,14*s,U.text,width-b-45*s,'left');
+ type('Next in '+Math.ceil(w.rest)+'s   •   '+(r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed'+(r.threat?'   ·   '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':''):r.threat||cardHints[n]||'Wave '+n),x+16*s,y+44*s,14*s,U.text,width-b-45*s,'left');
  this.button(x+width-b-10*s,y+9*s,b,44*s,'Start now   +'+Math.ceil(w.rest*C.bonus)+'g',this.control.skip,'cta',15*s);
  rule(x+14*s,y+59*s,width-28*s);
  type(r.list,W/2,y+75*s,14*s,U.soft,width-26*s);
@@ -2148,6 +2276,7 @@ class UI{
  box(x,y,width,52*s,U.deep,8,U.line,1.6);
  if(this.bossId!==boss.id){this.bossId=boss.id;this.bossAt=this.clock}
  let age=this.clock-this.bossAt;
+ if(!reduced()&&age<1710){this.arrival(boss,age,t,h,s,y);return}
  if(age<1100){
  ctx.save();ctx.globalAlpha=reduced()?.65:clamp(1-age/1100);
  box(x,y,width,52*s,'#92252899',8,U.gold,2);ctx.restore()
@@ -2159,6 +2288,39 @@ class UI{
  return
  }
  this.moment(w);this.teaching(w)
+ }
+ arrival(boss,age,t,hp,s,y){
+ const f=ease(age/240),out=1-ease((age-1420)/290);
+ const v=Math.min(f,out),w=Math.min(W-38,544*s),x=(W-w)/2;
+ let scale=Math.min(s,(H-(compact?122:205))/132),height=94*scale;
+ let accent=boss.kind==='ogre'?'#ffaf52':boss.kind==='dragon'?'#ff6046':'#de9cff';
+ let base=boss.kind==='king'?'#31153f':'#451b27';
+ ctx.save();ctx.globalAlpha=v;
+ box(0,y-7,W,(compact?H-105:504),grad(y,256,'#050913a6','#05091324','#05091300'));
+ box(0,(compact?H-55:597)-8*v,W,8*v,'#090914e8');
+ box(x,y,w,height,grad(y,height,base,'#17162a','#0a1222'),8,accent,1.8);
+ local(x,y);
+ ctx.beginPath();ctx.rect(1,1,w-2,height-2);ctx.clip();
+ let pw=w*.265;
+ box(0,0,pw,height,wash(0,0,pw,0,accent+'24',accent+'77',accent+'00'));
+ light('shine',pw*.48,height*.45,2.2*scale,.23);
+ let winged=boss.kind==='dragon';
+ ctx.save();ctx.beginPath();ctx.rect(0,0,pw*1.1,height);ctx.clip();
+ local(pw*(winged?.88:.54)+(v-1)*pw*.26,height*(winged?.92:1.46),scale*(winged?.44:.68));
+ pose(boss,Math.floor(age/120)%8,false);end();ctx.restore();
+ poly('#0f1222',pw*.96,height,pw*1.12,0,pw*1.27,0,pw*1.03,height);
+ line(accent,2,pw*.96,height,pw*1.12,0);
+ for(let j=0;j<26;j++){
+ let pos=(j*97-age*.035+w)%w;
+ jewel(pos,(j*29)%height,1.3+rand(j),accent+'60')
+ }
+ let left=pw+30*s,avail=w-left-17*s,center=left+avail*.5;
+ type(C.phase.names[boss.kind],center+(1-f)*40,height*.27,27*scale,U.text,avail,'center',true);
+ type(t,center,height*.6,16*scale,winged?'#ffb17d':accent,avail);
+ box(left,height*.8,avail,7*scale,'#080711',3);
+ box(left,height*.8,avail*hp,7*scale,accent,3);
+ jewel(center,height*.8+3*scale,5*scale,U.gold);
+ end();ctx.restore()
  }
  captainBar(e,y,s){
  let w=452*s,x=(W-w)/2;
@@ -2215,7 +2377,9 @@ class UI{
  if(this.tab){box(338,810,1075,59,U.ink,6,U.line);type(this.tab===1?'Stone walls soften each hit. The moat hurts enemies at the gate.':'Interest pays on the gold you keep until the wave ends.',875,840,22)}
  if(this.info){
  let tip=this.tip;
- let desc=!tip?'Inspect an upgrade, tier or skill. Select Info again to return to buying.':tip==='tier'?tierText():tip==='rally'?'Rally fires 65% faster for 5s. Cooldown 31s.':tip==='frost'?'Frost Bell slows movement and attacks by 68% for 4s. Cooldown 35s.':description(tip);
+ let o=game.oath;
+ let lead=o?C.leaders[o.hero].name+' '+C.leaders[o.hero].detail+'   ◆   '+C.schools[o.school].name+'   '+C.schools[o.school].detail.join(' '):'';
+ let desc=!tip?(lead?lead+'   •   Select a card for details.':'Inspect an upgrade, tier or skill. Select Info again to return to buying.'):tip==='tier'?tierText():tip==='rally'?'Rally fires 65% faster for 5s. Cooldown 31s.':tip==='frost'?'Frost Bell slows movement and attacks by 68% for 4s. Cooldown 35s.':description(tip);
  box(193,541,1054,47,U.ink,7,U.gold);type(desc,720,564,20,U.text,1000);
  if(tip==='range'){let x=C.wall+val('range');line(gold,3,x,410,x,529);jewel(x,410,7,gold)}
  }
@@ -2270,11 +2434,47 @@ class UI{
  this.button(w*.26,h-55,w*.48,46,k?'Take '+C.relics[k][0]:'Select a card',k?()=>{game.choose(k);this.chosen=null}:null,'cta',16)
  }
  courtView(){
- let w=this.vw,h=this.vh,tw=(w-186)/4,top=h<290?54:66;
+ let w=this.vw,h=this.vh,tw=(w-(h<261?236:186))/4,top=h<290?54:66;
  this.button(w-52,5,44,44,'',()=>{this.hall=-1;this.notice=''},'plain',16,'close');
  crown(w-113,28,.55,U.gold);type(court.crowns,w-85,27,18,U.gold,47);
- for(let i=0;i<courts.length;i++)this.button(8+i*tw,5,tw-5,44,courts[i],()=>{this.hall=i;this.notice=''},this.hall===i?'on':'plain',15);
- if(this.hall===1)this.route(w,h,top);else this.tree(w,h,top);
+ for(let i=0;i<courts.length;i++)this.button(8+i*tw,5,tw-5,44,courts[i],()=>{this.hall=i;this.region=null;this.notice='';if(i===3){court.unseen=false;storeCourt()}},this.hall===i?'on':'plain',15);
+ if(court.unseen)jewel(3+4*tw-4,10,6,'#ffab39');
+ if(this.hall===3)this.collection(w,h,top);else if(this.hall===2)this.quests(w,h,top);else if(this.hall===1)this.route(w,h,top);else this.tree(w,h,top);
+ }
+ collection(w,h,top){
+ let tw=(w-20)/3,rh=(h-top-29)/3,small=rh<60;
+ for(let i=0;i<9;i++){
+ let slot=Math.floor(i/3),x=12+slot*tw,y=top+i%3*rh,bh=Math.max(44,rh-6),ww=tw-6;
+ let [n,desc,p]=C.regalia[i],on=court.style[slot]===i,ok=earned(i),m=y+bh*.5;
+ let over=this.area(x,y,ww,bh,ok?()=>equip(i):null);
+ bevel(x,y,ww,bh,on?'go':ok?'plain':'off');
+ if(over)box(x,y,ww,bh,this.downOn()?'#0004':'#fffcea18',8,U.gold);
+ let s=small?.66:.85,c=x+ww*.56;
+ local(x+ww*.105,m,s);
+ if(slot===0){shape('M-13 -17 H14 L11 10 L0 19 L-11 10Z',grad(-17,36,...p),U.gold);crown(0,0,.38,U.gold)}
+ else if(slot===1){shape('M-16 -17H-8V-11H-4V-17H4V-11H8V-17H16V-4L11 0V17H-11V0L-16 -4Z',grad(-18,36,...p),U.gold);box(-3,3,6,14,U.deep,3)}
+ else crown(0,1,.72,ok?U.gold:U.soft);
+ end();
+ type(n,c,m-bh*.18,small?13:16,ok?U.gold:U.soft,ww*.76,'center',true);
+ type(on?'Equipped   ✓':ok?'Equip':desc,c,m+bh*.19,small?12:14,U.text,ww*.77)
+ }
+ type('Banners    ◆    Keep styles    ◆    Titles      •      '+C.regalia.filter((a,i)=>i%3&&earned(i)).length+' / 6 achievements',w/2,h-15,13,U.soft,w-16)
+ }
+ quests(w,h,top){
+ refreshDay();
+ let row=(h-top-33)/3,mini=row<58;
+ for(let i=0;i<3;i++){
+ let [,count,text,ic]=goal(i),p=court.progress[i],complete=p>=count,y=top+i*row,x=20;
+ slab(x,y,w-40,row-6,false);
+ local(52,y+row*.45,mini?.67:.89);icon(ic,0,0);end();
+ type(text,87,y+row*.34,mini?14:18,U.text,w-314,'left');
+ type(p+' / '+count,w-166,y+row*.34,15,U.gold,95,'right');
+ box(87,y+row*.61,w-253,6,U.deep,3);
+ box(87,y+row*.61,(w-253)*clamp(p/count),6,complete?'#7ce7af':U.gold,3);
+ crown(w-131,y+row*.46,.56,complete?'#97f0b5':U.gold);
+ type(complete?'Earned ✓':'+1 crown',w-77,y+row*.45,15,complete?'#97f0b5':U.gold,77)
+ }
+ type('New quests at local midnight. Rewards are automatic in new campaigns.',w/2,h-18,14,U.soft,w-26)
  }
  route(w,h,top){
  if(!atlas.has('roadmap'))routeArt();
@@ -2293,13 +2493,12 @@ class UI{
  box(x-mw*.114,wy-13,mw*.228,26,active?'#702421':U.ink,6,over||active?U.gold:U.line);
  type(C.regions[i][1],x,wy,thin?13:15,active?U.gold:U.text,mw*.215,'center',true)
  }
- let a=C.regions[sel],end=C.regions[sel+1]?.[0]-1||C.last;
- if(sel===3)end=C.last;
+ let a=C.regions[sel],end=(C.regions[sel+1]?.[0]??(C.last+1))-1;
  type('Waves '+a[0]+'–'+end+'    ◆    '+(sel===here?'Current wave '+current:hi>=a[0]?'Reached':'Ahead'),w/2,h-(thin?38:51),thin?14:17,U.gold,w-28);
  type(a[2],w/2,h-(thin?16:23),thin?13:16,U.text,w-26)
  }
  tree(w,h,top){
- let row=(h-top-57)/3,tw=(w-30)/3,small=row<58;
+ let short=h<261,row=(h-top-(short?28:57))/3,tw=(w-30)/3,small=row<58;
  for(let i=0;i<9;i++){
  let [stat,,text]=C.court.tree[i],x=18+(i%3)*tw,y=top+Math.floor(i/3)*row;
  let bit=1<<i,on=court.perks&bit,open=!(i%3)||court.perks&(bit>>1),cost=perkCost(i);
@@ -2312,8 +2511,8 @@ class UI{
  type(text,a,m-bh*.18,small?13:16,U.text,width*.74);
  type(on?'Learned   ✓':!open?'Locked   ·   '+cost+' crowns':cost+(cost===1?' crown':' crowns'),a,m+bh*.19,small?12:14,on||open?U.gold:U.soft,width*.76)
  }
- type(this.notice&&this.clock<this.until?this.notice:'New runs only. Earn crowns every 5 waves through wave 30.',14,h-28,14,this.clock<this.until&&this.bad?U.warning:U.soft,w-186,'left');
- this.button(w-163,h-50,153,44,'Refund all',court.perks?refund:null,'plain',15)
+ type(this.notice&&this.clock<this.until?this.notice:'New runs only. Earn crowns every 5 waves through wave 30.',14,h-(short?14:28),14,this.clock<this.until&&this.bad?U.warning:U.soft,w-(short?28:186),'left');
+ this.button(short?w-226:w-163,short?5:h-50,short?78:153,44,short?'Refund':'Refund all',court.perks?refund:null,'plain',short?13:15)
  }
 
  seals(){
@@ -2474,17 +2673,18 @@ class UI{
  }
  }else{
  this.button(w-56,5,44,44,'',()=>this.settings=true,'plain',16,'gear');
- this.button(10,5,129,44,'Royal court',()=>this.hall=0,'plain',15)
+ this.button(10,5,129,44,'Royal court',()=>this.hall=0,'plain',15);
+ if(court.unseen)jewel(132,10,6,U.gold)
  }
  if(paused&&game.oath){
  let o=game.oath;
- type(C.leaders[o.hero].name+'    ◆    '+C.schools[o.school].name,w/2,small?40:48,13,U.soft,w-285);
+ type(C.leaders[o.hero].name+'  ·  '+C.regalia[court.style[2]][0]+'   ◆   '+C.schools[o.school].name,w/2,small?40:48,13,U.soft,w-285);
  stamp('seal'+o.school,w-91,26,.39)
  }
  this.herald(title,w/2,paused&&game.oath?19:small?23:32,paused&&game.oath?21:small?24:33,w-126,age,paused?U.gold:win?U.gold:'#ffc8ae');
  let top=small?52:64,bottom=h-70;
  if(!paused){
- let info=win?'The Dark King is defeated. Keep your relics in Endless mode.':this.advice();
+ let info=win?(this.newHonor===8?'High Sovereign unlocked! Your relics carry into Endless mode.':'The Dark King is defeated. Keep your relics in Endless mode.'):this.advice();
  bottom-=small?24:36;
  type(info,w/2,bottom+(small?14:20),small?13:15,win?U.text:U.warning,w-28)
  }
@@ -2524,7 +2724,11 @@ class UI{
  let lines=['Rally  ·  65% faster volleys for 5s. Recharges in 31s.','Frost Bell  ·  68% slower enemy movement and attacks for 4s. Recharges in 35s.',
  'Upgrades  ·  Buy weapon levels to unlock the next tier.','The gold marker shows where auto-fire begins.',
  'Assaults  ·  Double health and 50% more speed. Keep Frost Bell ready.'];
- if(game.oath)lines.push('Shields protect units behind them. Piercing bypasses cover.','Captains speed up allies. Frost Bell breaks formations and rider charges.');
+ if(game.oath){
+ let a=C.leaders[game.oath.hero],b=C.schools[game.oath.school];
+ lines.push('Shields protect units behind them. Piercing bypasses cover.','Captains speed up allies. Frost Bell breaks formations and rider charges.',
+ a.name+'    '+a.detail+'    ◆    '+b.name+'    '+b.detail.join(' '))
+ }
  let step=(h-64)/lines.length;
  for(let i=0;i<lines.length;i++){
  let y=55+(i+.5)*step;
