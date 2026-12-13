@@ -1,0 +1,27 @@
+# Crownwatch backlog
+
+Work loop rules:
+- Do the top unchecked item, one item per round.
+- Verify it in the browser (file:///D:/Crownwatch/index.html) at 568×320, 844×390 and 1440×900. The console must be clean.
+- Add a dated section to PROGRESS.md (in Turkish), then commit and push.
+- Check the item here with the commit hash. If an item turns out to be too risky or unclear, move it to "Parked" with a reason.
+- Keep balance unchanged unless the item is about balance. Check it with the seeded bot sim: same seeds, old vs new.
+
+## Up next
+- [ ] Relic feedback: give each new relic a visible moment when it fires. Ideas: a short white slash on Headsman's Axe kills, a gold sparkle and coin jingle on Midas drops, a red "Last Stand" pulse on the keep while it is active, and a bright trail on the Split Fletching bounce.
+- [ ] First-run hints: in the first campaign only, pulse the Upgrades button the first time gold covers an upgrade. Explain the Aim button once, at wave 3. Explain Rally and Frost Bell once, at the first wave where an archer or wolf appears. All hints skippable, shown once, stored in prefs.
+- [ ] Ogre wall (wave 10): the seeded bot dies at wave 10 in about 80% of Standard runs. Look at the difficulty curve over waves 6–10 (enemy HP vs expected DPS) and smooth the spike without making waves 11–30 easier. Verify with the bot sim across 10 seeds.
+- [ ] Tap-to-strike: tapping the battlefield fires a single empowered bolt at the tapped enemy (e.g. 3× damage) on a 12 s cooldown, with a cooldown ring at the touch point. This adds agency between ability casts.
+- [ ] Wave-clear recap: on the break screen, show a 1-line summary (kills, gold, damage taken) and the next wave's threat, so breaks feel like a beat rather than dead time.
+- [ ] Sound polish for new features: relic pick sting variants, Aim toggle click, Midas jingle, execute chop (all synthesized through the existing `compose()`/`voice()`).
+- [ ] Endless mode goals: after wave 30, give every 5th endless wave a named modifier (e.g. "Iron tide: +armor", "Wolf moon: riders double") and track best endless wave on the menu.
+- [ ] Accessibility: a larger-text option in settings, and a colour-blind safe option for the damage, crit and status colours.
+- [ ] Mobile performance: measure frame time with many enemies at 3×. Cap particles and trail points adaptively if frames exceed 16 ms.
+
+## Parked
+(none yet)
+
+## Done
+- [x] Relic drafts every 5 waves, plus 8 mechanic and seal-synergy relics (0b3f9eb)
+- [x] UI layout pass: one-tap buy, speed cycle, gold pill, guide and sound moved to the pause menu (b2903a4)
+- [x] Target priority and first-run quick start (ee04057)
