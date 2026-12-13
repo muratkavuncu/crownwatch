@@ -44,7 +44,7 @@ Work loop rules:
 - [x] (15eec29) Copy result: add the top two damage sources (e.g. "Arrows 48% · Seals 19%") to the shared text.
 - [x] (f60f548) Run time: show the battle time of the run (mm:ss) on the result/pause screen and in the copied result, so players can compare runs.
 - [x] (04f65d8) Lifetime damage by source on the Records tab: add each run's damage-by-source to court records and show the overall shares, so long-term play style is visible.
-- [ ] Ability use counts on the result screen hint: count Rally, Frost Bell and Strike casts per run and add them to the copied result.
+- [x] (b73464f) Ability use counts on the result screen hint: count Rally, Frost Bell and Strike casts per run and add them to the copied result.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
