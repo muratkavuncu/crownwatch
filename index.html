@@ -2798,12 +2798,13 @@ function damageLabel(enemy,n,crit){
 // Preferences and tutorial history never enter the v1 campaign object.
 const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const settingsKey='crownwatch_preferences';
-const prefs={music:35,effects:75,shake:true,reduce:null,tips:0,large:false,safe:false,buzz:true};
+const prefs={music:35,effects:75,shake:true,reduce:null,tips:0,large:false,safe:false,buzz:true,speed:1};
 try{
  const d=JSON.parse(localStorage.getItem(settingsKey));
  for(let k of ['music','effects'])if(Number.isFinite(d?.[k]))prefs[k]=clamp(d[k],0,100);
  for(let k of ['shake','reduce','large','safe','buzz'])if(typeof d?.[k]==='boolean')prefs[k]=d[k];
- if(Number.isInteger(d?.tips))prefs.tips=d.tips
+ if(Number.isInteger(d?.tips))prefs.tips=d.tips;
+ if([1,2,3].includes(d?.speed))prefs.speed=d.speed
 }catch{}
 // Colour-safe palette (Okabe–Ito): damage, crit, keep damage and the four seal schools stay apart for red–green colour blindness.
 const safeColors={dmg:'#ffffff',crit:'#56b4e9',hurt:'#e69f00',schools:['#e69f00','#56b4e9','#cc79a7','#f0e442']};
@@ -3346,7 +3347,7 @@ function start(data,veteran=false,hero=0,school=0){
  else enlist(hero,school);
  if(!Number.isInteger(game.aim)||!aims[game.aim])game.aim=0;
  if(!Number.isFinite(game.strikeCd)||game.strikeCd<0||game.strikeCd>C.strike.cooldown)game.strikeCd=0;
- acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=1;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
+ acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=prefs.speed;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
 }
 setInterval(save,3000);
 function background(){
@@ -3666,7 +3667,7 @@ class UI{
  this.screen='';this.clock=0;this.down=null;this.reset();
  // Keep handlers for the always-visible controls out of the render loop.
  this.control={
- speed:[1,2,3].map(n=>()=>speed=n),cycle:()=>{speed=speed%3+1},
+ speed:[1,2,3].map(n=>()=>{speed=prefs.speed=n;storePrefs()}),cycle:()=>{speed=prefs.speed=speed%3+1;storePrefs()},
  aim:()=>{game.aim=(game.aim+1)%aims.length;this.message('Target   ◆   '+aimNotes[game.aim])},pause:()=>paused=true,skip:()=>{this.callReward=game.wave.skip()},
  info:()=>{this.info=!this.info;this.tip=null},help:()=>this.openGuide(),slow:()=>{slowMo=!slowMo},
  inspect:()=>this.inspectKeep(),shop:()=>{this.sheet=true;this.selected=null;this.notice='';if(!(prefs.tips&1)){prefs.tips|=1;storePrefs()}},

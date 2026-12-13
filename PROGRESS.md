@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Oyun hızı hatırlanıyor (Claude)
+
+- [x] Seçilen oyun hızı (1×, 2× veya 3×) artık ayarlarda saklanıyor. Yeni oyunda, devam edilen oyunda ve sayfa yeniden açıldığında aynı hızla başlanıyor. Daha önce her başlangıçta 1×'e dönüyordu.
+- [x] Kayıtlı değer 1, 2 veya 3 değilse 1× kullanılıyor. "Erase progress" butonu bu ayarı da diğer ayarlar gibi silmiyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Yerel sunucuda hız 3×'e alındı, ayar kaydedildi ve sayfa yeniden yüklendi. Yeni oyun 3× başladı. Sonra hız 1×'e alındı, sonraki oyun 1× başladı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında hız butonu doğru değeri gösterdi. Konsolda hata yok.
+
 ## Kale canı azalınca uyarı (Claude)
 
 - [x] Yapılacaklar listesi bittiği için dört yeni madde eklendi:
