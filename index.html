@@ -204,7 +204,7 @@ const CONFIG={
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
-const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0}};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0},runs:[]};
 let courtDirty=false;
 try{
  const d=JSON.parse(localStorage.getItem(courtKey));
@@ -219,6 +219,8 @@ try{
  if(Number.isSafeInteger(d?.crowns)&&d.crowns>=0)court.crowns=d.crowns;
  if(Number.isInteger(d?.perks)&&d.perks>=0&&d.perks<512)court.perks=d.perks;
  for(let k in court.rec){let v=d?.rec?.[k];if(Number.isSafeInteger(v)&&v>=0)court.rec[k]=v}
+ // Recent campaigns: at most five, each a small record of safe integers.
+ if(Array.isArray(d?.runs))court.runs=d.runs.filter(r=>r&&['id','v','s','w','won','r'].every(k=>Number.isSafeInteger(r[k]))&&r.s>=-1&&r.s<4&&r.w>=0).slice(-5);
 }catch{}
 function storeCourt(){
  try{localStorage.setItem(courtKey,JSON.stringify(court));courtDirty=false}catch{}
@@ -369,7 +371,7 @@ class Tower{
  hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');buzz(18);pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
- constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.counted=0;this.played=0;this.timed=0;this.winCounted=false;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
+ constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.counted=0;this.played=0;this.timed=0;this.winCounted=false;this.runId=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
  relic(k){return this.relics.includes(k)?C.relics[k][2]:0}
  draft(){
  let pool=Object.keys(C.relics).filter(k=>!this.relics.includes(k)&&(C.relics[k][4]===undefined||C.relics[k][4]===this.oath?.school));
@@ -3315,6 +3317,14 @@ function save(){
  let played=Number.isFinite(game.played)?game.played:0,secs=Math.floor(played-(game.timed||0));
  if(secs>0){r.secs+=secs;game.timed=(game.timed||0)+secs}
  if(game.state==='won'&&!game.winCounted){game.winCounted=true;r[game.veteran?'winsV':'winsS']++}
+ // A finished campaign enters the recent list once; an Endless loss after a win updates the same entry.
+ if(game.state==='won'||game.state==='lost'){
+ if(!game.runId)game.runId=Math.max(Date.now(),...court.runs.map(x=>x.id+1));
+ let entry={id:game.runId,v:game.veteran?1:0,s:game.oath?game.oath.school:-1,w:game.wave.num,won:game.winCounted?1:0,r:game.relics.length};
+ let i=court.runs.findIndex(x=>x.id===entry.id);
+ if(i<0)court.runs=[...court.runs,entry].slice(-5);else court.runs[i]=entry;
+ courtDirty=true;storeCourt()
+ }
  if(JSON.stringify(r)!==before)courtDirty=true,storeCourt();
  resume=game.state==='lost'?null:JSON.parse(JSON.stringify(game));
  try{localStorage.setItem(key+'veteran',veteranBest);localStorage.setItem(key+'best',best);localStorage.setItem(key,JSON.stringify(resume));localStorage.setItem(key+'mute',+muted)}catch{}
@@ -4137,7 +4147,7 @@ class UI{
  crown(w-113,28,.55,U.gold);type(court.crowns,w-85,27,18,U.gold,47);
  for(let i=0;i<courts.length;i++)this.button(8+i*tw,5,tw-5,44,courts[i],()=>{this.hall=i;this.region=null;this.notice='';if(i===3){court.unseen=false;storeCourt()}},this.hall===i?'on':'plain',15);
  if(court.unseen)jewel(3+4*tw-4,10,6,'#ffab39');
- if(this.hall===4)this.records(w,h,top);else if(this.hall===3)this.collection(w,h,top);else if(this.hall===2)this.quests(w,h,top);else if(this.hall===1)this.route(w,h,top);else this.tree(w,h,top);
+ if(this.hall===4)this.runsView?this.recentRuns(w,h,top):this.records(w,h,top);else if(this.hall===3)this.collection(w,h,top);else if(this.hall===2)this.quests(w,h,top);else if(this.hall===1)this.route(w,h,top);else this.tree(w,h,top);
  }
  collection(w,h,top){
  let tw=(w-20)/3,rh=(h-top-29)/3,small=rh<60;
@@ -4162,14 +4172,27 @@ class UI{
  let r=court.rec,rows=[['Best wave · Standard',best||'—'],['Best wave · Veteran',veteranBest||'—'],['Best Endless wave',r.endless||'—'],
  ['Highest hit',r.hit||'—'],['Most relics in one run',r.relics||'—'],['Foes defeated, all runs',r.kills],
  ['Victories · Std / Vet',r.winsS+' / '+r.winsV],['Time played',r.secs<3600?Math.floor(r.secs/60)+' min':Math.floor(r.secs/3600)+' h '+Math.floor(r.secs%3600/60)+' min']];
- let cols=w<460?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-34)/per);
+ let cols=w<460?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-48)/per);
  rows.forEach(([name,val],i)=>{
  let c=Math.floor(i/per),x=20+c*(cw+12),y=top+(i%per)*rh;
  slab(x,y,cw,rh-6,false);
  type(name,x+16,y+(rh-6)/2,rh<44?14:17,U.text,cw-120,'left');
  type(String(val),x+cw-16,y+(rh-6)/2,rh<44?16:20,U.gold,100,'right')
  });
- type('Records count campaigns on this device.',w/2,h-18,14,U.soft,w-26)
+ type('Records count campaigns on this device.',w*.36,h-18,14,U.soft,w*.66);
+ this.button(w-178,h-40,166,34,this.runsView?'Back to records':'Recent runs',()=>this.runsView=!this.runsView,'plain',14)
+ }
+ recentRuns(w,h,top){
+ let list=[...court.runs].reverse(),rh=Math.min(56,(h-top-48)/5);
+ if(!list.length)type('No finished campaigns yet.',w/2,top+50,17,U.soft,w-40);
+ list.forEach((r,i)=>{
+ let y=top+i*rh;slab(20,y,w-40,rh-6,false);
+ if(r.s>=0)stamp('seal'+r.s,46,y+(rh-6)/2,rh<44?.26:.33);
+ let mode=r.v?'Veteran':'Standard',school=r.s>=0?C.schools[r.s].name:'No seal';
+ type(mode+'  ·  '+school,72,y+(rh-6)/2,rh<44?14:17,U.text,w*.42,'left');
+ type((r.won?(r.w>C.last?'Won · Endless '+r.w:'Victory'):'Fell at wave '+r.w)+'   ◆   '+r.r+' relic'+(r.r===1?'':'s'),w-36,y+(rh-6)/2,rh<44?14:17,r.won?'#97f0b5':U.gold,w*.46,'right')
+ });
+ this.button(w-178,h-40,166,34,'Back to records',()=>this.runsView=false,'plain',14)
  }
  quests(w,h,top){
  refreshDay();

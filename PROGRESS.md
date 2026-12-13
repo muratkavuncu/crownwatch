@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Son oyunlar listesi (Claude)
+
+- [x] Records sekmesine "Recent runs" butonu eklendi. Bu buton biten son 5 oyunu en yeniden eskiye doğru listeliyor. Her satırda şunlar var:
+  - Mühür ikonu
+  - Oyun modu ve mühür adı
+  - Sonuç: zafer, sonsuz modda ulaşılan dalga ya da düşülen dalga
+  - Kalıntı sayısı
+- [x] Liste, kayıt dosyasında (court) yeni bir `runs` alanında tutuluyor. Yüklenirken her kayıt kontrol ediliyor ve en fazla 5 kayıt kalıyor.
+- [x] Her oyunun kendi kimliği var. Zaferden sonra sonsuz modda kaybedilen bir oyun yeni bir satır açmıyor, aynı satırı güncelliyor.
+
+### Doğrulama · 13 Aralık 2026
+
+- [x] 6 oyun bitirildi ve listede son 5'i kaldı. Zafer sonrası 37. dalgada kaybedilen oyun tek satır olarak "Won · Endless 37" şeklinde göründü.
+- [x] Test sırasında bir hata bulundu ve düzeltildi: aynı milisaniyede biten oyunlar aynı kimliği alıp tek satırda birleşiyordu. Artık her yeni kimlik öncekilerin hepsinden büyük.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında liste ve rekorlar sayfası sığdı. Konsolda hata yok.
+
 ## Yükseltmeyi geri alma (Claude)
 
 - [x] Bir yükseltme satın alınınca o kartın fiyat çubuğu 3 saniyeliğine "Undo +Ng" olarak değişiyor. Altında süreyi gösteren ince bir çubuk azalıyor.
