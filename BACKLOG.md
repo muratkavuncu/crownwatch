@@ -45,7 +45,7 @@ Work loop rules:
 - [x] (f60f548) Run time: show the battle time of the run (mm:ss) on the result/pause screen and in the copied result, so players can compare runs.
 - [x] (04f65d8) Lifetime damage by source on the Records tab: add each run's damage-by-source to court records and show the overall shares, so long-term play style is visible.
 - [x] (b73464f) Ability use counts on the result screen hint: count Rally, Frost Bell and Strike casts per run and add them to the copied result.
-- [ ] Daily quests on the pause screen: show "Quests 1/3 · next goal 3/4" under the stats while paused, so players can check progress mid-run without leaving.
+- [x] (c616c57) Daily quests on the pause screen: show "Quests 1/3 · next goal 3/4" under the stats while paused, so players can check progress mid-run without leaving.
 - [ ] Build label in Settings: a small "Build 2026-12-14" line, so a friend reporting a bug can say which version they played.
 - [ ] Lifetime ability uses on Records: total Rally, Frost Bell and Strike uses across runs, from the per-run counts.
 
