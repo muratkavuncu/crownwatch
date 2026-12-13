@@ -38,7 +38,7 @@ Work loop rules:
 - [x] (735a24f) Low keep warning: when tower HP drops under 30% during a wave, pulse the HP bar red and show one hint per wave ("The keep is failing! Rally and Frost Bell can turn the tide"), so players notice in time to react.
 - [x] (f3c255a) Remember game speed: keep the chosen 1×/2×/3× across waves and runs (prefs), instead of resetting to 1× on every start.
 - [x] (dc8459f) Tap a figure in the break banner's wave preview to open that foe's guide page, since the icons replaced the names.
-- [ ] Damage by source on the result screen: arrows, fire, moat, strike and relics as small bars, so players see which upgrades paid off.
+- [x] (f8305e2) Damage by source on the result screen: arrows, fire, moat, strike and relics as small bars, so players see which upgrades paid off.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
