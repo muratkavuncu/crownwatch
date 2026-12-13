@@ -3819,6 +3819,9 @@ class UI{
  ctx.save();ctx.globalAlpha=reduced()?.85:.7+.3*Math.sin(this.clock/150);box(x-2,y-2,w+4,h+4,'#0000',9,'#ff4a3d',4);ctx.restore();
  if(this.lowWave!==game.wave.num&&!game.wave.rest){this.lowWave=game.wave.num;this.message('The keep is failing!  Rally and Frost Bell can turn the tide',true);buzz([40,60,40])}
  }
+ // Passing the previous best wave earns one gold notice per run.
+ let rb=game.recBase;
+ if(rb&&rb.wave>0&&game.wave.num>rb.wave&&!game.bestToast&&game.state==='playing'){game.bestToast=true;this.message('New best wave!   '+game.wave.num);sound.play('relic');buzz(30)}
  let s=compact?1.12:1.5,pw=Math.min(gw,compact?118:170);
  box(gx,y,pw,h,'#080e17',h/2,'#a9824a',1.5);
  coin(gx+h/2,mid,s);let g=shownGold();type(shortGold(g),gx+h+4,mid,(size+6)*(1+GOLD_BUMP*goldBump),U.gold,pw-h-10,'left')

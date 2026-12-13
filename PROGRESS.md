@@ -1,5 +1,24 @@
 # Crownwatch
 
+## Oyun içinde yeni rekor (Claude)
+
+- [x] Yapılacaklar listesi bittiği için üç yeni madde eklendi:
+  - Oyun içinde yeni rekor bildirimi.
+  - 1/2/3 tuşlarıyla oyun hızını değiştirme.
+  - Sonuç paylaşımında en çok hasar veren kaynakları gösterme.
+- [x] Oyuncu önceki en iyi dalgasını geçtiği anda "New best wave! N" mesajı çıkıyor. Mesaj eser sesiyle ve kısa bir titreşimle geliyor.
+- [x] Mesaj her oyunda yalnızca bir kez çıkıyor. Daha önce hiç rekoru olmayan oyuncuda çıkmıyor.
+- [x] Karşılaştırma, oyun başında alınan rekor kaydına (`game.recBase`) göre yapılıyor. Böylece oyun sırasında yapılan otomatik kayıtlar karşılaştırmayı bozmuyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Önceki en iyi dalga 3 olan oyuncuyla denendi:
+  - 3. dalgada mesaj çıkmadı.
+  - 4. dalgada mesaj çıktı.
+  - 5. dalgada tekrar çıkmadı.
+- [x] Rekoru olmayan oyuncuda mesaj çıkmadı. Yeni bir oyunda bildirim yeniden hazır oldu.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında mesaj sığdı. Konsolda hata yok.
+
 ## Kaynağa göre hasar (Claude)
 
 - [x] Oyun artık verilen hasarı kaynağına göre sayıyor. Kaynaklar:
