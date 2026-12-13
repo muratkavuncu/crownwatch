@@ -3940,6 +3940,10 @@ class UI{
  type('+'+w.callGold(),bx+b*.805,by,17*s,'#fff3a2',b*.31);
  rule(x+14*s,y+59*s,width-28*s);
  let rw=width-b-20*s;
+ // Each preview figure opens the guide on that foe; registered first so it wins over the banner's book area.
+ let foes=Object.entries(scouts(n)).sort((p,q)=>q[1]-p[1]),cell=58*s,room=width-46*s;
+ let figures=!(this.recap&&this.clock-this.eventAt<4600)&&!endlessMod(n)&&foes.length*cell<=room;
+ if(figures){let cx=x+36*s+(room-foes.length*cell)/2;for(let [k] of foes){this.area(cx,y+62*s,cell-4*s,26*s,()=>{this.openGuide();let i=this.squad.findIndex(e=>e.kind===k&&!e.rank);if(i<0)i=this.squad.findIndex(e=>e.kind===k);if(i>=0)this.pick=i},'foe-'+k);cx+=cell}}
  let hover=this.area(x+5*s,y+5*s,rw,82*s,this.control.help,'next-book');
  if(hover)box(x+5*s,y+5*s,rw,82*s,'#fff2b314',6,U.gold);
  // The bottom row recaps the cleared wave for a few seconds, then hands over to the next roster.
@@ -3948,9 +3952,8 @@ class UI{
  if(showRecap)type(q.kills+(q.kills===1?' foe':' foes')+' defeated   ·   +'+q.gold+'g   ·   '+(q.taken?'−'+q.taken+' HP':'No damage taken'),x+width/2+9*s,y+75*s,14*s,q.taken?U.text:'#9fe0a0',width-46*s);
  else{
  // Next wave at a glance: a small figure and a count per foe type, falling back to text if it will not fit.
- let c=Object.entries(scouts(n)).sort((p,q)=>q[1]-p[1]),cell=58*s,room=width-46*s;
- if(endlessMod(n)||c.length*cell>room)type(r.list,x+width/2+9*s,y+75*s,14*s,U.soft,room);
- else{let cx=x+36*s+(room-c.length*cell)/2;for(let [k,v] of c){portraitUnit(k,cx+13*s,y+75*s,24*s,24*s);type('×'+v,cx+29*s,y+75*s,14*s,U.text,30*s,'left');cx+=cell}}
+ if(!figures)type(r.list,x+width/2+9*s,y+75*s,14*s,U.soft,room);
+ else{let cx=x+36*s+(room-foes.length*cell)/2;for(let [k,v] of foes){portraitUnit(k,cx+13*s,y+75*s,24*s,24*s);type('×'+v,cx+29*s,y+75*s,14*s,U.text,30*s,'left');cx+=cell}}
  }
  return
  }

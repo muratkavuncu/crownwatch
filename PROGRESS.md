@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Önizleme figürlerine dokunma (Claude)
+
+- [x] Dalga arası şeridindeki düşman figürlerine dokununca rehber, Scouts sayfasında o düşman seçili olarak açılıyor. Böylece figürlerin isimsiz olması sorun olmaktan çıkıyor.
+- [x] Aynı türün hem sıradan hem elit/kaptan sürümü varsa önce sıradan sürüm seçiliyor.
+- [x] Figür alanları şeridin genel "kitap" alanından önce kaydediliyor. Figürlerin dışında kalan yere dokunmak eskisi gibi rehberi açıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320 boyutunda gerçek tıklamayla kurt figürü "Wolf rider ×4" sayfasını açtı.
+- [x] 844×390 boyutunda 7 figürün, 1440×900 boyutunda 5 figürün her birinin ortasına dokunuldu. Her biri doğru düşmanı açtı. Konsolda hata yok.
+
 ## Oyun hızı hatırlanıyor (Claude)
 
 - [x] Seçilen oyun hızı (1×, 2× veya 3×) artık ayarlarda saklanıyor. Yeni oyunda, devam edilen oyunda ve sayfa yeniden açıldığında aynı hızla başlanıyor. Daha önce her başlangıçta 1×'e dönüyordu.
