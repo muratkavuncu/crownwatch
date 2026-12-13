@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Masaüstünde yükseltme tuşları (Codex, Claude düzeltti)
+
+- [x] Masaüstünde Z X C V B N , . tuşları açık sekmedeki yükseltme kartlarını ekrandaki sırayla satın alıyor. Satın alma, kartın fiyat düğmesiyle aynı yoldan geçiyor; geri alma, ses ve "yetersiz altın" bildirimi aynen çalışıyor.
+- [x] Genişliği 700 piksel ve üzeri olan ekranlarda her kartın sağ üst köşesinde küçük bir tuş harfi gösteriliyor.
+- [x] Klavye yardım listesine "Buy upgrade card" satırı eklendi. Küçük ekranlarda satır yüksekliği listeye göre ayarlanıyor.
+- [x] Codex Q, W, E, R… tuşlarını seçmiş ve Rally, Frost Bell ve Aim'i Shift+Q/E/T'ye taşımıştı. Bu, oyuncuların alıştığı tuşları bozardı. Claude yetenek tuşlarını eski haline getirdi ve kartları boş olan alt sıra tuşlarına taşıdı.
+- [x] Oyun duraklatılmışken, menüde, ayarlarda, yardımda ya da Royal court açıkken tuşlar çalışmıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Z, X, C ve virgül doğru kartları satın aldı. Tower sekmesinde Z çalıştı; olmayan karta denk gelen B hiçbir şey yapmadı. Duraklatılmışken tuşlar çalışmadı. Q yine Rally'yi kullandı.
+- [x] Yardım listesi 568×320, 844×390 ve 1440×900 boyutlarında sığdı. Konsolda hata yok.
+
 ## Harcanmamış altın uyarısı (Codex, Claude inceledi)
 
 - [x] Dalga arası bittiğinde, eldeki altın alınabilecek en ucuz yükseltmenin üç katından fazlaysa bir ipucu çıkıyor: "Gold left unspent: upgrades work between waves and during them".

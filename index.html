@@ -3473,6 +3473,8 @@ const UIX={
 };
 const U=UIX,skills=['rally','frost'],groups=['Weapon','Tower','Economy'];
 const catalogue=groups.map((_,i)=>Object.keys(C.upgrades).filter(k=>C.upgrades[k][1]===i));
+// Upgrade card keys: the free bottom row, so Q/E/T keep Rally, Frost Bell and Aim.
+const cardKeys=['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','Comma','Period'],cardLabel=i=>({Comma:',',Period:'.'})[cardKeys[i]]||cardKeys[i].slice(3);
 let mx=-1,my=-1;
 const inside=({x,y,w,h})=>mx>=x&&mx<x+w&&my>=y&&my<y+h;
 function type(t,x,y,s=U.type.body,c=U.text,max=1200,align='center',display=false,weight=700){
@@ -4074,7 +4076,7 @@ class UI{
  box(left,y,w,h,'#0b1524ef',8,U.line);
  type(text,left+w/2,y+h/2,compact?14:20,U.text,w-24)
  }
- card(k,x,y,w,h,phone){
+ card(k,x,y,w,h,phone,i){
  const u=game.up,a=C.upgrades[k],can=u.can(k),cost=u.cost(k),selected=phone?this.selected===k:this.tip===k;
  if(game.wave.rest&&this.report?.n!==game.wave.num+1)this.report=scoutReport(game.wave.num+1);
  const hint=game.wave.rest&&this.report.counter===k&&cost!==Infinity&&game.gold*10>=cost*7;
@@ -4094,7 +4096,9 @@ class UI{
  let narrow=h<73,sz=narrow?14:phone?U.type.body:20,c=x+w/2,ic=w>149&&!narrow&&!hint;
  if(ic){let r=phone?17:22;oval(x+r+11,y+h*.38,r+1,r+1,U.brown);icon(k,x+r+11,y+h*.38)}
  let tx=c+(ic?phone?21:26:0),tw=w-(ic?phone?54:66:12);
- type(a[0]+'  ·  Lv '+u.level[k],tx,y+h*(narrow?.22:.23),sz,U.brown,tw,'center',!narrow);
+ let pad=W>=700?18:0;
+ if(pad)type(cardLabel(i),x+w-13,y+12,12,U.brown,14,'center',true);
+ type(a[0]+'  ·  Lv '+u.level[k],tx-pad/2,y+h*(narrow?.22:.23),sz,U.brown,tw-pad,'center',!narrow);
  let vy=y+h*(narrow?.5:.49);
  if(hint){
  let tag=phone?58:78;
@@ -4133,7 +4137,7 @@ class UI{
  for(let i=0;i<3;i++)this.button(332+i*209,602,200,58,groups[i],this.control.tab[i],this.tab===i?'on':'plain',21);
  this.skill('rally',974,602,216,58);this.skill('frost',1204,602,218,58);
  let list=catalogue[this.tab];
- for(let i=0;i<list.length;i++)this.card(list[i],330+i%4*276,674+Math.floor(i/4)*110,266,100,false);
+ for(let i=0;i<list.length;i++)this.card(list[i],330+i%4*276,674+Math.floor(i/4)*110,266,100,false,i);
  if(this.tab){box(338,810,1075,59,U.ink,6,U.line);type(this.tab===1?'Stone walls soften each hit. The moat hurts enemies at the gate.':'Interest pays on the gold you keep until the wave ends.',875,840,22)}
  if(this.info){
  let tip=this.tip;
@@ -4183,7 +4187,7 @@ class UI{
  this.button(W-50,y+5,44,44,'',()=>{this.closePanels();this.notice=''},'plain',14,'close');
  let list=catalogue[this.tab],cols=list.length===8?4:2,ww=(W-10)/cols,rh=(h-top-footer+1)/2;
  if(this.selected==='tier')armoryPair(9,y+top+1,W-18,h-top-footer-8);
- else for(let i=0;i<list.length;i++)this.card(list[i],8+i%cols*ww,y+top+Math.floor(i/cols)*rh,ww-6,rh-(tight?5:7),true);
+ else for(let i=0;i<list.length;i++)this.card(list[i],8+i%cols*ww,y+top+Math.floor(i/cols)*rh,ww-6,rh-(tight?5:7),true,i);
  let k=this.selected,can=k&&u.can(k),cost=k?u.cost(k):0;
  box(0,H-footer,W,footer,U.ink);rule(0,H-footer,W,U.line);
  let x=17,width=W-206;
@@ -4801,8 +4805,9 @@ class UI{
  // Desktop shortcut sheet, opened with ? or H; any key or click closes it.
  keyHelp(){
  const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
+ ['Z X C V B N , .','Buy upgrade card'],
  ['1 / 2 / 3','Game speed'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
- let rh=compact?26:38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
+ let rh=compact?Math.min(26,(H-76)/rows.length):38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
  box(0,0,W,H,'#050b14b0');box(x,y,w,h,U.deep,10,U.gold,2);
  type('Keyboard',W/2,y+(compact?20:28),compact?17:24,U.gold,w-30);
  rows.forEach(([k,t],i)=>{let ry=y+(compact?42:62)+i*rh+rh/2;
@@ -4865,6 +4870,15 @@ window.onkeydown=e=>{
  if(note)ui.message(note,true);else if(!(prefs.tips&(1<<24))){prefs.tips|=1<<24;storePrefs()}
  ui.draw();return}
  if(/^(Digit|Numpad)[123]$/.test(e.code)&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&ui.hall<0&&!ui.settings){ui.control.speed[+e.code.slice(-1)-1]();ui.draw();return}
+ // Bottom-row keys buy the visible upgrade cards of the current tab, in screen order.
+ let slot=cardKeys.indexOf(e.code);
+ if(slot>=0){
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||game.state!=='playing'||paused||ui.help||portrait||ui.which()!==(ui.sheet?'shop':'battle')||compact&&!ui.sheet)return;
+ let k=catalogue[ui.tab][slot];
+ if(!k||ui.sheet&&ui.selected==='tier')return;
+ if(ui.sheet)ui.selected=k;
+ ui.purchase(k);ui.draw();return
+ }
  if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}
