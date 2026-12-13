@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Menzil halkası (Codex, Claude düzeltti)
+
+- [x] Range satın alınınca kulenin menzili savaş alanında altın renkli bir halka olarak 1,5 saniye görünüyor, sonra soluyor. Satın alma geri alınırsa halka eski menzile döner, çünkü her karede güncel değerle çiziliyor.
+- [x] Masaüstünde fare Range kartının üzerindeyken iki halka çiziliyor: şu anki menzil soluk düz bir çizgiyle, bir sonraki seviyenin menzili kesik çizgiyle.
+- [x] "Hareketi azalt" ayarı açıkken halka nabız gibi atmıyor; sabit durup kayboluyor.
+- [x] Düzeltme: Codex halkanın merkezini okun çıktığı noktaya (x=156) koymuştu. Oysa hedefleme menzili duvardan (x=232) yatay olarak ölçüyor. Bu yüzden halka gerçek menzilin yaklaşık 76 piksel gerisinde kalıyordu. Claude merkezi duvarın yere değdiği noktaya taşıdı. Artık halka tam menzil sınırında yere değiyor.
+- [x] Codex'in mermi koduna yaptığı gereksiz değişiklik geri alındı. Telefonda da görünsün diye çizgi kalınlaştırıldı.
+- [x] Oyun dengesi değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Halka 568×320 ve 844×390 boyutlarında savaş alanında görünüyor ve menzil sınırındaki düşmanla hizalı.
+- [x] 1440×900 boyutunda fare karta gelince iki halka çıktı.
+- [x] Konsolda hata yok.
+
 ## Masaüstünde yükseltme tuşları (Codex, Claude düzeltti)
 
 - [x] Masaüstünde Z X C V B N , . tuşları açık sekmedeki yükseltme kartlarını ekrandaki sırayla satın alıyor. Satın alma, kartın fiyat düğmesiyle aynı yoldan geçiyor; geri alma, ses ve "yetersiz altın" bildirimi aynen çalışıyor.

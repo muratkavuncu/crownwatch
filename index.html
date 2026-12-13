@@ -3716,6 +3716,7 @@ class UI{
  }
  }
  reset(){
+ this.rangeUntil=0;this.rangePending=false;
  this.reveal=0;this.newHonor=0;this.region=null;this.sealing=false;this.hall=-1;this.purse=0;this.plan=false;this.closePanels();this.chosen=null;this.notice='';this.failedUntil=0;this.popUntil=0;this.damageUntil=0;this.confirm=false;
  this.book=0;this.squad=null;this.report=null;this.reward=0;this.callReward=0;this.eventKey=-1;this.tipWave=0;this.pendingTip=null;this.animateUntil=0;this.source='';this.bossId=0;this.resetUntil=0
  }
@@ -3772,6 +3773,7 @@ class UI{
  }
  let prog=court.progress.slice(),crowns=court.crowns;
  u.buy(k);this.failedUntil=0;this.popUntil=performance.now()+340;
+ if(k==='range')this.rangePending=true;
  // A short window to take back a mis-tap; tier unlocks are not undoable.
  this.undo=k==='tier'?null:{k,cost:c,level:u.level[k],until:performance.now()+3000,prog,crowns};if(this.undo)this.wake(this.undo.until);
  this.message(k==='tier'?C.tiers[u.tier][0]+' unlocked':C.upgrades[k][0]+'  •  Level '+u.level[k]+'    −'+c+'g');
@@ -4173,7 +4175,7 @@ class UI{
  let u=game.up,t=u.tier,next=C.tiers[t+1],y=Math.max(0,H-430),h=H-y;
  if(y>0){
  local(0,0);ctx.scale(W/1440,(y+30)/580);
- scenery(false);fortress(false);for(let enemy of game.enemies)drawEnemy(enemy);end();
+ scenery(false);fortress(false);this.rangeRings();for(let enemy of game.enemies)drawEnemy(enemy);end();
  box(0,0,W,y,'#07152568');
  if(y>=76){box(W/2-102,12,204,42,U.ink,U.radius.md,U.line);type('Combat paused',W/2,33,U.type.value,U.gold,188)}
  }
@@ -4761,6 +4763,8 @@ class UI{
  }
  draw(){
  buildArt();if(portrait)return;
+ // Read the last layout before recycling the card hit areas.
+ this.rangeHover=!compact&&this.tab===0&&(this.tip==='range'||this.buttons.some(b=>b.fn===this.control.range&&inside(b)));
  this.clock=performance.now();ctx.setTransform(pixelX,0,0,pixelY,0,0);this.buttons.length=0;
  let s=this.which();if(this.screen!==s){this.entered=this.clock;this.wake(this.clock+680);this.screen=s;this.down=null}
  let menu=s==='menu'||s==='confirm';
@@ -4816,6 +4820,21 @@ class UI{
  type(t,x+(compact?128:166),ry,compact?13:17,U.text,w-(compact?140:180),'left')});
  this.area(0,0,W,H,()=>{this.keys=false},'keys-close')
  }
+ rangeRings(){
+ // Start on the first visible field, even if the shop covered it during purchase.
+ if(this.rangePending){this.rangePending=false;this.rangeUntil=this.clock+1500;this.wake(this.rangeUntil)}
+ const left=this.rangeUntil-this.clock,preview=this.rangeHover;
+ if(left<=0&&!preview)return;
+// Targeting reaches C.wall+range along the ground, so the ring is centred where the wall meets the ground.
+ const x=C.wall,y=C.ground,fade=left<=0?0:reduced()?1:clamp(left/1500);
+ ctx.save();ctx.strokeStyle='#ffda80';
+ const ring=(r,w,a)=>{ctx.globalAlpha=a;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke()};
+ const r=val('range');
+ if(fade)ring(r,16,.24*fade);
+ ring(r,5,Math.max(preview?.4:0,.95*fade));
+ if(preview&&game.up.cost('range')!==Infinity){ctx.setLineDash([13,9]);ring(val('range',1),3,.85)}
+ ctx.restore()
+ }
  world(menu){
  let j=paused||!prefs.shake||reduced()||game.state!=='playing'?0:Math.max(shake,clock<shakeEnd?HIT_SHAKE_PX*2*(shakeEnd-clock)*1000/HIT_SHAKE_MS:0);local((Math.random()-.5)*j,(Math.random()-.5)*j);let prior=clock;if(reduced())clock=0;scenery(menu);if(!reduced())weather(menu);fortress(menu);clock=prior;
  if(!menu&&lastStand()){ // Last Stand: a red pulse around the keep while the relic is active
@@ -4823,7 +4842,7 @@ class UI{
  g.addColorStop(0,'rgba(255,60,40,'+a+')');g.addColorStop(1,'rgba(255,60,40,0)');
  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(0,120,380,480);ctx.restore()
  }
- if(!menu){animatedDetails();for(let e of game.enemies)drawEnemy(e);drawImpacts();for(let s of game.shots)drawShot(s);
+ if(!menu){animatedDetails();this.rangeRings();for(let e of game.enemies)drawEnemy(e);drawImpacts();for(let s of game.shots)drawShot(s);
  // In lean mode every second spark or smoke puff is skipped; damage and gold text always draw.
  for(let i=0;i<fx.length;i++){let p=fx[i];if(perf.lean&&!p.text&&i%2)continue;p.draw()}}put('vignette',0,0,1440,menu?900:602);if(slowMo&&!menu)outline('SLOW MOTION  '+playRate()+'×',720,menu?870:578,22,'#9de7ff');end();
  }
