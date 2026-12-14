@@ -76,6 +76,9 @@ Work loop rules:
 - [x] (7c9023f) Flawless on the result screen: show the run's flawless count next to Waves cleared (e.g. "8 · 3 flawless") so it is visible without copying the result.
 - [x] (e22e27b) Guide book: mention Flawless waves (what counts, that it is cosmetic) on an existing page, so the book matches the game.
 - [x] (f83dd9a) Gamepad on the result screen: Start presses the big button (Try again / Endless), matching Enter on the keyboard.
+- [ ] Help text for the new result keys: the Enter row and the gamepad row should mention that Enter / Start also play again on the result screen.
+- [ ] Erase progress check: confirm "Erase progress" clears the fields added recently (fast, rec.flawless, rec.streak) and that Records shows dashes or zeros afterwards.
+- [ ] Recent runs: store each run's flawless count in the run history and show it in the Recent runs list (a good self-contained item for Codex).
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
