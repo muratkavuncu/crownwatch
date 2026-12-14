@@ -56,7 +56,7 @@ Work loop rules:
 - [x] (a6e7d02) Gamepad support (desktop): left stick or d-pad moves a focus highlight across buttons, A presses, B goes back/pauses, LB/RB cast Rally and Frost Bell, Start pauses. Use the Gamepad API with polling in the main loop; no effect when no pad is connected.
 - [x] (0c7994d) Restart from the pause menu: next to Main menu, a "Restart" button (two-tap confirm) that starts the same mode and seal again, so a bad opening does not need a trip through the menus.
 - [x] (2b5c016) Low keep heartbeat: while the keep is under 30% health, play a soft synthesized heartbeat every ~0.9 s (through the existing sound helpers, respects the effects volume and mute), speeding up under 15%.
-- [ ] Wave timer in the HUD on desktop: a small "0:42" since the wave started next to the wave number at w≥700, to help players judge their clear speed in Endless.
+- [x] (b63b8cf) Wave timer in the HUD on desktop: a small "0:42" since the wave started next to the wave number at w≥700, to help players judge their clear speed in Endless.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
