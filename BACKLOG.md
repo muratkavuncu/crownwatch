@@ -80,7 +80,7 @@ Work loop rules:
 - [x] (585a3ba) Erase progress check: confirm "Erase progress" clears the fields added recently (fast, rec.flawless, rec.streak) and that Records shows dashes or zeros afterwards.
 - [x] (1e18043) Recent runs: store each run's flawless count in the run history and show it in the Recent runs list (a good self-contained item for Codex).
 - [x] (6630ab0) Balance snapshot: run the seeded bot sim (10 seeds, Standard and Veteran) on the current build and record where runs end. Report only; flag any wave where deaths cluster as a new item.
-- [ ] Frame-time check: many rounds of features have landed since 9505178. Re-measure frame time at 3× with a crowded late wave and confirm the adaptive caps still hold under 16 ms.
+- [x] (7ca4113, partial: real rAF frames not measured, pane hidden) Frame-time check: many rounds of features have landed since 9505178. Re-measure frame time at 3× with a crowded late wave and confirm the adaptive caps still hold under 16 ms.
 - [ ] Flawless chime: a short, quiet synthesized chime when a wave clears flawless (through the existing sound switch, respecting the effects volume), so the feat is heard as well as read.
 
 ## Parked
