@@ -1,5 +1,27 @@
 # Crownwatch
 
+## Tab tuşuyla yükseltme sekmeleri arasında geçiş (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Tab ile sekme değiştirme.
+  - Kumandada LT/RT ile sekme değiştirme.
+  - Yanlış bir satın almayı geri alma.
+- [x] Tab tuşu Weapon, Tower ve Economy sekmeleri arasında ileri, Shift+Tab geri gidiyor. Böylece Z X C… kart tuşlarıyla fare kullanmadan her karta ulaşılabiliyor.
+- [x] Kart tuşlarıyla aynı kurallara uyuyor:
+  - Yalnızca savaş ekranında ya da açık yükseltme panelinde çalışıyor.
+  - Oyun duraklatılmışken çalışmıyor.
+  - Telefon düzeninde yalnızca yükseltme paneli açıkken çalışıyor.
+  - Tarayıcının varsayılan Tab davranışı (odak değiştirme) engelleniyor.
+- [x] Klavye yardım listesine "Tab · Next upgrade tab" satırı eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Mağaza paneli açıkken Tab sekmeyi 0→1→2→0 sırasıyla değiştirdi, Shift+Tab 0→2 geri gitti.
+- [x] Economy sekmesindeyken Z tuşu o sekmedeki ilk kartı satın aldı.
+- [x] Geniş düzende de Tab çalıştı. Oyun duraklatılmışken bir şey yapmadı.
+- [x] Yardım listesi 568×320 ve 844×390 boyutlarında sığdı. Konsolda hata yok.
+- [x] Not: 1440×900'de yalnızca tuşun çalıştığı denendi; yardım listesinin o boyutta sığdığına bakılmadı.
+
 ## Records'ta tüm zamanların en hızlı dalgası (Claude)
 
 - [x] Royal court › Records ekranına 13. satır olarak "Fastest wave clear" eklendi (ör. "W3 · 0:05"). Tüm oyunlardaki en hızlı dalga temizleme süresini gösteriyor.
