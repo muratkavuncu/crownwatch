@@ -1,5 +1,13 @@
 # Crownwatch
 
+## Kaldığın yerden devam (Codex + Claude, sahibinin isteği)
+
+- [x] Sahibinin isteği: "Tekrar girip kaldığın yerden devam etmeli."
+- [x] Her dalganın başında oyunun bir kopyası kaydediliyor. Sekme kapanınca ya da telefon arka plana geçince de kayıt yapılıyor (eski olaylar korundu).
+- [x] Dalganın ortasında çıkıp geri dönersen aynı dalga baştan başlıyor; altın, geliştirmeler, kalıntılar ve kale canı o dalganın başındaki gibi. Sayfayı yenileyip bedava altın kazanılamıyor. Dalgalar arasındaki molada ise yaptığın seçimler o anki haliyle kaydediliyor.
+- [x] Ana menüde en üstteki büyük buton artık "Continue · Wave N". Biten oyunlar (kazanılan ya da kaybedilen) devam ettirilmiyor; eski kayıtlar açılmaya devam ediyor.
+- [x] Kontrol (Claude): 3. dalganın ortasında altın 672'ye çıkarıldı. Kayıtta dalganın başındaki 172 altın ve dalga 3 kaldı. Geri yüklenince dalga 3 baştan başladı ve düşmanlar geldi. Menüde "Continue · Wave 3" görünüyor. Konsolda hata yok. Codex kendi tarafında Edge'de gerçek yenileme ve 568×320 düzenini denedi.
+
 ## Nişan artık otomatik, satın alma geri alma kaldırıldı (Codex + Claude, sahibinin isteği)
 
 - [x] Sahibinin isteği: "nişanı elle seçme kötü olmuş, undo da kötü".

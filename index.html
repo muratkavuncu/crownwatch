@@ -635,7 +635,8 @@ function scouts(n){
 class WaveManager{
  constructor(){this.num=0;this.rest=0;this.left=0;this.timer=0;this.endless=false;this.begin()}
  begin(){this.num++;this.elapsed=0;this.hurt=false;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num);
- // Both Start and the break timer reach here, as does the initial wave.
+ // Wave 1 is constructed before enlistment. start() saves it once the run is ready.
+ if(this.num>1)save(true);
  const bit=1<<25;
  if(this.num>1&&game.state==='playing'&&!(prefs.tips&bit)){
  const cheapest=Math.min(...Object.keys(C.upgrades).filter(k=>game.up.can(k)).map(k=>game.up.cost(k)).filter(Number.isFinite));
@@ -651,7 +652,7 @@ class WaveManager{
  skip(){
  const amount=this.callGold();
  if(!amount||game.state!=='playing'||game.offer.length)return 0;
- game.earn(amount);this.begin();sound.play('horn');save();
+ game.earn(amount);this.begin();sound.play('horn');
  return amount
  }
  tick(dt){
@@ -3334,7 +3335,7 @@ function validRun(d){
  if(!Number.isFinite(C.healthGrowth**(w.num-1)))return false;
  if(!Number.isSafeInteger(w.total)||w.total<1||!Number.isSafeInteger(w.left)||w.left<0||w.left>w.total||w.rest<0||d.gold<0)return false;
  if(d.offer?.length>C.choices||d.relics?.length>C.milestones.length)return false;
- return validOath(d.oath)&&(d.veteran===undefined||typeof d.veteran==="boolean")&&[d.offer,d.relics].every(list=>list===undefined||Array.isArray(list)&&list.every(k=>typeof k==='string'&&Object.hasOwn(C.relics,k)))&&validTimers(d)&&['playing','won'].includes(d.state)&&nums(d,'gold id time')&&nums(d.stats,'earned kills hit')&&
+ return validOath(d.oath)&&(d.veteran===undefined||typeof d.veteran==="boolean")&&[d.offer,d.relics].every(list=>list===undefined||Array.isArray(list)&&list.every(k=>typeof k==='string'&&Object.hasOwn(C.relics,k)))&&validTimers(d)&&d.state==='playing'&&nums(d,'gold id time')&&nums(d.stats,'earned kills hit')&&
  nums(d.tower,'hp')&&d.tower.hp>0&&nums(d.tower.weapon,'angle recoil cd')&&
  Number.isInteger(d.up.tier)&&!!C.tiers[d.up.tier]&&Object.keys(C.upgrades).every(k=>{
  let n=d.up.level[k];return Number.isInteger(n)&&n>=0&&n<=C.upgrades[k][4]})&&
@@ -3349,7 +3350,7 @@ function validTimers(d){return d.timers===undefined||Object.keys(C.skills).every
 if(!validRun(resume))resume=null;
 if(!Number.isSafeInteger(best)||best<0)best=0;
 if(!Number.isSafeInteger(veteranBest)||veteranBest<0)veteranBest=0;
-function save(){
+function save(checkpoint=false){
  if(erasing)return;
  if(courtDirty)storeCourt();
  if(!game||game.state==='menu')return;
@@ -3381,7 +3382,10 @@ function save(){
  courtDirty=true;storeCourt()
  }
  if(JSON.stringify(r)!==before||courtDirty)courtDirty=true,storeCourt();
- resume=game.state==='lost'?null:JSON.parse(JSON.stringify(game));
+ // Keep the detached wave-start copy throughout combat. Breaks save live choices
+ // and legacy runs use their saved position until the next wave begins.
+ if(game.state!=='playing')resume=null;
+ else if(checkpoint||game.wave.rest>0)resume=JSON.parse(JSON.stringify(game));
  try{localStorage.setItem(key+'veteran',veteranBest);localStorage.setItem(key+'best',best);localStorage.setItem(key,JSON.stringify(resume));localStorage.setItem(key+'mute',+muted)}catch{}
 }
 function start(data,veteran=false,hero=0,school=0){
@@ -3394,9 +3398,8 @@ function start(data,veteran=false,hero=0,school=0){
  }
  else enlist(hero,school);
  if(!Number.isFinite(game.strikeCd)||game.strikeCd<0||game.strikeCd>C.strike.cooldown)game.strikeCd=0;
- acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=prefs.speed;ui.reset();ui.tab=0;fx=[];sound.play(game.state==='won'?'victory':data?'click':'horn');save()
+ acc=0;shake=0;slowMo=false;shakeEnd=hitStopReady=0;goldShown=null;towerBounceAt=-1e9;flourishes=[];coins=[];paused=false;speed=prefs.speed;ui.reset();ui.tab=0;fx=[];sound.play(data?'click':'horn');save(true)
 }
-setInterval(save,3000);
 function background(){
  sound.hide();ui.down=null;
  if(game.state==='playing'){paused=true;ui.closePanels();save();ui.draw()}
@@ -3860,8 +3863,8 @@ class UI{
  :quests+(next===undefined?'':'   ·   '+goal(next)[2]+'  '+court.progress[next]+'/'+goal(next)[1]);
  if(!small)type(this.confirm?info:footer,x,y+h-20,compact?13:17,U.gold,bw)
  }else{
- type((resume.veteran?'Veteran':'Standard')+'   ◆   '+(resume.state==='won'?'Victory':'Wave '+resume.wave.num+(resume.wave.endless?'  ∞':' / 30')),x,y+(small?20:30),compact?17:21,U.gold,bw);
- this.button(l,y+(small?39:57),bw,r+5,'Continue',()=>start(resume),'cta',compact?19:26);
+ type((resume.veteran?'Veteran':'Standard')+'   ◆   '+(resume.wave.endless?'Endless  ∞':'Campaign  '+resume.wave.num+' / 30'),x,y+(small?20:30),compact?17:21,U.gold,bw);
+ this.button(l,y+(small?39:57),bw,r+5,'Continue · Wave '+resume.wave.num,()=>start(resume),'cta',compact?19:26);
  this.button(l,y+(small?95:67+r),bw,r,'New campaign',()=>this.confirm=true,'plain',compact?15:20);
  if(!small){
  let area=C.regions[province(resume.wave.num)][1],gear=C.tiers[resume.up.tier][0];
@@ -4837,7 +4840,7 @@ class UI{
  }
  primary(){
  if(paused)paused=false;
- else if(game.state==='won'){game.state='playing';game.wave.endless=true;game.wave.begin();sound.play('horn');save()}
+ else if(game.state==='won'){game.state='playing';game.wave.endless=true;game.wave.begin();sound.play('horn')}
  else start(null,game.veteran,game.oath?.hero,game.oath?.school)
  }
  home(){save();this.reset();game=new Game();game.state='menu';paused=false;fx=[];flourishes=[];coins=[]}
