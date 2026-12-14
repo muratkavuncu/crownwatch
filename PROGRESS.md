@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Records'ta tüm zamanların en hızlı dalgası (Claude)
+
+- [x] Royal court › Records ekranına 13. satır olarak "Fastest wave clear" eklendi (ör. "W3 · 0:05"). Tüm oyunlardaki en hızlı dalga temizleme süresini gösteriyor.
+- [x] Kayıt `court.fast = {w, t}` biçiminde tutuluyor; süre saniyenin onda biri cinsinden saklanıyor. Kayıt yüklenirken yalnızca geçerli pozitif tam sayılar kabul ediliyor.
+- [x] Yalnızca daha hızlı bir dalga rekoru değiştiriyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] İlk kaydetmede 1. dalga 22,6 saniye olarak kaydedildi.
+- [x] Daha yavaş bir dalga (99 sn) rekoru değiştirmedi.
+- [x] Daha hızlı bir dalga (3. dalga, 5,04 sn) rekoru "W3 · 0:05" olarak güncelledi.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında 13 satır sığdı. Konsolda hata yok.
+- [x] Not: 8799 portundaki yerel sunucu D:\Crownwatch'taki güncel dosyayı değil, eski bir kopyayı sunuyor. Bu yüzden sayfa yenilendikten sonra kaydın korunduğu bu turda denenemedi; kaydetme mantığı bellekte test edildi.
+
 ## Erken çağırma düğmesinde "Enter" etiketi (Claude)
 
 - [x] Geniş ekranlarda (W≥700) mola kartındaki "Start now" düğmesinin sağ üst köşesinde küçük, yarı saydam bir "Enter" etiketi var. Bu, yükseltme kartlarındaki tuş etiketleriyle aynı yaklaşım.

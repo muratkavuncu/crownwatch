@@ -209,7 +209,7 @@ let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
 // Build label for bug reports: the page's own last-modified date (the deploy date on GitHub Pages).
 const BUILD=(()=>{let d=new Date(document.lastModified);return isNaN(d)?'':'Build '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0},dmg:{},casts:{},runs:[]};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0},dmg:{},casts:{},fast:null,runs:[]};
 const castKeys=['rally','frost','strike'];
 let courtDirty=false;
 try{
@@ -228,6 +228,8 @@ try{
  // Lifetime damage by source: whole numbers for the known sources only.
  for(let k of ['arrows','fire','seals','moat','strike','relics']){let v=d?.dmg?.[k];if(Number.isSafeInteger(v)&&v>0)court.dmg[k]=v}
  for(let k of castKeys){let v=d?.casts?.[k];if(Number.isSafeInteger(v)&&v>0)court.casts[k]=v}
+ // Quickest wave clear across runs: wave number and time in tenths of a second.
+ if(Number.isSafeInteger(d?.fast?.w)&&d.fast.w>0&&Number.isSafeInteger(d.fast.t)&&d.fast.t>0)court.fast={w:d.fast.w,t:d.fast.t};
  // Recent campaigns: at most five, each a small record of safe integers.
  if(Array.isArray(d?.runs))court.runs=d.runs.filter(r=>r&&['id','v','s','w','won','r'].every(k=>Number.isSafeInteger(r[k]))&&r.s>=-1&&r.s<4&&r.w>=0).slice(-5);
 }catch{}
@@ -3357,6 +3359,7 @@ function save(){
  if(dmgAdded)courtDirty=true;
  let casts=st.casts||{},counted=game.castsCounted||(game.castsCounted={});
  for(let k of castKeys){let add=Math.floor(casts[k]-(counted[k]||0));if(add>0&&Number.isFinite(add)){court.casts[k]=(court.casts[k]||0)+add;counted[k]=(counted[k]||0)+add;courtDirty=true}}
+ if(st.fast){let t=Math.max(1,Math.round(st.fast[1]*10));if(!court.fast||t<court.fast.t){court.fast={w:st.fast[0],t};courtDirty=true}}
  // A finished campaign enters the recent list once; an Endless loss after a win updates the same entry.
  if(game.state==='won'||game.state==='lost'){
  if(!game.runId)game.runId=Math.max(Date.now(),...court.runs.map(x=>x.id+1));
@@ -4287,6 +4290,7 @@ class UI{
  rows.push(['Top damage'+(dm[0]?' · '+SOURCE_NAMES[dm[0][0]]:''),share(0)],['Second damage'+(dm[1]?' · '+SOURCE_NAMES[dm[1][0]]:''),share(1)]);
  let uses=castKeys.map(k=>[k,court.casts[k]||0]).sort((a,b)=>b[1]-a[1]),[fav,count]=uses[0],name=fav==='strike'?'Strike':C.skills[fav].name;
  rows.push(['Abilities used, all runs',uses.reduce((t,e)=>t+e[1],0)],['Favourite ability'+(count?' · '+name:''),count||'—']);
+ rows.push(['Fastest wave clear',court.fast?'W'+court.fast.w+' · '+clockText(court.fast.t/10):'—']);
  let cols=w<460?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-48)/per);
  rows.forEach(([name,val],i)=>{
  let c=Math.floor(i/per),x=20+c*(cw+12),y=top+(i%per)*rh;
