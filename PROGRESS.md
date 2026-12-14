@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Duraklatma menüsünde yeniden başlatma (Claude)
+
+- [x] Listeye üç yeni madde eklendi: duraklatma ekranında yeniden başlatma, kale canı azalınca kalp atışı sesi ve masaüstünde dalga sayacı.
+- [x] Duraklatma ekranında "Main menu" düğmesinin yanına "Restart" düğmesi eklendi. Oyunu aynı mod ve aynı mühürle baştan başlatıyor; kötü bir başlangıçtan sonra menülerde dolaşmaya gerek kalmıyor.
+- [x] Yanlışlıkla basılmasın diye iki dokunuşla çalışıyor. İlk dokunuş düğmeyi 3 saniyeliğine "Tap to restart" yapıyor, ikinci dokunuş oyunu baştan başlatıyor.
+- [x] Not: Servis çalışanı (sw.js) her zaman önce ağdan yükleme yapıyor. Bu yüzden "yeni sürüm var" bildirimine gerek görülmedi ve listeye eklenmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Veteran modda ve Frost mührüyle oynanan bir oyunda 2. dalgada Restart'a iki kez dokunuldu. Oyun 1. dalgadan yeniden başladı; mod ve mühür aynı kaldı, oyun duraklatılmamış durumdaydı.
+- [x] Tek dokunuşta oyun yeniden başlamadı, düğme yalnızca onay bekleme durumuna geçti.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında üç düğme sığdı. Konsolda hata yok.
+
 ## Gamepad desteği (Codex, Claude inceledi)
 
 - [x] Standart oyun kumandası destekleniyor. Kumanda her karede bir kez okunuyor. Bağlı kumanda yoksa yoklama duruyor ve yeniden bağlanınca başlıyor, böylece ek yük olmuyor.

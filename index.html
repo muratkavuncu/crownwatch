@@ -4598,8 +4598,12 @@ class UI{
  type(desc.replace('|',' '),x+14,y+h1*.2,13,U.text,w*.5-56)
  }}
  this.button(14,h-57,w*.48-14,46,paused?'Resume':win?'Endless mode':'Try again',()=>this.primary(),'cta',18);
- if(paused)this.button(w*.49+6,h-57,w*.51-20,46,'Main menu',()=>this.home(),'plain',16);
- else{let half=(w*.51-20)/2;
+ let half=(w*.51-20)/2;
+ // Restart the same mode and seal; the first tap arms it for 3 s so a stray tap cannot end the run.
+ if(paused){let armed=this.restartUntil>this.clock;
+ this.button(w*.49+6,h-57,half-4,46,'Main menu',()=>this.home(),'plain',16);
+ this.button(w*.49+6+half+4,h-57,half-4,46,armed?'Tap to restart':'Restart',armed?()=>{this.restartUntil=0;save();start(null,game.veteran,game.oath?.hero,game.oath?.school);paused=false}:()=>{this.restartUntil=performance.now()+3000;this.wake(this.restartUntil)},armed?'on':'plain',16)}
+ else{
  this.button(w*.49+6,h-57,half-4,46,'Main menu',()=>this.home(),'plain',16);
  this.button(w*.49+6+half+4,h-57,half-4,46,this.copiedUntil>this.clock?'Copied  ✓':'Copy result',()=>this.copyResult(),'plain',16)}
  }
