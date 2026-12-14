@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Endless rekorları kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Records ekranında "Best Endless wave" satırı var. Bu değer, oyunu kaydeden `save()` fonksiyonunda güncelleniyor. `save()` her dalga başında, her yetenek kullanımında ve oyun duraklatıldığında çağrılıyor. Bu yüzden pause menüsünden çıkılsa bile en iyi Endless dalgası kaybolmuyor. Standart rekor da aynı yerde güncelleniyor.
+- [x] Ulaşılan Endless kuralını (Iron Tide gibi) ayrıca göstermeye gerek yok, çünkü hangi kuralın geldiği dalga numarasından belli oluyor.
+- [x] Liste boşaldığı için yeni maddeler eklendi.
+
 ## Upgrades ekranı açıkken de dalga ipucu bekliyor (Claude)
 
 - [x] Hata: Telefonda Upgrades ekranı açıldığında oyun durmuyor ve ipucu şeridi savaş ekranıyla birlikte gizleniyordu. Ama ipucunun süresi işlemeye devam ediyordu. Geliştirme alırken ipucu süresi dolarsa, oyuncu ipucunu hiç görmüyordu.
