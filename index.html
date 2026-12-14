@@ -423,7 +423,8 @@ function frame(now){
  if(portrait||document.hidden){requestAnimationFrame(frame);return}
  if(!paused&&!ui.settings&&!ui.sheet&&!ui.help){let step=dt*(game.state==='playing'?playRate():1);clock+=step;acc+=step;
  while(acc>=C.dt){if(game.state==='playing'){game.tick(C.dt);game.played=(game.played||0)+C.dt}let live=0;for(let f of fx){f.tick(C.dt);if(f.life>0)fx[live++]=f}fx.length=live;shake*=.86;acc-=C.dt}}
- if(now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen){let t0=performance.now();ui.draw();notePerf(performance.now()-t0)}requestAnimationFrame(frame)
+ let padChanged=pad.poll&&pollPad(now);
+ if(padChanged||now<=ui.animateUntil||ui.clock<=ui.animateUntil||(ui.hall<0&&!ui.plan&&!ui.sheet&&!ui.help&&!ui.settings&&!paused&&!game.offer.length&&(game.state==='menu'||game.state==='playing'))||ui.which()!==ui.screen){let t0=performance.now();ui.draw();notePerf(performance.now()-t0)}requestAnimationFrame(frame)
 }
 // The line moves toward decreasing x. A shield covers units behind it, not
 // enemies already ahead of the shield. No enemy can wait indefinitely.
@@ -4818,6 +4819,7 @@ class UI{
  if(age<215&&!reduced()){
  ctx.save();ctx.globalAlpha=.62*(1-ease(age/215));box(0,0,W,H,U.deep);ctx.restore()
  }
+ if(pad.visible)drawFocus();
  canvas.style.cursor=this.hit()?'pointer':'default'
  }
  // Desktop shortcut sheet, opened with ? or H; any key or click closes it.
@@ -4825,6 +4827,7 @@ class UI{
  const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
  ['Z X C V B N , .','Buy upgrade card'],
  ['1 / 2 / 3','Game speed'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
+ if(!compact&&H>=502&&W>=560)rows.push(['Gamepad','LB/RB skills · Y strike · A select · B back']);
  let rh=compact?Math.min(26,(H-76)/rows.length):38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
  box(0,0,W,H,'#050b14b0');box(x,y,w,h,U.deep,10,U.gold,2);
  type('Keyboard',W/2,y+(compact?20:28),compact?17:24,U.gold,w-30);
@@ -4870,8 +4873,69 @@ function adjustVolume(e){
  if(v!==prefs[k]){prefs[k]=v;sound.sync()}
  return true
 }
-canvas.onpointermove=e=>{pointer(e);adjustVolume(e);if(ui.down||ui.hall>=0||ui.plan||ui.sheet||paused||ui.settings||ui.help||game.offer.length||game.state==='won'||game.state==='lost')ui.draw()};
+// Only poll while a standard controller is available. Probe once for an existing connection.
+const pad={poll:!!navigator.getGamepads,index:-1,held:0,dir:0,next:0,visible:false,screen:'',id:null};
+const PAD={A:1,B:2,X:4,Y:8,LB:16,RB:32,START:1<<9};
+window.addEventListener('gamepadconnected',()=>pad.poll=true);
+function focused(){
+ let screen=ui.keys?'keys':ui.screen;
+ if(pad.screen!==screen){pad.screen=screen;pad.id=null}
+ let b=ui.keys?ui.hit():ui.buttons.find(a=>a.id===pad.id)||ui.buttons[0];
+ pad.id=b?.id;return b
+}
+function drawFocus(){
+ let b=focused();if(!b)return;
+ ctx.save();ctx.shadowColor='#130b02';ctx.shadowBlur=5;
+ box(b.x+2,b.y+2,b.w-4,b.h-4,'transparent',8,U.gold,4);ctx.restore()
+}
+// Widen vertical moves for staggered rows. Equal distances keep registration order.
+function moveFocus(b,x,y){
+ if(!b||ui.keys)return;
+ let best=Infinity;
+ for(let a of ui.buttons){
+ let dx=a.x-b.x+(a.w-b.w)/2,dy=a.y-b.y+(a.h-b.h)/2,d=dx*dx+dy*dy;
+ if(d&&d<best&&(dx*x+dy*y)*(x?1:1.4)>=Math.abs(dx*y-dy*x)){best=d;pad.id=a.id}
+ }
+}
+function pollPad(now){
+ let pads;
+ try{pads=navigator.getGamepads()}catch{pads=[]}
+ let p;
+ for(let a of pads)if(a&&a.connected!==false&&a.mapping==='standard'){p=a;break}
+ if(!p){let dirty=pad.visible;pad.poll=pad.visible=false;pad.index=-1;return dirty}
+ if(pad.index!==p.index){pad.index=p.index;pad.held=pad.dir=0;pad.id=null}
+ let held=0;
+ for(let i=0;i<16;i++)if(p.buttons[i]?.pressed)held|=1<<i;
+ let press=held&~pad.held&(63|PAD.START);pad.held=held;
+ let x=((held>>15)&1)-((held>>14)&1),y=((held>>13)&1)-((held>>12)&1);
+ if(!x&&!y){
+ let [u,v]=p.axes;
+ if(Math.max(Math.abs(u),Math.abs(v))>.5){if(Math.abs(u)>Math.abs(v))x=Math.sign(u);else y=Math.sign(v)}
+ }
+ let dir=x+3*y,move=dir&&(dir!==pad.dir||now>=pad.next);
+ if(move)pad.next=now+(dir===pad.dir?120:250);
+ pad.dir=dir;
+ if((!move&&!press)||ui.which()!==ui.screen||ui.down)return false;
+ if(press)sound.init();
+ pad.visible=true;let b=focused(),battle=ui.screen==='battle'&&!ui.keys;
+ if(press&PAD.B){if(ui.keys)ui.keys=false;else goBack()}
+ else if(press&PAD.START){if(battle||!ui.keys&&ui.screen==='pause')paused=!paused}
+ else if(press&PAD.A){
+ if(b){mx=b.x+b.w/2;my=b.y+b.h/2;sound.play(b.id==='aim'?'aim':'click');b.fn();mx=my=-1}
+ }else{
+ if(move)moveFocus(b,x,y);
+ if(battle){
+ if(press&PAD.LB)game.cast('rally');
+ if(press&PAD.RB)game.cast('frost');
+ if(press&PAD.Y)strikeNearest();
+ if(press&PAD.X){sound.play('aim');ui.control.aim()}
+ }
+ }
+ return true
+}
+canvas.onpointermove=e=>{let hide=pad.visible;pad.visible=false;pointer(e);adjustVolume(e);if(hide||ui.down||ui.hall>=0||ui.plan||ui.sheet||paused||ui.settings||ui.help||game.offer.length||game.state==='won'||game.state==='lost')ui.draw()};
 canvas.onpointerdown=e=>{
+ pad.visible=false;
  if(e.isPrimary===false||e.button!==0)return;
  e.preventDefault();sound.init();pointer(e);
  const b=ui.hit();ui.down=b?{...b,screen:ui.screen,pointer:e.pointerId,at:performance.now()}:null;
@@ -4891,16 +4955,25 @@ canvas.onpointerup=e=>{
 };
 canvas.onpointercancel=()=>{if(ui.down?.id.startsWith('volume-'))storePrefs();ui.down=null;mx=my=-1;ui.draw()};
 canvas.onpointerleave=()=>{mx=my=-1;ui.wake(performance.now()+20)};
+function goBack(){
+ if(ui.hall>=0)ui.hall=-1;
+ else if(ui.plan){if(ui.sealing)ui.sealing=false;else ui.plan=false}
+ else if(ui.settings)ui.settings=false;
+ else if(ui.sheet||ui.help)ui.closePanels();
+ else if(game.state==='playing'&&!portrait)paused=!paused
+}
+function strikeNearest(){
+ let f=game.enemies.filter(u=>u.hp>0&&u.x<1400).sort((a,b)=>a.x-b.x)[0];
+ let note=f?strike(f.x,f.y-30*f.z):game.wave.rest?'Strike waits for the next wave':'No foe in sight';
+ if(note)ui.message(note,true);else if(!(prefs.tips&(1<<24))){prefs.tips|=1<<24;storePrefs()}
+}
 window.onkeydown=e=>{
  if(!e.repeat)sound.init();
  if(ui.keys){ui.keys=false;ui.draw();e.preventDefault();return}
  if((e.key==='?'||e.code==='KeyH')&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.keys=true;if(game.state==='playing')paused=true;ui.draw();return}
  if(e.code==='KeyS'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.slow();ui.draw();return}
  if(e.code==='KeyF'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){
- // Keyboard strike: aim at the foe nearest the gate, same rules as tapping.
- let f=game.enemies.filter(u=>u.hp>0&&u.x<1400).sort((a,b)=>a.x-b.x)[0];
- let note=f?strike(f.x,f.y-30*f.z):game.wave.rest?'Strike waits for the next wave':'No foe in sight';
- if(note)ui.message(note,true);else if(!(prefs.tips&(1<<24))){prefs.tips|=1<<24;storePrefs()}
+ strikeNearest();
  ui.draw();return}
  if(/^(Digit|Numpad)[123]$/.test(e.code)&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&ui.hall<0&&!ui.settings){ui.control.speed[+e.code.slice(-1)-1]();ui.draw();return}
  // Bottom-row keys buy the visible upgrade cards of the current tab, in screen order.
@@ -4914,9 +4987,7 @@ window.onkeydown=e=>{
  }
  if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
- if(ui.hall>=0){if(e.code==='Escape'){ui.hall=-1;ui.draw()}return}
- if(ui.plan&&e.code==='Escape'){if(ui.sealing)ui.sealing=false;else ui.plan=false;ui.draw();return}
- if(ui.settings){if(e.code==='Escape'){ui.settings=false;ui.draw()}return}
+ if(ui.hall>=0||ui.plan&&e.code==='Escape'||ui.settings){if(e.code==='Escape'){goBack();ui.draw()}return}
  if(!e.repeat)for(let k of skills)if(e.code==='Key'+C.skills[k].key)game.cast(k);
  if((e.code==='Space'||e.code==='Escape')&&!e.repeat&&game.state==='playing'){
  if(ui.sheet||ui.help)ui.closePanels();else if(!portrait)paused=!paused;

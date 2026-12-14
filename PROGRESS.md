@@ -1,5 +1,31 @@
 # Crownwatch
 
+## Gamepad desteği (Codex, Claude inceledi)
+
+- [x] Standart oyun kumandası destekleniyor. Kumanda her karede bir kez okunuyor. Bağlı kumanda yoksa yoklama duruyor ve yeniden bağlanınca başlıyor, böylece ek yük olmuyor.
+- [x] Yön tuşları ve sol çubuk ekrandaki düğmeler arasında altın renkli bir odak çerçevesini gezdiriyor. Basılı tutunca önce 250 ms, sonra 120 ms aralıkla tekrar ediyor. Fare oynatılınca çerçeve gizleniyor.
+- [x] Tuşlar:
+  - A: seçili düğmeye basar.
+  - B: geri gider; açık panel yoksa oyunu duraklatır.
+  - LB: Rally.
+  - RB: Frost Bell.
+  - Y: Strike.
+  - X: Aim'i değiştirir.
+  - Start: oyunu duraklatır ya da devam ettirir.
+- [x] Escape ile geri dönme mantığı `goBack()` fonksiyonuna, klavyedeki Strike mantığı da `strikeNearest()` fonksiyonuna taşındı. Böylece klavye ve kumanda aynı kodu kullanıyor; klavyenin davranışı değişmedi.
+- [x] Klavye yardım listesine bir Gamepad satırı eklendi. Bu satır yalnızca büyük ekranlarda görünüyor.
+- [x] Codex, Claude'un 5 saatlik kotası dolmak üzereyken çalıştı. Claude kota sıfırlandıktan sonra kodu inceleyip test etti.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sahte bir kumandayla denendi:
+  - Aşağı tuşu odağı Strike'a, sağ tuşu Aim'e taşıdı.
+  - LB ve RB yetenekleri kullandı.
+  - Start ve B oyunu duraklatıp devam ettirdi.
+- [x] Not: Tarayıcı paneli gizliyken ekran yenileme döngüsü çalışmadığı için test `pollPad()` doğrudan çağrılarak yapıldı.
+- [x] 844×390 ve 1440×900 boyutlarında odak çerçevesi ve yardım satırı doğru göründü. Konsolda hata yok.
+- [x] Gerçek bir kumandayla henüz denenmedi.
+
 ## Boss can çubuğunda yarı-can çentiği (Codex, Claude inceledi)
 
 - [x] Boss can çubuğunun tam ortasına açık renkli ince bir çentik ve küçük bir üçgen eklendi. Bütün bosslar canları yarıya inince davranış değiştiriyor; çentik o noktayı gösteriyor. Eskiden ortada yalnızca süs amaçlı bir taş vardı.
