@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Veteran denemesi: 1–10. dalgalar, 568×320 (Claude)
+
+- [x] Kod değişikliği yok. Veteran modunda, her molada en ucuz geliştirmeyi ve parası yettiğinde kademeyi alan, kalabalıkta yetenekleri kullanan bir oyuncu oynatıldı. 1–9. dalgalar hasarsız geçti, kademe 3 dokuzuncu dalgada alındı.
+- [x] 10. dalgadaki boss zamanında fark ediliyor:
+  - 9. dalga sonrası mola kartı "Next in 12s · Ogre Warlord" diyerek bir sonraki dalganın boss dalgası olduğunu baştan söylüyor.
+  - Boss gelince ekrana "Ogre Warlord · Charge at half HP" afişi çıkıyor.
+  - Savaş boyunca üstte boss'un can çubuğu, yarı can işareti ve "Charge in 2.5s" geri sayımı görünüyor.
+  - Kale en düşük 570/940 cana inip dalgayı geçti.
+- [x] Kaybedince çıkan ipucu kaybın gerçek sebebini gösteriyor. Hiç geliştirme almayan bir oyuncu 5. dalgada şövalyelere yenilince "Upgrade damage to break through knight armor" çıktı. Ogre ve Dark King için ayrı ipuçları var (Frost Bell'i saldırıya sakla, Rally'yi muhafızlara kullan).
+- [x] Küçük gözlem: Boss afişi açıkken uçuşan altın ve hasar sayıları afişin üstünden geçiyor. Afiş yine okunuyor, o yüzden ayrı bir madde açılmadı.
+
 ## Endless boss canları incelendi, değişiklik gerekmedi (Claude)
 
 - [x] Önceki turda eklenen maddenin varsayımı ölçümle doğrulanmadı. Endless boss'ları dalgalara göre öteki düşmanlardan daha yavaş güçleniyor (geç dalga büyümesi onlara uygulanmıyor). Bir dalgadaki toplam düşman canının da küçük bir kısmını oluşturuyorlar: 40. dalgada 3,7 milyonun 0,5 milyonu, 50. dalgada 32 milyonun 2,7 milyonu. 41–49 ve 51–53. dalgalarda boss hiç yok.
