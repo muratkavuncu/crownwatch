@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Günlük görev yenilenmesi (Claude)
+
+- [x] Listeye üç yeni madde eklendi: günlük görev kontrolü, ilk kez oynayan biri gibi deneme, Copy result'a en uzun Flawless serisi.
+- [x] Kod değişikliği yok; yalnızca kontrol. Günlük görevler bilgisayarın yerel takvimine göre yenileniyor, "son oynamadan 24 saat geçti mi" hesabına göre değil.
+- [x] Yenileme üç yerde tetikleniyor: oyun açılırken, her görev ilerlemesi sayılmadan önce ve oyun açıkken 30 saniyede bir. Görevler (Quests) sekmesi açıksa ekran da yeniden çiziliyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Aynı gün içinde yenileme bir şey değiştirmedi; ilerleme [2,1,3] olarak kaldı.
+- [x] Ertesi gün taklit edildi. Gün bir arttı, ilerleme [0,0,0] oldu ve görevler değişti (wave/skill/tier → kill/buy/tier). Taçlar (7) ve onurlar (5) korundu. Konsolda hata yok.
+- [x] Not: Kayıtlı dosyadan açılış yolu tarayıcıda denenmedi, çünkü `data:` sayfasında localStorage çalışmıyor. Kod okunarak kontrol edildi: yükleme `day` değerini okuyor, ardından `refreshDay()` çalışıyor.
+
 ## Flawless zili (Claude)
 
 - [x] Kale hasar almadan temizlenen dalgada, dalga sonu kornasından yaklaşık 0,4 saniye sonra üç notalı, yükselen, yumuşak bir zil çalıyor.
