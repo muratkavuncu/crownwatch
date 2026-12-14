@@ -1,5 +1,20 @@
 # Crownwatch
 
+## İlk kez oynayan biri gibi deneme, 568×320 (Claude)
+
+- [x] Kodda değişiklik yok. Oyun yeni bir sekmede sıfırdan açıldı (`data:` sayfasında kayıt tutulmadığı için her açılış yeni oyuncu gibi). Ana menü → Start Campaign → Upgrades → Damage satın alma → 1. dalga → Start now → 2. ve 3. dalga oynandı. Hepsi dokunmayla yapıldı.
+- [x] İyi çalışanlar:
+  - Menü sade.
+  - İlk ipucu ("Your tower fires automatically. Open Upgrades…") açık ve anlaşılır.
+  - Upgrades düğmesi parlayarak dikkat çekiyor.
+  - Satın alma ve "Start now" ilk dokunuşta çalıştı.
+  - "Gold left unspent" ipucu doğru zamanda çıktı.
+- [x] Takılınan üç nokta yapılacaklar listesine yeni madde olarak eklendi:
+  - Hasar kartında iki ondalık basamak görünüyor ("22.32 → 26.64"). Yeni oyuncu için okuması zor.
+  - "Gold left unspent" ipucu kutusu, sol alttaki atış nişangâhının üstüne biniyor.
+  - Hasarsız geçilen dalganın kartında aynı bilgi iki kez yazıyor: başlıkta "Flawless", özet satırında "No damage taken". Ayrıca ödül ve kazanılan altın ("+28g" / "+88g") etiketsiz yan yana duruyor, karıştırılabilir.
+- [x] Konsolda hata yok.
+
 ## Günlük görev yenilenmesi (Claude)
 
 - [x] Listeye üç yeni madde eklendi: günlük görev kontrolü, ilk kez oynayan biri gibi deneme, Copy result'a en uzun Flawless serisi.
