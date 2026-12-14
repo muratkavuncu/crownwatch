@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Kraliyet sarayı sekmeleri büyük yazıyla kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] 568×320'de büyük yazı açıkken sarayın dört sekmesi kontrol edildi; hiçbirinde taşan ya da kesilen yazı yok:
+  - **Talents:** dokuz yetenek kartı ve alttaki açıklama satırı sığıyor.
+  - **Map:** bölge düğmeleri sığıyor. En uzun bölge açıklaması Greenmarch'ınki (74 karakter); ekranın neredeyse tamamını kaplıyor ama sığıyor.
+  - **Quests:** en uzun görev adı ("Advance 2 weapon tiers") ilerleme sayısıyla çakışmıyor.
+  - **Regalia:** dokuz ödül kartı ve alttaki başarı sayacı sığıyor.
+- [x] Records sekmesi 92. turda kontrol edilmişti. Böylece büyük yazı kontrolleri tamamlandı.
+- [x] Liste boşaldığı için üç yeni madde eklendi.
+
 ## Duraklatma ekranı büyük yazıyla kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] 568×320'de büyük yazı açıkken duraklatma ekranı sığıyor. İstatistik satırları, silah kartı ve alttaki üç düğme çakışmıyor.
