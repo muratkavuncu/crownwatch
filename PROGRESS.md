@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Kalıntı klavyeyle seçilebiliyor (Claude)
+
+- [x] Kalıntı seçim ekranında 1, 2 ve 3 tuşları o sıradaki kartı seçiyor, Enter seçili kalıntıyı alıyor. Bu ekranda sayı tuşları artık oyun hızını değiştirmiyor. Başka her yerde hız tuşları eskisi gibi çalışıyor.
+- [x] Klavye yardım listesindeki satır "1 / 2 / 3 · Game speed · pick a relic" olarak güncellendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 844×390: kalıntı ekranında 3'e basınca Lion Shield seçildi ve hız 1× kaldı (önceden 3× oluyordu). Ardından 1 ile Split Fletching seçildi, Enter ile alındı ve savaş ekranına dönüldü. Seçimden sonra 2 tuşu hızı normal şekilde 2× yaptı.
+- [x] Yardım listesi 568×320 ve 1440×900'de sığıyor. Konsolda hata yok.
+
 ## Üçüncü deneme oyunu: 11–20. dalgalar, 1440×900 (Claude)
 
 - [x] Kod değişikliği yok. Kademe alan ve yetenekleri kullanan bir oyuncu, fare ve klavyeyle 20. dalgaya kadar oynatıldı. 10. ve 15. dalga sonrasındaki kalıntı seçimleri ekranda incelendi.

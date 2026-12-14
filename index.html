@@ -4886,7 +4886,7 @@ class UI{
  keyHelp(){
  const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
  ['Z X C V B N , .','Buy upgrade card'],['Tab','Next upgrade tab'],['Backspace','Undo the last upgrade (3 s)'],['Enter','Call the next wave early · play again'],
- ['1 / 2 / 3','Game speed'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
+ ['1 / 2 / 3','Game speed · pick a relic'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
  if(!compact&&H>=502&&W>=560)rows.push(['Gamepad','LB/RB skills · LT/RT tabs · Y strike · A select · B back']);
  let rh=compact?Math.min(26,(H-76)/rows.length):38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
  box(0,0,W,H,'#050b14b0');box(x,y,w,h,U.deep,10,U.gold,2);
@@ -5040,6 +5040,12 @@ window.onkeydown=e=>{
  if(e.code==='KeyF'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){
  strikeNearest();
  ui.draw();return}
+ // Relic draft: 1/2/3 select a card and Enter takes it. Speed keys are held back here.
+ if(game.offer.length&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&ui.which()==='draft'){
+ let m=/^(Digit|Numpad)([123])$/.exec(e.code);
+ if(m){let k=game.offer[+m[2]-1];if(k){ui.chosen=k;sound.play('click');ui.draw()}e.preventDefault();return}
+ if((e.code==='Enter'||e.code==='NumpadEnter')&&ui.chosen&&game.offer.includes(ui.chosen)){e.preventDefault();game.choose(ui.chosen);ui.chosen=null;ui.draw();return}
+ }
  if(/^(Digit|Numpad)[123]$/.test(e.code)&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&ui.hall<0&&!ui.settings){ui.control.speed[+e.code.slice(-1)-1]();ui.draw();return}
  // Bottom-row keys buy the visible upgrade cards of the current tab, in screen order.
  // Backspace takes back the last upgrade inside its 3 s undo window, like tapping the card again.
