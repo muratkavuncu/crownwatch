@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Kayıtlı oyuna devam etme kontrolü (Claude)
+
+- [x] Kod değişikliği yok. Oyun yerel bir sunucuda (127.0.0.1:8811) açıldı ve üç farklı anda sayfa yenilenip "Continue" ile devam edildi:
+  - Dalga ortası (7. dalga, ekranda 5 düşman): dalga, altın, can, kalıntı, mühür, bütün geliştirme seviyeleri, kademe, puanlar ve hasarsız seri birebir geri geldi. Dalga kaldığı yerden sürdü ve temizlendi.
+  - Dalga arası (7. dalga sonrası): mola süresi dahil her şey aynı geldi. Sonraki dalga normal başladı, hasarsız seri 7'den 8'e çıktı.
+  - Kalıntı seçimi açıkken (5. dalga): aynı üç kart, kalıntı seçim ekranında geri geldi.
+- [x] Kaybedilen bir oyunda devam kaydı tutulmadığı da görüldü; bu beklenen davranış.
+- [x] Konsoldaki "fetching the script" hatası, tarayıcı panelinin çevrimdışı yardımcı dosyayı (`sw.js`) yüklememesinden. Sunucuya bu dosya için istek hiç gelmedi, oyun da hatayı yakalıyor. Titreşim uyarıları testin kendisinden.
+- [x] Ekranda bir şey değişmediği için üç boyutta kontrol gerekmedi.
+
 ## Büyük yazı ayarında sonuç ekranı düzeltildi (Claude)
 
 - [x] Büyük yazı açıkken 568×320'de mağaza, dalga arası kartı, sonuç ekranı ve Rekorlar kontrol edildi. Mağaza, dalga arası kartı ve Rekorlar sığıyordu.
