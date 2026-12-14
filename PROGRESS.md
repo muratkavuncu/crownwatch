@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Gamepad ile kalıntı seçimi düzeltildi (Claude)
+
+- [x] Kalıntı ekranında gamepad'in yön tuşları kartlar arasında geziyor ve A seçiyor. Ancak sağdaki kart seçiliyken aşağı basınca odak alttaki "Take" düğmesine inmiyordu, yani o kalıntı alınamıyordu. Sebep: Take düğmesi ortada ve geniş, sağ karttan bakınca "aşağı" yönünün kabul açısının dışında kalıyor.
+- [x] Düzeltme: Basılan yönün açısı içinde hiçbir düğme yoksa odak, o yönde kalan en yakın düğmeye gidiyor. Açı içinde düğme varsa davranış eskisiyle aynı.
+- [x] Yardım ekranındaki gamepad satırı zaten "A select" diyor, değiştirilmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sahte bir gamepad ile 568×320, 844×390 ve 1440×900'de denendi. Her boyutta üç kartın her biri sağ yön, A, aşağı yön ve A ile alındı. Take düğmesinden yukarı basınca odak ortadaki karta dönüyor. Konsolda hata yok.
+
 ## Endless rekor bildirimi kontrol edildi (Claude)
 
 - [x] Kod değişikliği yok. Kampanyadaki "New best wave!" bildirimi Endless'ta da çalışıyor. Bildirim, oyun başında kaydedilen en iyi dalgayla karşılaştırma yapıyor ve `save()` bu değeri Endless dalgalarında da güncelliyor. Bu yüzden önceki Endless rekoru 42 olan bir oyuncu 43. dalgaya geldiğinde bildirim bir kez çıkıyor (sesi ve titreşimiyle).
