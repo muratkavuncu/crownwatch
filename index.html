@@ -404,6 +404,7 @@ class Game{
  if(this.offer.length)return;
  for(let k in C.skills)this.timers[k]=Math.max(0,this.timers[k]-dt*skillRate());
  this.time+=dt;this.wave.tick(dt);if(this.state!=='playing')return;
+ if(!this.wave.rest)this.wave.elapsed=(this.wave.elapsed||0)+dt;
  this.tower.tick(dt);
  if(this.oath&&this.wave.num>=C.tactics.first&&this.enemies.length)orders();
  for(let e of this.enemies){let view=look(e);view.prevX=e.x;view.prevY=e.y;e.tick(dt);if(this.tower.hp<=0){this.tower.hp=0;this.state='lost';sound.play('defeat');save();return}}
@@ -619,7 +620,7 @@ function scouts(n){
 }
 class WaveManager{
  constructor(){this.num=0;this.rest=0;this.left=0;this.timer=0;this.endless=false;this.begin()}
- begin(){this.num++;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num);
+ begin(){this.num++;this.elapsed=0;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num);
  // Both Start and the break timer reach here, as does the initial wave.
  const bit=1<<25;
  if(this.num>1&&game.state==='playing'&&!(prefs.tips&bit)){
@@ -3886,6 +3887,8 @@ class UI{
  type('Wave '+ww.num+(ww.endless?' ∞':' / 30'),x,bar*.34,17*s,U.text,wave-(left>430?40*s:8), 'center',true);
  let p=ww.rest?1:(ww.total-ww.left)/ww.total;
  box(x-wave*.31,bar*.67,wave*.62,5,'#020d17',3);box(x-wave*.31,bar*.67,wave*.62*p,5,U.gold,3);
+ // Desktop: time spent on the current wave, beside its progress bar.
+ if(!mobile&&W>=700&&!ww.rest)type(clockText(ww.elapsed),x+wave*.31+6*s,bar*.67+3,11*s,U.text,wave*.19-8*s,'left');
  this.vitality(wave+4,bar*.5-17*s-2,left*.42,34*s,left*.74+10,left*.26-10);
  if(!mobile)this.button(right-97,y,86,m,'Info',this.control.info,this.info?'on':'plain',19);
  // One button cycles 1× → 2× → 3×. Sound lives in the pause menu.

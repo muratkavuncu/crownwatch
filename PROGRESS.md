@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Masaüstünde dalga süresi (Claude)
+
+- [x] Masaüstünde, üst çubuktaki dalga ilerleme çizgisinin sağında, o dalganın ne kadar sürdüğünü gösteren küçük bir sayaç var (ör. "0:42"). Özellikle Endless modunda dalgayı ne kadar hızlı temizlediğini görmek isteyenler için eklendi.
+- [x] Sayaç oyun zamanıyla sayıyor: duraklatınca duruyor, hızlandırınca hızlanıyor. Her dalganın başında sıfırlanıyor; dalgalar arasındaki molada görünmüyor.
+- [x] Telefon düzeninde ekran dar olduğu için sayaç gösterilmiyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1440×900'de 2. dalga sürerken, 7 saniyelik oyun zamanından sonra sayaç "0:07" gösterdi.
+- [x] 844×390 ve 568×320'de sayaç görünmedi.
+- [x] Konsolda hata yok.
+
 ## Kale zayıflayınca kalp atışı sesi (Claude)
 
 - [x] Kalenin canı %30'un altına düştüğünde, ekrandaki kırmızı uyarıya ek olarak yumuşak, iki vuruşlu bir kalp atışı sesi çalıyor. Ses 0,9 saniyede bir tekrarlanıyor; can %15'in altına inince aralık 0,6 saniyeye düşüyor.
