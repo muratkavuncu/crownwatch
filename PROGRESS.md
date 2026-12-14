@@ -1,5 +1,25 @@
 # Crownwatch
 
+## Denge kontrolü: bot simülasyonu (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Denge kontrolü.
+  - Kare süresi ölçümü.
+  - Flawless için kısa bir ses.
+- [x] Kod değişikliği yok; yalnızca ölçüm.
+- [x] Güncel sürüm, otomatik oynayan bot ile her zamanki tohum değerleriyle oynatıldı (`botRunSmart`, tohumlar i×7919, mühür i%4).
+
+### Sonuç · 14 Aralık 2026
+
+| Mod | Kazanılan | Kaybedilen | Kaybın olduğu dalga |
+|---|---|---|---|
+| Standard | 10/10 | 0 | — |
+| Veteran | 9/10 | 1 | 10 (boss dalgası) |
+
+- [x] Sonuç, 13 Aralık'taki ölçümle (Standard 10/0, Veteran 9 galibiyet) birebir aynı. Bu oturumdaki değişiklikler oyun dengesini değiştirmemiş.
+- [x] Kayıpların toplandığı yeni bir dalga yok, bu yüzden listeye yeni madde eklenmedi. 10. dalgadaki boss zaten bilinen zorluk noktası.
+- [x] 20 oyun yaklaşık 8 saniyede bitti. Konsolda hata yok.
+
 ## Son oyunlar listesinde Flawless sayısı (Codex, Claude inceledi)
 
 - [x] Biten her oyunun kaydına o oyundaki Flawless dalga sayısı (`f`) ekleniyor. Listenin en fazla beş oyun tutma sınırı değişmedi.
