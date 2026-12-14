@@ -1,5 +1,14 @@
 # Crownwatch
 
+## Endless 31–40. dalgalar kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Endless'ta her beşinci dalganın özel bir kuralı var. Kural, dalga başlamadan önceki mola kartında adı ve etkisiyle yazıyor. Örneğin 844×390'da 34. dalgadan sonra kartta "Next in 10s · Iron Tide · Foes have +50% health" çıktı. Diğer kurallar:
+  - Wolf Moon: kurt binicileri iki katına çıkıyor.
+  - Quickstep: düşmanlar %30 daha hızlı yürüyor.
+  - Gilded Host: düşmanlar iki kat altın taşıyor.
+- [x] Kalenin canının birden değil, dalgalar boyunca yavaş yavaş azaldığı 94. turdaki Endless ölçümüyle doğrulanmıştı: 10 koşunun 9'unda kale, düşmeden önceki birkaç dalgada da can kaybediyor.
+- [x] Liste boşaldığı için, büyük yazıyla henüz denenmemiş ekranlar için üç madde eklendi.
+
 ## Günlük görevlerin yapılabilirliği kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Görev havuzunda altı görev var: 45 düşman, 5 dalga, 4 yetenek, 10 geliştirme, 2 silah kademesi, 2 kaptan. Her gün üç görev seçiliyor. Görevlerdeki ilerleme gün boyunca oyunlar arasında korunuyor, her oyunda sıfırlanmıyor.
