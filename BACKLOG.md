@@ -144,7 +144,7 @@ Work loop rules:
 - [x] (6752f7b) Endless and boss text at 568×320: the text sweep did not cover the Endless break card (modifier names and effects) or the boss health bar and charge text. Run the same width check on them with normal and large text.
 - [x] (bf905ba) Results screen after a win: run the width check on the victory screen and the Endless "carry relics" line at 568×320 with large text.
 - [x] (11a1e38) Text width on the guide and help screens: the sweeps so far skipped the foe guide (book button), the help pages and the seal and plan screens. Run the width check there at 568×320 with normal and large text.
-- [ ] Confirm dialogs and quest toasts: run the width check on the erase-data and quit confirmations and on the daily quest complete notice at 568×320 with large text.
+- [x] (c5d0c04, all fit) Confirm dialogs and quest toasts: run the width check on the erase-data and quit confirmations and on the daily quest complete notice at 568×320 with large text.
 - [ ] Narrow-screen wording review: several labels now switch to short forms on phones ("★ Record", "Assault · Iron elite", pause header). Play a few waves at 568×320 and check that each short form still reads clearly, with no meaning lost.
 
 ## Parked
