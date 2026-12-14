@@ -99,7 +99,7 @@ Work loop rules:
 - [x] (fad060a) Keyboard relic draft: on the relic screen, keys 1–3 currently change game speed (pressing 3 silently set 3×) and there is no way to pick a relic without the mouse. During a draft, make 1/2/3 select that card and Enter take the selected one; speed keys stay as they are elsewhere. Add the keys to the help overlay.
 - [x] (df4b9b1) Third playtest, waves 11–20 at 1440×900 with mouse and keyboard only: note anything unclear about tiers 3–4, fire arrows, and the second relic draft, and file findings.
 - [x] (f3fd964) Large text setting: turn on the large-text option and check the shop, break card, result screen, and Records at 568×320 for clipped or overlapping text.
-- [ ] Resume a saved run: on a local server, reload mid-wave and mid-break; confirm wave, gold, HP, relics, seal, upgrades, and the flawless streak come back as they were.
+- [x] (2bccad7) Resume a saved run: on a local server, reload mid-wave and mid-break; confirm wave, gold, HP, relics, seal, upgrades, and the flawless streak come back as they were.
 - [ ] Endless boss and wave-31 step: the Endless hit cap also applies to bosses (wave 40 ogre hits for 110) and drops a ram's hit from 600 at wave 30 to 165 at wave 31. Consider exempting bosses from the cap or easing the cap in over waves 31–35; check with the Endless sim that the gradual ending stays.
 
 ## Parked
