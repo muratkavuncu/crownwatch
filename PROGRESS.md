@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Dalga arası kartında tekrar yok (Claude)
+
+- [x] Kale hasar almadan biten dalganın kartında başlık zaten "Flawless" diyor. Bu yüzden alt satırdaki "No damage taken" yazısı kaldırıldı.
+- [x] Dalgada kazanılan altın artık etiketli: "+88g" yerine "88g earned". Böylece başlıktaki temizleme ödülüyle ("+28g") karışmıyor.
+- [x] Hasar alınan dalgada satırın sonunda yine "−30 HP" görünüyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320, hasarsız dalga: "6 foes defeated · 88g earned", başlıkta "Flawless". Satır sığıyor.
+- [x] 844×390, hasar alınan dalga: "8 foes defeated · 125g earned · −30 HP".
+- [x] 1440×900: kart sorunsuz göründü. Özet satırı birkaç saniye sonra kendiliğinden düşman önizlemesine geçtiği için bu boyutta özet yerine önizleme görüldü. Özet satırının kodu her boyutta aynı. Konsolda hata yok.
+
 ## İpucu kutusu nişangâhın üstüne binmiyor (Claude)
 
 - [x] Küçük ekranlarda kısa ipucu kutusu (ör. "Gold left unspent…") artık sol alttaki atış nişangâhının sağından başlıyor. Ekran yeterince genişse kutu yine ortada duruyor; sağ kenardan 10 piksel içeride kalıyor.

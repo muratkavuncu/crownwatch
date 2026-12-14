@@ -4012,7 +4012,7 @@ class UI{
  // The bottom row recaps the cleared wave for a few seconds, then hands over to the next roster.
  let q=this.recap,showRecap=q&&this.clock-this.eventAt<4600;
  emblem(showRecap?'check':'book',x+20*s,y+75*s,.52*s);
- if(showRecap)type(q.kills+(q.kills===1?' foe':' foes')+' defeated   ·   +'+q.gold+'g   ·   '+(q.taken?'−'+q.taken+' HP':'No damage taken'),x+width/2+9*s,y+75*s,14*s,q.taken?U.text:'#9fe0a0',width-46*s);
+ if(showRecap)type(q.kills+(q.kills===1?' foe':' foes')+' defeated   ·   '+q.gold+'g earned'+(q.taken?'   ·   −'+q.taken+' HP':''),x+width/2+9*s,y+75*s,14*s,q.taken?U.text:'#9fe0a0',width-46*s);
  else{
  // Next wave at a glance: a small figure and a count per foe type, falling back to text if it will not fit.
  if(!figures)type(r.list,x+width/2+9*s,y+75*s,14*s,U.soft,room);
