@@ -132,7 +132,7 @@ Work loop rules:
 - [x] (3553d85) Shop sheet open during a hint: on phones the Upgrades sheet covers the battle. Check whether the hint ribbon is hidden behind the sheet while its timer keeps running, like the pause case, and hold it the same way if so.
 - [x] (662acfb, already saved and shown) Records screen for Endless: check that the best Endless wave and the Endless modifier reached are shown in Records, and that a new best is saved when the run ends by quitting from the pause menu.
 - [x] (3132c06, shop shows notices; others too short to matter) Other real-time UI timers behind overlays: the hint fix showed ui.clock is real time. Check the other one-shot messages that use ui.clock or performance.now (wave banner, "New best wave!", gold nudge, Last Stand notice) for the same problem: do they run out while the pause screen or Upgrades sheet hides them?
-- [ ] Strike crosshair behind overlays: the 2.2 s strike teaching crosshair uses ui.clock too. Check whether opening Upgrades during it uses up the lesson, and hold it like the hint ribbon if so.
+- [x] (336bba6) Strike crosshair behind overlays: the 2.2 s strike teaching crosshair uses ui.clock too. Check whether opening Upgrades during it uses up the lesson, and hold it like the hint ribbon if so.
 - [ ] Relic draft during a hint: the relic draft opens after wave 5 and freezes the game. Check that a hint queued for wave 6 is not shown under the draft cards.
 
 ## Parked
