@@ -136,7 +136,10 @@ Work loop rules:
 - [x] (68afd7a, draft opens in the break) Relic draft during a hint: the relic draft opens after wave 5 and freezes the game. Check that a hint queued for wave 6 is not shown under the draft cards.
 - [x] (7f17139) Losing with no upgrades: an idle tower lost on wave 5 in testing. Check that the loss screen's tip for an early loss points the player at Upgrades (the first thing to do differently), not at a later mechanic.
 - [x] (d5a5d65, shown bonus equals payout) Break timer and Start button: check that "Start now" on the break card gives the shown early-start gold bonus, and that the bonus number matches the time left when tapped.
-- [ ] Draft at 568×320 with large text: open the relic draft with large text on and check that all three card descriptions fit without clipping.
+- [x] (2a355ad) Draft at 568×320 with large text: open the relic draft with large text on and check that all three card descriptions fit without clipping.
+- [ ] Other wrap() users with large text: wrap() now measures at the drawn size. Check the Upgrades footer description and the shop row descriptions at 568×320 with large text for squeezed second lines, and allow a third line where there is room.
+- [ ] Squeezed labels sweep: run the fillText width check (text width vs maxWidth) over the menu, court tabs, pause and loss screens at 568×320 with large text, and fix any label drawn below 85% of its natural width.
+- [ ] Long relic names: "Headsman's Axe" draws at 93% width on 568 cards. Check whether a slightly smaller title size on narrow cards keeps every relic name unsqueezed.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
