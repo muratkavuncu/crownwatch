@@ -4784,13 +4784,14 @@ class UI{
  if(i!==lines.length-1)rule(29,y+step/2,w-58)
  }
  }
- // Guide page for the newer systems: aim, tap-to-strike, relic drafts, Endless modifiers, then each held relic.
+ // Guide page for the newer systems: aim, tap-to-strike, relic drafts, Endless modifiers, Flawless waves, then each held relic.
  relicPage(w,h){
  let lines=[
  ['Aim chooses targets: first in line, strongest, or fastest. Press T on a keyboard.'],
  ['Tap a foe to strike: '+C.strike.power+'× damage, every '+C.strike.cooldown+'s. Press F on a keyboard.'],
  ['Pick a relic after waves '+C.milestones.join(', ')+'. Tap relic icons in battle to recall them.'],
- ['Endless: every 5th wave brings '+endlessMods.map(m=>m[0]).join(', ')+'.']];
+ ['Endless: every 5th wave brings '+endlessMods.map(m=>m[0]).join(', ')+'.'],
+ ['Flawless: clear a wave with no keep damage. Shown in Records; no reward.']];
  for(let k of game.relics){let [n,ic,,desc]=C.relics[k];lines.push([n+'  ·  '+desc.replace('|',' '),ic])}
  let step=(h-63)/lines.length,size=h<270||step<30?13:16;
  slab(9,57,w-18,h-64,false);

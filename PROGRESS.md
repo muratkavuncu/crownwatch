@@ -1,5 +1,14 @@
 # Crownwatch
 
+## Rehber kitapta Flawless (Claude)
+
+- [x] Rehber kitabın "Relics" sayfasındaki yeni sistemler listesine bir satır eklendi: "Flawless: clear a wave with no keep damage. Shown in Records; no reward."
+- [x] İlk sürüm 568×320'de sığmak için küçülüyordu, bu yüzden metin kısaltıldı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Dört rune (relic) ile sayfada dokuz satır vardı; 568×320, 844×390 ve 1440×900'de hepsi sığdı. Konsolda hata yok.
+
 ## Sonuç ekranında Flawless sayısı (Claude)
 
 - [x] Oyunda en az bir hasarsız (Flawless) dalga varsa, sonuç ekranındaki "Waves cleared" satırının ortasında "N flawless" notu çıkıyor.
