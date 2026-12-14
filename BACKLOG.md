@@ -120,7 +120,7 @@ Work loop rules:
 - [x] (65adbe3, works) Less motion setting: turn on Less motion and play a boss wave at 1440×900. Check that screen shake, the boss banner and hit pops calm down, and that nothing important (boss charge warning, low HP warning) disappears.
 - [x] (4274a6c) First-run flow at 568×320 with cleared storage: start a new game from the menu and follow the tutorial hints through wave 3. Check that each hint appears once, points at the right button, and does not cover the button it explains.
 - [x] (270a9e9, bottom pill, no overlap) Gold-unspent nudge timing: the "Gold left unspent" message fires at the start of wave 2+ when gold is over 3× the cheapest upgrade. Check that it does not land on top of the wave banner or the wave hint ribbon, using the same timing method as the hint fix.
-- [ ] Strike teaching crosshair on wave 2: check that the pulsing crosshair on the nearest foe does not appear while the wave 2 hint ribbon ("Rally speeds up volleys...") is showing, so the player gets one lesson at a time.
+- [x] (6307131) Strike teaching crosshair on wave 2: check that the pulsing crosshair on the nearest foe does not appear while the wave 2 hint ribbon ("Rally speeds up volleys...") is showing, so the player gets one lesson at a time.
 - [ ] Tip reset: Settings has "Reset tips". Check that it clears every tip bit used (wave hints 1–10, Upgrades pulse, strike crosshair, gold nudge, captain/tier tips), so a reset really replays the whole tutorial.
 
 ## Parked
