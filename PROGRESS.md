@@ -1,5 +1,22 @@
 # Crownwatch
 
+## Gamepad gezinme yedeği daraltıldı (Claude)
+
+- [x] Önceki turda eklenen yedek kuralı ("açı içinde düğme yoksa o yöndeki en yakın düğme") bütün ekranlarda tarandı. Bu kural yalnızca eskiden hiçbir şey yapmayan tuş basışlarını etkiliyor.
+  - 844×390'da bu tür 40'tan fazla yeni hareket çıktı. Bazıları beklenmedikti: mağazada bir kartta sola basınca odak üstteki sekmeye çıkıyordu, Ayarlar'da sağa basınca kapatma düğmesine sıçrıyordu.
+- [x] Yedek kural iki şekilde daraltıldı:
+  - Hedefin basılan yöndeki uzaklığı en az yana kaymasının yarısı olmalı (yaklaşık 63°'lik bir açı).
+  - Kural yalnızca yukarı ve aşağı basışlarda çalışıyor. Yana basışlarda ekran kenarındaki kapatma düğmesine ya da sekmelere tırmanmasın diye.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Ana menü, savaş, mağaza, duraklatma, Ayarlar, Kraliyet sarayı, Rekorlar ve kalıntı ekranında, her düğme ve her yön için eski ve yeni davranış karşılaştırıldı. Kalan yeni hareketler:
+  - Her boyutta: kalıntı ekranında soldaki ya da sağdaki karttan aşağı basınca "Take" düğmesine iniliyor (amaçlanan).
+  - 568×320 ve 1440×900: ana menüde Continue'dan yukarı basınca sol üstteki ayar düğmesine gidiliyor (üstteki tek düğme).
+  - 568×320: Ayarlar'da bir satırdan yukarı basınca üstteki ayara gidiliyor.
+- [x] Konsolda hata yok.
+- [x] Yan gözlem: Ana menüde Continue'nun üstünde kayıtlı oyunun modu ve dalgası zaten yazıyor ("Standard ◆ Wave 1 / 30"). Bu yüzden listedeki "Continue button detail" maddesi gereksiz.
+
 ## Gamepad ile kalıntı seçimi düzeltildi (Claude)
 
 - [x] Kalıntı ekranında gamepad'in yön tuşları kartlar arasında geziyor ve A seçiyor. Ancak sağdaki kart seçiliyken aşağı basınca odak alttaki "Take" düğmesine inmiyordu, yani o kalıntı alınamıyordu. Sebep: Take düğmesi ortada ve geniş, sağ karttan bakınca "aşağı" yönünün kabul açısının dışında kalıyor.

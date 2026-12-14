@@ -4965,10 +4965,11 @@ function moveFocus(b,x,y){
  if(d&&d<best&&(dx*x+dy*y)*(x?1:1.4)>=Math.abs(dx*y-dy*x)){best=d;pad.id=a.id}
  }
  // Nothing inside the cone (a wide button set off to one side, like Take under the relic
- // cards): fall back to the nearest button that lies in the pressed direction at all.
- if(best===Infinity)for(let a of ui.buttons){
+ // cards): try a wider cone, where the move along the pressed direction is at least half the sideways shift.
+ // Up and down only: sideways at a screen edge would otherwise climb to the close button or tabs.
+ if(best===Infinity&&y)for(let a of ui.buttons){
  let dx=a.x-b.x+(a.w-b.w)/2,dy=a.y-b.y+(a.h-b.h)/2,d=dx*dx+dy*dy;
- if(d&&d<best&&dx*x+dy*y>0){best=d;pad.id=a.id}
+ if(d&&d<best&&2*(dx*x+dy*y)>=Math.abs(dx*y-dy*x)){best=d;pad.id=a.id}
  }
 }
 function pollPad(now){
