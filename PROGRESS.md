@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Copy result'ta en uzun Flawless serisi (Claude)
+
+- [x] "Copy result" ile kopyalanan özet metindeki Flawless satırına, en uzun hasarsız seri 2 veya daha fazlaysa, en iyi seri ekleniyor. Örnek: "Flawless waves: 5 (best ×3)".
+- [x] Seri 1 ise satır eskisi gibi "Flawless waves: 1" kalıyor. Hasarsız dalga yoksa satır hiç yazılmıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Panoya yazılan metin yakalanıp üç durum denendi: hasarsız dalga yok → satır yok; 1 dalga, seri 1 → "Flawless waves: 1"; 5 dalga, seri 3 → "Flawless waves: 5 (best ×3)". Konsolda hata yok.
+- [x] Bu değişiklik yalnızca panoya kopyalanan metni etkiliyor, ekranda bir şey değişmiyor. Bu yüzden üç ekran boyutunda kontrol gerekmedi.
+- [x] Liste bittiği için dört yeni madde eklendi: 4–10. dalgaları yeni oyuncu gibi oynama, yükseltme kartı açıklamalarının küçük ekrana sığması, sekme gizlenince oyunun durması, Endless modunda zorluk eğrisi.
+
 ## Dalga arası kartında tekrar yok (Claude)
 
 - [x] Kale hasar almadan biten dalganın kartında başlık zaten "Flawless" diyor. Bu yüzden alt satırdaki "No damage taken" yazısı kaldırıldı.
