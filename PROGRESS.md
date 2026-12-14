@@ -1,5 +1,13 @@
 # Crownwatch
 
+## İkinci deneme oyunu: 4–10. dalgalar, 844×390 (Claude)
+
+- [x] Kod değişikliği yok. Yeni oyuncuyu taklit eden basit bir oyuncu kullanıldı: her arada en ucuz yükseltmeyi alıyor, yetenek kullanmıyor. İlk kalıntı seçimi (5. dalga sonrası) dokunarak yapıldı.
+- [x] İyi çalışanlar: kalıntı seçimi açık (üç kart, birer satır açıklama, seçince "Take Ember Stone" düğmesi). Dalga arası kartı, sıradaki dalganın tehlikesini yazıyor ("Iron elite · extra HP"). Kayıp ekranındaki ipucu ("Save Frost Bell for the ogre's charge…") yerinde.
+- [x] En önemli bulgu: Bu oyuncu her altını en ucuz yükseltmeye harcadığı için Crossbow kademesine hiç para biriktiremedi. Silah seviyesi şartı 5. dalgada tamamdı, ama elinde yalnızca 5 altın kaldı. Sonuç: 10. dalgadaki boss (Ogre Warlord), kaleyi tam candan (1050) sıfıra indirdi. Aynı oyuncu kademeleri de alınca üç denemenin üçünde 10. dalgayı 761–1050 canla geçti. "Need N more gold" uyarısı yalnızca kademe sekmesinde görünüyor.
+- [x] Yapılacaklar listesine üç yeni madde eklendi ve en üste konuldu: kademe için para biriktirme ipucu, ilk "+1 crown" ödülünün açıklanması, savaş ekranındaki kalıntı simgesinin dokununca ne yaptığının kontrolü.
+- [x] Konsolda hata yok.
+
 ## Copy result'ta en uzun Flawless serisi (Claude)
 
 - [x] "Copy result" ile kopyalanan özet metindeki Flawless satırına, en uzun hasarsız seri 2 veya daha fazlaysa, en iyi seri ekleniyor. Örnek: "Flawless waves: 5 (best ×3)".

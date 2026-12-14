@@ -87,8 +87,11 @@ Work loop rules:
 - [x] (e5a1b4b) Damage card decimals: the Damage card shows "18 → 22.32" and "22.32 → 26.64". Show damage with at most one decimal (or whole numbers) on the cards, so a new player reads it at a glance. Display only; no balance change.
 - [x] (15fe2e3) Hint pill over the strike ring: at 568×320 the "Gold left unspent" hint pill sits on top of the strike crosshair at the bottom left. Move the pill or the ring so neither covers the other.
 - [x] (6fead7c) Break card says it twice: a flawless break card reads "Flawless" in the title and "No damage taken" in the recap line. Drop the recap's "No damage taken" when the title already says Flawless, and label the recap gold ("88g earned") so it is not confused with the clear reward.
-
-- [x] (7e91d39) Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.- [ ] Second playtest, waves 4–10 at 844×390: play as a new player through the first relic draft and the first boss-style wave, and file every point of confusion as new items.
+- [x] (7e91d39) Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
+- [ ] Second playtest, waves 4–10 at 844×390: play as a new player through the first relic draft and the first boss-style wave, and file every point of confusion as new items.
+- [ ] Save-for-tier cue: when the weapon levels for the next tier are met but gold is short, show a one-time break hint ("Crossbow is ready: save N gold to unlock it") and mark the Upgrades button. In the 844×390 playtest a cheapest-first player met the level need by wave 5, kept spending to 5 gold, never unlocked Crossbow, and lost the wave 10 boss from full HP; the same player buying tiers cleared wave 10 in three runs with 761–1050 HP left.
+- [ ] Explain "+1 crown" the first time: the break card shows "+1 crown" with no word on what crowns are. On the first crown, show a one-time hint that crowns are kept between runs and spent in the Royal court.
+- [ ] Relic icon in battle: check that tapping the small relic icon at the bottom right says what the relic does; if it does nothing, make it open the relic's one-line description.
 - [ ] Upgrade card details at 568×320: tap each upgrade card in every shop tab and check that its explanation fits and says what the upgrade does in plain words.
 - [ ] Hidden tab: confirm the game pauses and sound stops when the tab or app goes to the background (visibilitychange), and resumes cleanly with no time jump.
 - [ ] Endless curve check: run the seeded bot sim into Endless (waves 31–50) and note where runs end; file a balance item only if the curve has a cliff.
