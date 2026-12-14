@@ -58,7 +58,7 @@ Work loop rules:
 - [x] (2b5c016) Low keep heartbeat: while the keep is under 30% health, play a soft synthesized heartbeat every ~0.9 s (through the existing sound helpers, respects the effects volume and mute), speeding up under 15%.
 - [x] (b63b8cf) Wave timer in the HUD on desktop: a small "0:42" since the wave started next to the wave number at w≥700, to help players judge their clear speed in Endless.
 - [x] (d263dba) Enter calls the next wave early: during the break on the battle screen, Enter does what the early-call button does (same gold reward), and the keyboard help lists it.
-- [ ] Gamepad rumble: when a standard pad with a vibration actuator is in use, mirror the existing phone vibrations (keep hit, low keep, boss arrival) as short dual-rumble pulses, respecting the Vibration setting.
+- [x] (2e10f8b) Gamepad rumble: when a standard pad with a vibration actuator is in use, mirror the existing phone vibrations (keep hit, low keep, boss arrival) as short dual-rumble pulses, respecting the Vibration setting.
 - [ ] Fastest wave in the run summary: track the quickest cleared wave (number and time, from the new wave timer) and show it on the result screen and in Copy result.
 
 ## Parked
