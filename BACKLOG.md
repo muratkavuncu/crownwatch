@@ -60,7 +60,7 @@ Work loop rules:
 - [x] (d263dba) Enter calls the next wave early: during the break on the battle screen, Enter does what the early-call button does (same gold reward), and the keyboard help lists it.
 - [x] (2e10f8b) Gamepad rumble: when a standard pad with a vibration actuator is in use, mirror the existing phone vibrations (keep hit, low keep, boss arrival) as short dual-rumble pulses, respecting the Vibration setting.
 - [x] (d6fdf35) Fastest wave in the run summary: track the quickest cleared wave (number and time, from the new wave timer) and show it on the result screen and in Copy result.
-- [ ] Pause when the gamepad disconnects: if the pad in use goes away mid-battle, pause the game and say why, so a flat battery does not cost the keep.
+- [x] (7e81e38) Pause when the gamepad disconnects: if the pad in use goes away mid-battle, pause the game and say why, so a flat battery does not cost the keep.
 - [ ] Enter label on the early-call button (desktop): show a small "Enter" key tag on the break card's early-call button at W≥700, like the card key labels.
 - [ ] All-time fastest wave in Records: keep the quickest wave clear across runs in the court save and show it as a Records row.
 
