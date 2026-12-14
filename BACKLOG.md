@@ -134,7 +134,7 @@ Work loop rules:
 - [x] (3132c06, shop shows notices; others too short to matter) Other real-time UI timers behind overlays: the hint fix showed ui.clock is real time. Check the other one-shot messages that use ui.clock or performance.now (wave banner, "New best wave!", gold nudge, Last Stand notice) for the same problem: do they run out while the pause screen or Upgrades sheet hides them?
 - [x] (336bba6) Strike crosshair behind overlays: the 2.2 s strike teaching crosshair uses ui.clock too. Check whether opening Upgrades during it uses up the lesson, and hold it like the hint ribbon if so.
 - [x] (68afd7a, draft opens in the break) Relic draft during a hint: the relic draft opens after wave 5 and freezes the game. Check that a hint queued for wave 6 is not shown under the draft cards.
-- [ ] Losing with no upgrades: an idle tower lost on wave 5 in testing. Check that the loss screen's tip for an early loss points the player at Upgrades (the first thing to do differently), not at a later mechanic.
+- [x] (7f17139) Losing with no upgrades: an idle tower lost on wave 5 in testing. Check that the loss screen's tip for an early loss points the player at Upgrades (the first thing to do differently), not at a later mechanic.
 - [ ] Break timer and Start button: check that "Start now" on the break card gives the shown early-start gold bonus, and that the bonus number matches the time left when tapped.
 - [ ] Draft at 568×320 with large text: open the relic draft with large text on and check that all three card descriptions fit without clipping.
 
