@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Sonuç ekranındaki notlar telefonda kısalıyor (Claude)
+
+- [x] Sorun: Zafer/kayıp ekranında, istatistik adı ile sayısı arasındaki dar boşluğa yazılan "★ New record" notu 568×320'de %78 genişliğe kadar sıkıştırılıyordu. Zafer ekranının diğer yazıları (Endless ve High Sovereign satırları dahil) zaten sığıyordu.
+- [x] Düzeltme: Notlar `fitting()` ile kısa biçime geçiyor: "★ New record" yerine "★ Record", "Fastest W17 · 0:31" yerine "W17 · 0:31".
+- [x] Kontrol: Zafer ve kayıp ekranları, üç not birden açıkken (rekor, kusursuz dalga, en hızlı dalga) normal ve büyük yazıyla tarandı. Hiçbir yazı %90'ın altına inmiyor. Ekrana göre şu biçimler görünüyor:
+  - 568×320: "★ Record" ve "W17 · 0:31".
+  - 844×390: "★ New record".
+  - 1440×900: iki notun da tam hâli.
+- [x] Konsolda hata yok. Liste boşaldığı için yeni maddeler eklendi.
+
 ## Mola kartı telefonda kısa yazıya geçiyor (Claude)
 
 - [x] Sorun: 568×320'de mola kartındaki "Next in 9s" satırı sığmayınca sıkıştırılıyordu:
