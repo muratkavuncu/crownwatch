@@ -129,7 +129,7 @@ Work loop rules:
 - [x] (af0219c) Pause during a hint: pause while the hint ribbon is showing and resume after 10 s. Check whether the ribbon's 5.1 s timer counted the paused time, so the player loses the hint.
 - [x] (9d3279c, real-time timers) Speed 2×/3× and hints: at 3× game speed, check that the hint ribbon still stays up for a readable time (it uses the UI clock, not game time) and that the strike crosshair is not rushed.
 - [x] (c694cf1, ui.reset already clears it) Restart keeps old hint state: start() does not reset ui.tipWave, so after Restart on wave 1 the wave 1 hint check is skipped (pendingTip and tipEnd stay from the old run). Harmless once the bit is set, but check the case where the player restarts before the wave 1 hint has shown, and clear the hint state on a new run if it is lost.
-- [ ] Shop sheet open during a hint: on phones the Upgrades sheet covers the battle. Check whether the hint ribbon is hidden behind the sheet while its timer keeps running, like the pause case, and hold it the same way if so.
+- [x] (3553d85) Shop sheet open during a hint: on phones the Upgrades sheet covers the battle. Check whether the hint ribbon is hidden behind the sheet while its timer keeps running, like the pause case, and hold it the same way if so.
 - [ ] Records screen for Endless: check that the best Endless wave and the Endless modifier reached are shown in Records, and that a new best is saved when the run ends by quitting from the pause menu.
 
 ## Parked
