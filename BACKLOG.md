@@ -122,7 +122,7 @@ Work loop rules:
 - [x] (270a9e9, bottom pill, no overlap) Gold-unspent nudge timing: the "Gold left unspent" message fires at the start of wave 2+ when gold is over 3× the cheapest upgrade. Check that it does not land on top of the wave banner or the wave hint ribbon, using the same timing method as the hint fix.
 - [x] (6307131) Strike teaching crosshair on wave 2: check that the pulsing crosshair on the nearest foe does not appear while the wave 2 hint ribbon ("Rally speeds up volleys...") is showing, so the player gets one lesson at a time.
 - [x] (7171fb9) Tip reset: Settings has "Reset tips". Check that it clears every tip bit used (wave hints 1–10, Upgrades pulse, strike crosshair, gold nudge, captain/tier tips), so a reset really replays the whole tutorial.
-- [ ] Hint text on compact screens: hintText for waves 1–10 is shown in a ribbon at 14 px on phones. List each hint's width at 568×320 and shorten any that the text fitter squeezes below a readable size.
+- [x] (0cd6e0d) Hint text on compact screens: hintText for waves 1–10 is shown in a ribbon at 14 px on phones. List each hint's width at 568×320 and shorten any that the text fitter squeezes below a readable size.
 - [ ] Hint for wave 1 on desktop says "Use the cards below" instead of "Open Upgrades". Check that the desktop layout really shows upgrade cards at the bottom during wave 1 at 1440×900, so the hint points at something visible.
 - [ ] Break-card hint clash: check that the wave hint ribbon (top strip) never shows while the break card is open, since both explain what to do next. Measure across waves 1–10 with the frame-stepping method.
 
