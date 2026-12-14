@@ -95,10 +95,11 @@ Work loop rules:
 - [x] (604fa57) Upgrade card details at 568×320: tap each upgrade card in every shop tab and check that its explanation fits and says what the upgrade does in plain words.
 - [x] (3fc0d3b) Hidden tab: confirm the game pauses and sound stops when the tab or app goes to the background (visibilitychange), and resumes cleanly with no time jump.
 - [x] (b7827cf) Endless curve check: run the seeded bot sim into Endless (waves 31–50) and note where runs end; file a balance item only if the curve has a cliff.
-- [ ] Endless taper: in the seeded smart-bot sim (10 Standard runs carried into Endless) the keep sits at 100% HP through wave 42, then falls inside one wave at 43–49, all to rams (wave 43 ram: 678k HP, 1594 per hit vs 2150 max HP). Make the end come over 3–5 waves with visible HP loss, e.g. a slower Endless health/attack growth or a ram hit cap relative to keep HP. Measure with the same Endless sim before and after; Standard and Veteran campaign results must not change.
+- [x] (4b01b72) Endless taper: in the seeded smart-bot sim (10 Standard runs carried into Endless) the keep sits at 100% HP through wave 42, then falls inside one wave at 43–49, all to rams (wave 43 ram: 678k HP, 1594 per hit vs 2150 max HP). Make the end come over 3–5 waves with visible HP loss, e.g. a slower Endless health/attack growth or a ram hit cap relative to keep HP. Measure with the same Endless sim before and after; Standard and Veteran campaign results must not change.
 - [ ] Third playtest, waves 11–20 at 1440×900 with mouse and keyboard only: note anything unclear about tiers 3–4, fire arrows, and the second relic draft, and file findings.
 - [ ] Large text setting: turn on the large-text option and check the shop, break card, result screen, and Records at 568×320 for clipped or overlapping text.
 - [ ] Resume a saved run: on a local server, reload mid-wave and mid-break; confirm wave, gold, HP, relics, seal, upgrades, and the flawless streak come back as they were.
+- [ ] Endless boss and wave-31 step: the Endless hit cap also applies to bosses (wave 40 ogre hits for 110) and drops a ram's hit from 600 at wave 30 to 165 at wave 31. Consider exempting bosses from the cap or easing the cap in over waves 31–35; check with the Endless sim that the gradual ending stays.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
