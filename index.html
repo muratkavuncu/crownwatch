@@ -4854,7 +4854,7 @@ class UI{
  // Desktop shortcut sheet, opened with ? or H; any key or click closes it.
  keyHelp(){
  const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
- ['Z X C V B N , .','Buy upgrade card'],['Tab','Next upgrade tab'],['Enter','Call the next wave early'],
+ ['Z X C V B N , .','Buy upgrade card'],['Tab','Next upgrade tab'],['Backspace','Undo the last upgrade (3 s)'],['Enter','Call the next wave early'],
  ['1 / 2 / 3','Game speed'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
  if(!compact&&H>=502&&W>=560)rows.push(['Gamepad','LB/RB skills · LT/RT tabs · Y strike · A select · B back']);
  let rh=compact?Math.min(26,(H-76)/rows.length):38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
@@ -5011,6 +5011,8 @@ window.onkeydown=e=>{
  ui.draw();return}
  if(/^(Digit|Numpad)[123]$/.test(e.code)&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&ui.hall<0&&!ui.settings){ui.control.speed[+e.code.slice(-1)-1]();ui.draw();return}
  // Bottom-row keys buy the visible upgrade cards of the current tab, in screen order.
+ // Backspace takes back the last upgrade inside its 3 s undo window, like tapping the card again.
+ if(e.code==='Backspace'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&ui.undo&&ui.undo.until>performance.now()&&!paused&&game.state==='playing'){e.preventDefault();ui.undoBuy();ui.draw();return}
  // Tab / Shift+Tab cycle the upgrade tabs, so the card keys reach every card.
  if(e.code==='Tab'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
  if(game.state!=='playing'||paused||ui.help||portrait||ui.which()!==(ui.sheet?'shop':'battle')||compact&&!ui.sheet)return;

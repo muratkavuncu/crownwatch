@@ -1,5 +1,23 @@
 # Crownwatch
 
+## Backspace ile yükseltmeyi geri alma (Claude)
+
+- [x] Yükseltmeyi 3 saniye içinde karta dokunarak geri alma özelliği zaten vardı (da46957). Listedeki madde buna göre daraltıldı ve yalnızca klavye kısayolu eklendi.
+- [x] Backspace, son yükseltmeyi 3 saniyelik süre içinde geri alıyor. Karta dokunmakla aynı kurallar geçerli:
+  - Harcanan altının tamamı iade ediliyor.
+  - O yükseltmeden kazanılan günlük görev ilerlemesi de geri alınıyor.
+  - Bir taç kazanılmışsa yükseltme geri alınmıyor.
+  - Tier açılışları geri alınamıyor.
+- [x] Tarayıcının Backspace ile geri gitme davranışı engelleniyor. Oyun duraklatılmışken ya da süre dolduktan sonra Backspace bir şey yapmıyor.
+- [x] Klavye yardım listesine "Backspace · Undo the last upgrade (3 s)" satırı eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Damage yükseltmesi alındı (Lv 1, 500→475 altın). Backspace'e basılınca seviye 0'a döndü ve altın 500'e çıktı.
+- [x] Backspace'e ikinci kez basmak bir şey yapmadı. Süre dolduktan sonra basmak da yükseltmeyi geri almadı.
+- [x] Yardım listesi (14 satır) 568×320 ve 1440×900 boyutlarında sığdı. Konsolda hata yok.
+- [x] Not: 844×390'da yalnızca tuşun çalıştığı denendi; yardım listesine bakılmadı.
+
 ## Kumandada LT/RT ile yükseltme sekmeleri (Claude)
 
 - [x] Kumandanın LT tetiği yükseltme sekmelerinde geri, RT tetiği ileri gidiyor. Bu, klavyedeki Tab / Shift+Tab ile aynı işi yapıyor.
