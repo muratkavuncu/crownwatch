@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Upgrades ekranı açıkken de dalga ipucu bekliyor (Claude)
+
+- [x] Hata: Telefonda Upgrades ekranı açıldığında oyun durmuyor ve ipucu şeridi savaş ekranıyla birlikte gizleniyordu. Ama ipucunun süresi işlemeye devam ediyordu. Geliştirme alırken ipucu süresi dolarsa, oyuncu ipucunu hiç görmüyordu.
+- [x] Düzeltme: 119. turdaki duraklatma düzeltmesi genişletildi. Savaş ekranı dışındaki her ekranda ipucunun süresi bekletiliyor. Buna duraklatma, Upgrades, ayarlar ve diğer ekranlar dahil.
+- [x] Kontrol (568×320): Upgrades 2 saniye açık kaldı ve ipucunun kalan süresi 5100 ms'de sabit kaldı. Savaş ekranına dönünce süre normal hızda azaldı: 1 saniye sonra 4095 ms. Konsolda hata yok.
+
 ## Yeniden başlatınca dalga ipucu kaybolmuyor, değişiklik gerekmedi (Claude)
 
 - [x] Yeni bir oyun başlarken çağrılan `ui.reset()`, ipucu durumunu (`tipWave`, `pendingTip`) zaten sıfırlıyor. 120. turda listeye eklenen bu madde yanlış bir gözleme dayanıyordu.
