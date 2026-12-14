@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Kumandada LT/RT ile yükseltme sekmeleri (Claude)
+
+- [x] Kumandanın LT tetiği yükseltme sekmelerinde geri, RT tetiği ileri gidiyor. Bu, klavyedeki Tab / Shift+Tab ile aynı işi yapıyor.
+- [x] Savaş ekranında ve açık yükseltme panelinde çalışıyor. Telefon düzeninde yalnızca panel açıkken çalışıyor; klavye yardımı açıkken çalışmıyor.
+- [x] Klavye yardımındaki Gamepad satırına "LT/RT tabs" eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sahte bir kumandayla denendi:
+  - Panel kapalıyken, telefon düzeninde RT bir şey yapmadı.
+  - Panel açıkken RT sekmeleri 0→1→2, LT 2→1→0→2 sırasıyla değiştirdi.
+  - Geniş düzende RT sekmeyi değiştirdi.
+- [x] 1440×900'de Gamepad satırı yardım listesine sığdı. Konsolda hata yok.
+- [x] Gerçek bir kumandayla henüz denenmedi.
+
 ## Tab tuşuyla yükseltme sekmeleri arasında geçiş (Claude)
 
 - [x] Listeye üç yeni madde eklendi:
