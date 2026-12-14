@@ -112,7 +112,10 @@ Work loop rules:
 - [x] (726573e, already shown: mode and wave sit above Continue) Continue button detail: on the main menu, check whether Continue says which wave and mode the saved run is at (for example "Continue · Wave 7 Veteran"). If not, add it where space allows at 568×320.
 - [x] (ca0fc17, all match) Relic text matches code: for every relic in C.relics, compare the number in its card text (for example "Take 32% less damage", "Restore an extra 12% of max HP") with the value the code actually applies. Fix any text that drifted from a later balance change.
 - [x] (2e286e8, all reachable) Daily quest goals are reachable: list the quest goal pool and check that no goal can be rolled that a new player cannot finish in one run (for example a tier or wave they cannot reach yet). Adjust the roll or the goal if one is impossible.
-- [ ] Endless playtest, waves 31–40 at 844×390: check that each Endless modifier wave (Iron Tide, Wolf Moon, Quickstep, Gilded Host) is announced on the break card before it starts, and that the keep loses HP gradually rather than all at once.
+- [x] (0af1cd7, already announced) Endless playtest, waves 31–40 at 844×390: check that each Endless modifier wave (Iron Tide, Wolf Moon, Quickstep, Gilded Host) is announced on the break card before it starts, and that the keep loses HP gradually rather than all at once.
+- [ ] Large text on Settings at 568×320: turn on large text and check every Settings row, slider label and button for clipping or overlap.
+- [ ] Large text on the pause screen at 568×320: check the daily quest line ("Quests 1/3 · ...") and the stat rows with the longest quest name.
+- [ ] Large text on the Royal court tabs (Talents, Map, Quests, Regalia) at 568×320: Records was checked; check the other four tabs for clipped text.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
