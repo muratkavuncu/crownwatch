@@ -101,7 +101,11 @@ Work loop rules:
 - [x] (f3fd964) Large text setting: turn on the large-text option and check the shop, break card, result screen, and Records at 568×320 for clipped or overlapping text.
 - [x] (2bccad7) Resume a saved run: on a local server, reload mid-wave and mid-break; confirm wave, gold, HP, relics, seal, upgrades, and the flawless streak come back as they were.
 - [x] (4f1dbfd) Endless boss and wave-31 step: the Endless hit cap also applies to bosses (wave 40 ogre hits for 110) and drops a ram's hit from 600 at wave 30 to 165 at wave 31. Consider exempting bosses from the cap or easing the cap in over waves 31–35; check with the Endless sim that the gradual ending stays.
-- [ ] Endless boss health: Endless bosses skip the late-wave growth cap and reach 7.7M HP (king, wave 50) against about 20k damage per second, so a boss wave is lost by waiting it out rather than by fighting. Look at boss health past wave 30 (for example the same growth as other foes, or a kill-or-pass timer) and check with qa/endless.cjs that runs still end gradually.
+- [x] (c415b7a, no change: bosses are a small share of wave health; runs end on boss-free waves) Endless boss health: Endless bosses skip the late-wave growth cap and reach 7.7M HP (king, wave 50) against about 20k damage per second, so a boss wave is lost by waiting it out rather than by fighting. Look at boss health past wave 30 (for example the same growth as other foes, or a kill-or-pass timer) and check with qa/endless.cjs that runs still end gradually.
+- [ ] Veteran playtest, waves 1–10 at 568×320: the seeded bot loses Veteran at wave 10 in 1 run out of 10. Play it by touch and check whether the wave-10 boss is readable in time (scout card, warning, HP bar) and whether the loss screen's tip points at the real cause.
+- [ ] Keyboard help at 844×390: the help list was checked at 568×320 and 1440×900 only. Open it at 844×390, with and without large text, and check that every row and the gamepad line fit.
+- [ ] Endless milestone feedback: check what the player sees when passing their best Endless wave mid-run (message, sound, Records). If nothing marks it, add a short one-time message like the campaign's "New best wave".
+- [ ] Gamepad relic draft: keyboard picking now works; check in code that a gamepad can move between the three relic cards and take one with A, and that the help line names it.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
