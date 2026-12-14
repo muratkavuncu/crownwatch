@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Hasar kartında tek ondalık (Claude)
+
+- [x] Silah sekmesindeki Damage kartı artık değeri en fazla bir ondalıkla gösteriyor: "22.32 → 26.64" yerine "22.3 → 26.6", tam sayılarda "→ 31". Yalnızca görünüm değişti; denge ve hesaplama aynı.
+- [x] Fire rate ve Range gibi diğer kartlar iki ondalıkla gösterilmeye devam ediyor (ör. "1.28/s → 1.44/s"); orada ince farklar anlamlı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Hiç yükseltme yokken "18 → 22.3", iki seviyede "26.6 → 31" görünüyor; Fire rate "1.28/s → 1.44/s" olarak kaldı.
+- [x] 568×320, 844×390 ve 1440×900'de kart düzgün; konsolda hata yok.
+
 ## İlk kez oynayan biri gibi deneme, 568×320 (Claude)
 
 - [x] Kodda değişiklik yok. Oyun yeni bir sekmede sıfırdan açıldı (`data:` sayfasında kayıt tutulmadığı için her açılış yeni oyuncu gibi). Ana menü → Start Campaign → Upgrades → Damage satın alma → 1. dalga → Start now → 2. ve 3. dalga oynandı. Hepsi dokunmayla yapıldı.

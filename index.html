@@ -3453,8 +3453,9 @@ function valuePreview(k){
  let t=game.up.tier,a=C.upgrades[k],level=game.up.level[k],entry=valueCache[k];
  if(entry&&entry.level===level&&entry.tier===t&&entry.oath===game.oath)return entry.text;
  let factor=k==='power'?C.tiers[t][3]:k==='rate'?C.tiers[t][4]:1;
- let text=+(val(k)*factor).toFixed(2)+a[7];
- if(level<a[4])text+=' → '+ +(val(k,1)*factor).toFixed(2)+a[7];
+ // Damage reads at a glance with one decimal; rates and chances keep two.
+ let d=k==='power'?1:2,text=+(val(k)*factor).toFixed(d)+a[7];
+ if(level<a[4])text+=' → '+ +(val(k,1)*factor).toFixed(d)+a[7];
  valueCache[k]={level,tier:t,text,oath:game.oath};return text
 }
 function tierText(){
