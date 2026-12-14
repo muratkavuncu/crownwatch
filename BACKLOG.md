@@ -104,7 +104,7 @@ Work loop rules:
 - [x] (c415b7a, no change: bosses are a small share of wave health; runs end on boss-free waves) Endless boss health: Endless bosses skip the late-wave growth cap and reach 7.7M HP (king, wave 50) against about 20k damage per second, so a boss wave is lost by waiting it out rather than by fighting. Look at boss health past wave 30 (for example the same growth as other foes, or a kill-or-pass timer) and check with qa/endless.cjs that runs still end gradually.
 - [x] (3fce51a) Veteran playtest, waves 1–10 at 568×320: the seeded bot loses Veteran at wave 10 in 1 run out of 10. Play it by touch and check whether the wave-10 boss is readable in time (scout card, warning, HP bar) and whether the loss screen's tip points at the real cause.
 - [x] (58fb1a4) Keyboard help at 844×390: the help list was checked at 568×320 and 1440×900 only. Open it at 844×390, with and without large text, and check that every row and the gamepad line fit.
-- [ ] Endless milestone feedback: check what the player sees when passing their best Endless wave mid-run (message, sound, Records). If nothing marks it, add a short one-time message like the campaign's "New best wave".
+- [x] (c4eb32c, already shown) Endless milestone feedback: check what the player sees when passing their best Endless wave mid-run (message, sound, Records). If nothing marks it, add a short one-time message like the campaign's "New best wave".
 - [ ] Gamepad relic draft: keyboard picking now works; check in code that a gamepad can move between the three relic cards and take one with A, and that the help line names it.
 
 ## Parked
