@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Sığmayan yazılar artık önce küçülüyor, sonra sıkışıyor (Claude)
+
+- [x] Sorun: Bir yazı kendi kutusuna sığmadığında tarayıcı onu yalnızca yatayda sıkıştırıyordu. Harfler incelip okunması zorlaşıyordu. 568×320'deki örnekler:
+  - Upgrades kartlarında "Crit damage · Lv 0" gibi başlıklar %82–86 genişliğe iniyordu.
+  - Büyük yazı açıkken "Next: Crossbow" butonu %70'e iniyordu.
+  - Pause ekranının üstündeki "King Aldric · Watchkeeper ◆ Ember" satırı %78'e iniyordu.
+- [x] Düzeltme 1: Sığmayan yazının önce punto boyutu küçülüyor, en fazla normal boyutunun %85'ine kadar. Böylece harflerin şekli bozulmuyor. Ancak yine de sığmazsa kalan kısım sıkıştırılıyor.
+- [x] Düzeltme 2: Pause başlığı dar ekranda önce süs eşyasının (regalia) adını, gerekirse okul adını bırakıyor. 568'de "King Aldric ◆ Ember" görünüyor.
+- [x] Kontrol: 568×320, 844×390 ve 1440×900'de, normal ve büyük yazıyla şu ekranlar tarandı: savaş, Upgrades (her seçimle), pause, kalıntı seçimi, ayarlar, saray sekmeleri, kayıp ekranı ve ana menü. Hiçbir yazı genişliğinin %90'ının altına inmiyor. Konsolda hata yok.
+
 ## Büyük yazıda kalıntı açıklamaları artık sıkışmıyor (Claude)
 
 - [x] Hata: 568×320'de büyük yazı açıkken kalıntı kartlarındaki açıklamalar yatayda sıkıştırılıyordu, bazı satırlar normal genişliğinin %73'üne iniyordu (örneğin "of shot damage per second"). Sebebi şuydu: satır bölme fonksiyonu `wrap()` metni normal boyuta göre ölçüyordu, ama metin büyütülmüş boyutta çiziliyordu. Ayrıca açıklama en fazla 2 satıra bölünebiliyordu.

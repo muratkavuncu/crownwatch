@@ -3511,8 +3511,12 @@ let mx=-1,my=-1;
 const inside=({x,y,w,h})=>mx>=x&&mx<x+w&&my>=y&&my<y+h;
 function type(t,x,y,s=U.type.body,c=U.text,max=1200,align='center',display=false,weight=700){
  // Larger text grows body text only; maxWidth still keeps every label inside its box.
- if(prefs.large&&!display&&s<22)s=Math.min(s*1.2,s+4);
- ctx.font=weight+' '+s+'px '+(display?'Georgia,serif':'-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif');
+ let base=s;if(prefs.large&&!display&&s<22)s=Math.min(s*1.2,s+4);
+ let face=display?'Georgia,serif':'-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
+ ctx.font=weight+' '+s+'px '+face;
+ // A label wider than its box first steps down in size (to 85% of its normal size), so the
+ // letters keep their shape; maxWidth only squeezes whatever still does not fit.
+ if(max<1200){let wide=ctx.measureText(String(t)).width;if(wide>max){s=Math.max(base*.85,s*max/wide);ctx.font=weight+' '+s+'px '+face}}
  ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillStyle=c;ctx.fillText(String(t),x,y,max)
 }
 function rule(x,y,w,c='#d5a25280'){box(x,y,w,1,c)}
@@ -4593,7 +4597,11 @@ class UI{
  }
  if(paused&&game.oath){
  let o=game.oath;
- type(C.leaders[o.hero].name+'  ·  '+C.regalia[court.style[2]][0]+'   ◆   '+C.schools[o.school].name,w/2,small?40:48,13,U.soft,w-410);
+ // On narrow screens the gap between the top buttons is small, so drop the regalia name before squeezing the line.
+ let who=C.leaders[o.hero].name,school=C.schools[o.school].name,room=w-410;
+ ctx.font='700 '+(prefs.large?15.6:13)+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
+ let line=[who+'  ·  '+C.regalia[court.style[2]][0]+'   ◆   '+school,who+'   ◆   '+school,who].find(t=>ctx.measureText(t).width<=room/.85)||who;
+ type(line,w/2,small?40:48,13,U.soft,room);
  stamp('seal'+o.school,w-141,26,.39)
  }
  this.herald(title,w/2,paused&&game.oath?19:small?23:32,paused&&game.oath?21:small?24:33,w-126,age,paused?U.gold:win?U.gold:'#ffc8ae');
