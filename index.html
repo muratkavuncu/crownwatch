@@ -3481,6 +3481,8 @@ const UIX={
 const U=UIX,skills=['rally','frost'],groups=['Weapon','Tower','Economy'];
 const catalogue=groups.map((_,i)=>Object.keys(C.upgrades).filter(k=>C.upgrades[k][1]===i));
 // Upgrade card keys: the free bottom row, so Q/E/T keep Rally, Frost Bell and Aim.
+// Keyboard hints only make sense with a mouse-type pointer; phones and tablets hide them.
+const keyHints=!(window.matchMedia&&matchMedia('(hover: none)').matches);
 const cardKeys=['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','Comma','Period'],cardLabel=i=>({Comma:',',Period:'.'})[cardKeys[i]]||cardKeys[i].slice(3);
 let mx=-1,my=-1;
 const inside=({x,y,w,h})=>mx>=x&&mx<x+w&&my>=y&&my<y+h;
@@ -3986,6 +3988,8 @@ class UI{
  type('Start now',bx+b*.28,by,15*s,U.text,b*.48);
  coin(bx+b*.593,by,Math.min(.75*s,b/220));
  type('+'+w.callGold(),bx+b*.805,by,17*s,'#fff3a2',b*.31);
+ // Desktop keyboard hint, like the upgrade cards' key labels.
+ if(W>=700&&keyHints){ctx.save();ctx.globalAlpha=.72;type('Enter',bx+b-22*s,y+20*s,10*s,U.text,34*s,'center',true);ctx.restore()}
  rule(x+14*s,y+59*s,width-28*s);
  let rw=width-b-20*s;
  // Each preview figure opens the guide on that foe; registered first so it wins over the banner's book area.
@@ -4123,7 +4127,7 @@ class UI{
  let narrow=h<73,sz=narrow?14:phone?U.type.body:20,c=x+w/2,ic=w>149&&!narrow&&!hint;
  if(ic){let r=phone?17:22;oval(x+r+11,y+h*.38,r+1,r+1,U.brown);icon(k,x+r+11,y+h*.38)}
  let tx=c+(ic?phone?21:26:0),tw=w-(ic?phone?54:66:12);
- let pad=W>=700?18:0;
+ let pad=W>=700&&keyHints?18:0;
  if(pad)type(cardLabel(i),x+w-13,y+12,12,U.brown,14,'center',true);
  type(a[0]+'  ·  Lv '+u.level[k],tx-pad/2,y+h*(narrow?.22:.23),sz,U.brown,tw-pad,'center',!narrow);
  let vy=y+h*(narrow?.5:.49);

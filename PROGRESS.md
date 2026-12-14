@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Erken çağırma düğmesinde "Enter" etiketi (Claude)
+
+- [x] Geniş ekranlarda (W≥700) mola kartındaki "Start now" düğmesinin sağ üst köşesinde küçük, yarı saydam bir "Enter" etiketi var. Bu, yükseltme kartlarındaki tuş etiketleriyle aynı yaklaşım.
+- [x] Yeni: Bu tuş etiketleri, kart etiketleri de dahil, artık yalnızca fare kullanılan cihazlarda görünüyor. Dokunmatik telefon ve tabletlerde (`hover: none`) gizleniyor. Önceden geniş bir telefonda yatay tutulunca da görünüyorlardı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1440×900 ve 844×390 boyutlarında etiket düğmenin içinde göründü. Üst kenara çok yakın olduğu için 2 piksel aşağı kaydırıldı.
+- [x] 568×320'de etiket görünmedi.
+- [x] Konsolda hata yok.
+- [x] Not: Test tarayıcısı dokunmatik ekranı taklit etmediği için dokunmatik cihazlarda gizlenme gerçek bir telefonda denenmeli.
+
 ## Kumanda bağlantısı kopunca oyunun durması (Claude)
 
 - [x] Listeye üç yeni madde eklendi:
