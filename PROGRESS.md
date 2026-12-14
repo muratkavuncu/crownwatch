@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Telefonda sıkışan iki dalga ipucu kısaltıldı (Claude)
+
+- [x] Ölçüm: 568×320'de ipucu şeridine en fazla 400 piksel genişliğinde yazı sığıyor. Daha uzun yazılar yatayda sıkıştırılıyor. İpuçlarının çoğu %95–100 genişlikte kalıyor, yani neredeyse hiç sıkışmıyor. Ancak iki ipucu belirgin biçimde daralıyordu:
+  - 7. dalga ipucu %76'ya (büyük yazıyla %64'e) iniyordu.
+  - 5. dalga ipucu %89'a (büyük yazıyla %74'e) iniyordu.
+- [x] Düzeltme: Bu iki ipucu, anlamı korunarak kısaltıldı:
+  - 7. dalga: "Tap a foe to strike it. The ring by the keep shows when it is ready." Artık %93 genişlikte.
+  - 5. dalga: "Tap the tower to compare tiers. Weapon levels unlock the next." Artık %96 genişlikte.
+- [x] Konsolda hata yok.
+
 ## "Reset tips" vuruş nişangâhı ipucunu da yeniden gösteriyor (Claude)
 
 - [x] Kontrol: Ayarlar'daki "Reset tips" düğmesi tüm ipucu işaretlerini sıfırlıyor (`prefs.tips=0`). Buna dalga ipuçları, Upgrades parıltısı, vuruş nişangâhı, altın uyarısı ve kademe/kaptan ipuçları dahil.
