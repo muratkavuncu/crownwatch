@@ -3523,7 +3523,7 @@ function type(t,x,y,s=U.type.body,c=U.text,max=1200,align='center',display=false
 function fitting(list,s,max,display=false){
  let d=prefs.large&&!display&&s<22?Math.min(s*1.2,s+4):s;
  ctx.font='700 '+Math.max(s*.85,1)+'px '+(display?'Georgia,serif':'-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif');
- return list.find(t=>ctx.measureText(t).width<=max)||list[list.length-1]
+ return list.find(t=>ctx.measureText(t).width*.9<=max)||list[list.length-1] // up to 10% squeeze is still easy to read
 }
 function rule(x,y,w,c='#d5a25280'){box(x,y,w,1,c)}
 function bevel(x,y,w,h,mode='plain',r=U.radius.md){
@@ -4744,7 +4744,7 @@ class UI{
  this.button(w-104,5,44,44,'›',n<limit?()=>this.selectWave(n+1):null,'plain',28,null,'book-next');
  let status=n===game.wave.num?(game.wave.rest?'Cleared':'Current'):n===game.wave.num+1?'Next':C.regions[province(n)][1];
  type('Wave '+n,mid,17,18,U.gold,span-94,'center',true);
- type(status+'  ·  '+waveSize(n)+' units',mid,37,13,U.soft,span-96);
+ type(fitting([status+'  ·  '+waveSize(n)+' units',status+' · '+waveSize(n)+' units',waveSize(n)+' units'],13,span-96),mid,37,13,U.soft,span-96);
  let thin=h<285,top=thin?56:62,bh=clamp(h*.23,53,100),height=h-bh-top-18;
  let pw=w*(thin?.235:.305),start=24+pw,room=w-start-24;
  slab(9,top,w-18,height,false);

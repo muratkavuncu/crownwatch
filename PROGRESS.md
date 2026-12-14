@@ -1,5 +1,13 @@
 # Crownwatch
 
+## Rehber, mühür ve plan ekranlarında yazı genişliği (Claude)
+
+- [x] Kontrol: Rehberin dört sekmesi (Scouts, My keep, Tactics, Relics), 1–35 arası dalgalar ve her düşman sayfası 568×320'de normal ve büyük yazıyla tarandı. Toplam 3.734 yazı ölçüldü. Mühür ve plan ekranlarında sorun yok.
+- [x] Düzeltme: Rehberdeki "Ashen Crown · 34 units" satırı %88'e sıkışıyordu. Artık önce aradaki boşlukları daraltıyor, yine sığmazsa yalnızca "34 units" yazıyor.
+- [x] İnce ayar: `fitting()` artık %10'a kadar sıkışmayı kabul ediyor, çünkü 90 ve üstü genişlik rahat okunuyor. Böylece 844×390'da bölge adları kaybolmuyor ("Ashen Crown · 34 units"). Önceki turlardaki kısa biçimler de gerektiği yerde aynen çalışıyor: 568'de "★ Record" ve "W17 · 0:31", 844'te tam metin.
+- [x] Bilerek bırakılanlar: "Dread Marshal" başlığı %86 genişlikte, çünkü bir isim ve kısaltılamıyor. Okulun "Burn 16% per second for 1.8 seconds" satırı %88 genişlikte, çünkü kısaltınca süre bilgisi kaybolurdu.
+- [x] Konsolda hata yok.
+
 ## Sonuç ekranındaki notlar telefonda kısalıyor (Claude)
 
 - [x] Sorun: Zafer/kayıp ekranında, istatistik adı ile sayısı arasındaki dar boşluğa yazılan "★ New record" notu 568×320'de %78 genişliğe kadar sıkıştırılıyordu. Zafer ekranının diğer yazıları (Endless ve High Sovereign satırları dahil) zaten sığıyordu.
