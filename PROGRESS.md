@@ -1,5 +1,14 @@
 # Crownwatch
 
+## Endless zorluk eğrisi (Claude)
+
+- [x] Kod değişikliği yok; yalnızca ölçüm. Akıllı bot (`botRunSmart`, tohumlar i×7919, okul i%4) Endless modunda 60. dalgaya kadar devam edecek şekilde kopyalandı. Kopya geçici dosyada, depoya eklenmedi. Standard modda 10 koşu yapıldı.
+- [x] Sonuç: koşular 43, 43, 43, 43, 43, 43, 45, 45, 45 ve 49. dalgada bitti. İnceleme için üç koşu dalga dalga izlendi:
+  - Kale 42. dalgaya kadar %100 canda kalıyor. Sonra tek dalgada düşüyor; en uzun koşuda bu 49. dalgada oldu.
+  - Zararın tamamını koçbaşları (ram) veriyor. 43. dalgada bir koçbaşının canı 678 bin, bir vuruşu 1594; kalenin azami canı 2150. Yani iki vuruş yetiyor.
+- [x] Neden: Endless'ta düşman canı her dalgada ×1,156, saldırı ×1,078 büyüyor. Canlar yaklaşık 5 dalgada ikiye katlanıyor. Botun yükseltmeleri dolmamıştı (ör. can 15/30, zırh 9/18, güç 17/40), ama altın üstel büyümeye yetişemiyor.
+- [x] Değerlendirme: Endless'ın bir noktada bitmesi doğal. Sorun bitişin uyarısız olması: kale tam candan tek dalgada düşüyor. Yapılacaklar listesine bunun için bir denge maddesi eklendi. Liste bittiği için üç yeni madde daha eklendi.
+
 ## Sekme arka plana geçince (Claude)
 
 - [x] Kod değişikliği yok; yalnızca kontrol. Sekme ya da uygulama arka plana geçince (`visibilitychange` ve `pagehide`) oyun duruyor, açık paneller kapanıyor, kayıt alınıyor ve ses bağlamı askıya alınıyor. Geri dönünce ses devam ediyor ve müzik zamanlayıcısı yeniden eşitleniyor, böylece biriken notalar bir anda çalmıyor. Oyun duraklatılmış kalıyor; oyuncu kendisi devam ettiriyor.
