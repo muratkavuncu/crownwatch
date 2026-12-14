@@ -69,7 +69,7 @@ Work loop rules:
 - [x] (b340673) Enter on the result screen: when the keep has fallen or the campaign is won, Enter does the primary button (Try again / Endless mode), with an "Enter" tag on that button for mouse-type pointers.
 - [x] (05b54f7) Flawless wave notice: when a wave is cleared without the keep losing health, add "Flawless" to the cleared banner (no reward change, so no balance effect).
 - [x] (f980f81) Flawless waves in Records: count flawless waves across runs in the court save and show the total as a Records row.
-- [ ] Flawless count in Copy result: add "Flawless waves: N" to the shared run summary when N > 0.
+- [x] (e2b9fc6) Flawless count in Copy result: add "Flawless waves: N" to the shared run summary when N > 0.
 - [ ] Flawless streak: when two or more waves in a row are flawless, the cleared banner reads "Flawless ×N" (cosmetic only).
 - [ ] Records reload check: serve D:\Crownwatch on a fresh local port for testing (without touching D:\.claude) and confirm the court fields added this session (fast, flawless) survive a page reload.
 
