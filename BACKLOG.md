@@ -126,7 +126,7 @@ Work loop rules:
 - [x] (fc0efff, cards are there) Hint for wave 1 on desktop says "Use the cards below" instead of "Open Upgrades". Check that the desktop layout really shows upgrade cards at the bottom during wave 1 at 1440×900, so the hint points at something visible.
 - [x] (f5d5d95, cannot overlap) Break-card hint clash: check that the wave hint ribbon (top strip) never shows while the break card is open, since both explain what to do next. Measure across waves 1–10 with the frame-stepping method.
 - [x] (9421e53, no boss-wave hints) Boss waves and hints: waves 10, 20 and 30 have bosses, and teaching() is skipped while the boss bar is drawn. Check whether a hint due on a boss wave is lost or shown late, and whether that matters for hintText[10].
-- [ ] Pause during a hint: pause while the hint ribbon is showing and resume after 10 s. Check whether the ribbon's 5.1 s timer counted the paused time, so the player loses the hint.
+- [x] (af0219c) Pause during a hint: pause while the hint ribbon is showing and resume after 10 s. Check whether the ribbon's 5.1 s timer counted the paused time, so the player loses the hint.
 - [ ] Speed 2×/3× and hints: at 3× game speed, check that the hint ribbon still stays up for a readable time (it uses the UI clock, not game time) and that the strike crosshair is not rushed.
 
 ## Parked
