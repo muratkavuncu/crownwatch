@@ -149,7 +149,9 @@ Work loop rules:
 - [x] (c00dc9d, rules are fair; wave 45 captain is the step) Endless difficulty curve: run the seeded Endless sim (qa/endless.cjs, through Codex read-only since Node is not installed here) for a strong and an average build to wave 60, and check that each Endless rule (Iron Tide, Wolf Moon, Quickstep, Gilded Host) is a fair step rather than a sudden wall.
 - [x] (aa8c277, all paths save via storePrefs) Sound settings survive: check that mute and volume choices persist across a reload, a pause and a new run, and that the mute key and the settings toggle stay in sync.
 - [x] (f11f413, button only exists on the battle view) Gamepad on the break and draft: check that the gamepad's confirm button starts the next wave early only on the battle view, never while the relic draft or Upgrades sheet is open (the keyboard Enter already has this guard).
-- [ ] Endless captain scaling: in the in-browser Endless sim, 3 of 10 seeded runs die on wave 45, where the Banner Lord (shield, 5.4x HP) returns. Check how captain HP scales in Endless compared to normal foes, and whether the break card warns about the captain clearly enough (shield foes need Piercing).
+- [x] (440fcbe, scaling is by design; card now names the captain) Endless captain scaling: in the in-browser Endless sim, 3 of 10 seeded runs die on wave 45, where the Banner Lord (shield, 5.4x HP) returns. Check how captain HP scales in Endless compared to normal foes, and whether the break card warns about the captain clearly enough (shield foes need Piercing).
+- [ ] Counter tip ignores captains: scoutReport picks the suggested counter from base foe HP (counts × C.enemies[k][0]), so a captain wave like 45 (Banner Lord, a shield foe at 11x HP) suggests Power instead of Piercing. Weight the captain's kind by its HP multiplier and check the suggestion on waves 5/15/25/35/45.
+- [ ] Captain waves in the guide: check that the Scouts tab of the guide marks the captain on waves 35/45/55 the same way it does on 5/15/25.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
