@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Gamepad ile erken dalga başlatma kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Gamepad'in A tuşu yalnızca o anki ekranın butonlarından seçili olana basıyor. "Start now" butonu (`early-call`) 568×320'de de 1440×900'de de yalnızca savaş ekranında bu listede yer alıyor. Upgrades, kalıntı seçimi ve pause ekranlarında listede yok.
+- [x] `skip()` da kalıntı seçimi açıkken çalışmıyor; test sırasında 0 döndü. Yani gamepad, klavyedeki Enter kontrolüyle aynı şekilde korunuyor.
+- [x] Konsoldaki "navigator.vibrate" uyarıları testten kaynaklanıyor: betik gerçek bir dokunuş olmadan çalıştığı için tarayıcı titreşimi engelledi. Normal oyunda bu olmuyor.
+
 ## Ses ayarlarının kalıcılığı kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Sesi kapatma (M tuşu ve hoparlör butonu), Music ve Effects kaydırıcıları değiştiği anda `storePrefs()` ile kaydediliyor. Bu fonksiyon hem ayarları hem de ses kapalı bilgisini localStorage'a yazıyor. Oyun açılırken ikisi de geri okunuyor.
