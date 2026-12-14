@@ -4835,7 +4835,7 @@ class UI{
  // Desktop shortcut sheet, opened with ? or H; any key or click closes it.
  keyHelp(){
  const rows=[['Q',C.skills.rally.name],['E',C.skills.frost.name],['F','Strike the foe nearest the gate'],['T','Change Aim'],
- ['Z X C V B N , .','Buy upgrade card'],
+ ['Z X C V B N , .','Buy upgrade card'],['Enter','Call the next wave early'],
  ['1 / 2 / 3','Game speed'],['Space / Esc','Pause'],[MUTE_KEY.slice(3),'Mute sound'],['S','Slow motion'],['? / H','Show this list']];
  if(!compact&&H>=502&&W>=560)rows.push(['Gamepad','LB/RB skills · Y strike · A select · B back']);
  let rh=compact?Math.min(26,(H-76)/rows.length):38,w=Math.min(W-40,compact?380:520),h=rows.length*rh+(compact?64:84),x=(W-w)/2,y=(H-h)/2;
@@ -4995,6 +4995,8 @@ window.onkeydown=e=>{
  if(ui.sheet)ui.selected=k;
  ui.purchase(k);ui.draw();return
  }
+ // Enter calls the next wave early during the break, same as the early-call button.
+ if((e.code==='Enter'||e.code==='NumpadEnter')&&game.wave.rest&&game.state==='playing'&&!paused&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!ui.help&&ui.which()==='battle'){ui.control.skip();ui.draw();return}
  if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0||ui.plan&&e.code==='Escape'||ui.settings){if(e.code==='Escape'){goBack();ui.draw()}return}

@@ -1,5 +1,22 @@
 # Crownwatch
 
+## Enter ile sonraki dalgayı erken çağırma (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Enter ile sonraki dalgayı erken çağırma.
+  - Kumanda titreşimi.
+  - Oyun sonu özetinde en hızlı temizlenen dalga.
+- [x] Dalgalar arasındaki molada Enter tuşu (numerik klavyedeki Enter dahil), erken çağırma düğmesiyle aynı işi yapıyor: sonraki dalgayı hemen başlatıyor ve aynı altın ödülünü veriyor.
+- [x] Oyun duraklatılmışken, bir panel açıkken ya da dalga sürerken Enter'a basmak bir şey yapmıyor.
+- [x] Klavye yardım listesine "Enter · Call the next wave early" satırı eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1. dalgadan sonraki molada Enter'a basıldı: 2. dalga başladı ve 24 altın ödül verildi.
+- [x] Dalga başladıktan sonra basılan ikinci Enter bir şey yapmadı.
+- [x] 568×320 ve 1440×900 boyutlarında yardım listesi sığdı; 844×390'da yalnızca tuşun çalıştığı denendi.
+- [x] Konsolda hata yok.
+
 ## Masaüstünde dalga süresi (Claude)
 
 - [x] Masaüstünde, üst çubuktaki dalga ilerleme çizgisinin sağında, o dalganın ne kadar sürdüğünü gösteren küçük bir sayaç var (ör. "0:42"). Özellikle Endless modunda dalgayı ne kadar hızlı temizlediğini görmek isteyenler için eklendi.
