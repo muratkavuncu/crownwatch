@@ -655,7 +655,7 @@ class WaveManager{
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
  track('wave');if(!this.hurt)game.stats.flawless=(game.stats.flawless||0)+1;game.stats.streak=this.hurt?0:(game.stats.streak||0)+1;game.stats.bestStreak=Math.max(game.stats.bestStreak||0,game.stats.streak);{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
  pop(130,400,'+'+income+'g','#ffdf66',26);
- if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
+ if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');if(!this.hurt&&game.state!=='won')sound.play('flawless');save()
  }}
 }
 function val(k,extra=0){let a=C.upgrades[k];return a[5]+a[6]*(game.up.level[k]+extra)+benefit(k)}
@@ -2885,7 +2885,7 @@ const ensemble={
 // Short, locally synthesized instruments. Each sound is painted into a mono
 // buffer on first use. A busy volley only needs one source and one gain node.
 const strikeNames=['bow','crossbow','ballista','catapult','magic'];
-const sounds=new Set([...strikeNames,'coin','buy','forge','relic','click','deny','aim','midas','chop','boom','wall','clear','horn','rally','frost','victory','defeat','rupture','hit','death','heart']);
+const sounds=new Set([...strikeNames,'coin','buy','forge','relic','click','deny','aim','midas','chop','boom','wall','clear','horn','rally','frost','victory','defeat','rupture','hit','death','heart','flawless']);
 function compose(ac,name,kind,seed){
  const rate=24000,full=new Float32Array(rate*(name==='victory'||name==='defeat'?3:2));
  let used=0;
@@ -3018,6 +3018,8 @@ function compose(ac,name,kind,seed){
  string(0,a?330:220*k,.075,.81);break
  }
  case 'heart':rumble(0,.16,.11);rumble(.17,.11,.12);break;
+ // Flawless wave: three soft rising bells after the clear horn has spoken.
+ case 'flawless':chime(.42,1318,.03,.6);chime(.52,1661,.026,.7);chime(.62,1976,.024,.9);break;
  case 'aim':wood(0,560,.07);metal(.004,2640,.022);air(.002,.05,.05,3100,1200);break;
  case 'midas':
  metal(0,2093,.04);for(let i=0;i<4;i++)chime(.03+i*.055,[1568,1976,2349,3136][i],.05-i*.007,.4);

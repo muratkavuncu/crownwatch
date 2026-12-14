@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Flawless zili (Claude)
+
+- [x] Kale hasar almadan temizlenen dalgada, dalga sonu kornasından yaklaşık 0,4 saniye sonra üç notalı, yükselen, yumuşak bir zil çalıyor.
+- [x] Ses, oyunun kendi ses sentezleyicisinde üretiliyor (yeni bir `'flawless'` sesi), dışarıdan ses dosyası kullanılmıyor. Efekt ses seviyesi ayarına ve sessiz moda uyuyor.
+- [x] Son dalgada (zafer) zil çalmıyor; o anda zaten zafer müziği var.
+- [x] Oyun dengesi etkilenmiyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1. dalga hasarsız bitti: önce "clear", sonra "flawless" sesi çaldı.
+- [x] 2. dalgada kale hasar aldı: yalnızca "clear" çaldı.
+- [x] Ses motoru çalışır durumda (AudioContext "running") ve hata vermedi. Konsolda hata yok.
+- [x] Not: Ekranda görsel bir değişiklik olmadığı için farklı ekran boyutlarında kontrol yapılmadı. Sesin kulağa nasıl geldiği dinlenerek denenmedi.
+
 ## Kare süresi ölçümü (Claude) — kısmi
 
 - [x] Kodda değişiklik yok, yalnızca ölçüm yapıldı.
