@@ -147,7 +147,7 @@ Work loop rules:
 - [x] (c5d0c04, all fit) Confirm dialogs and quest toasts: run the width check on the erase-data and quit confirmations and on the daily quest complete notice at 568×320 with large text.
 - [x] (e0df363) Narrow-screen wording review: several labels now switch to short forms on phones ("★ Record", "Assault · Iron elite", pause header). Play a few waves at 568×320 and check that each short form still reads clearly, with no meaning lost.
 - [x] (c00dc9d, rules are fair; wave 45 captain is the step) Endless difficulty curve: run the seeded Endless sim (qa/endless.cjs, through Codex read-only since Node is not installed here) for a strong and an average build to wave 60, and check that each Endless rule (Iron Tide, Wolf Moon, Quickstep, Gilded Host) is a fair step rather than a sudden wall.
-- [ ] Sound settings survive: check that mute and volume choices persist across a reload, a pause and a new run, and that the mute key and the settings toggle stay in sync.
+- [x] (aa8c277, all paths save via storePrefs) Sound settings survive: check that mute and volume choices persist across a reload, a pause and a new run, and that the mute key and the settings toggle stay in sync.
 - [ ] Gamepad on the break and draft: check that the gamepad's confirm button starts the next wave early only on the battle view, never while the relic draft or Upgrades sheet is open (the keyboard Enter already has this guard).
 - [ ] Endless captain scaling: in the in-browser Endless sim, 3 of 10 seeded runs die on wave 45, where the Banner Lord (shield, 5.4x HP) returns. Check how captain HP scales in Endless compared to normal foes, and whether the break card warns about the captain clearly enough (shield foes need Piercing).
 
