@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Boss afişi ve uçuşan sayılar incelendi, değişiklik gerekmedi (Claude)
+
+- [x] Çizim sırası kontrol edildi: Önce savaş alanı ve uçuşan altın/hasar sayıları çiziliyor, boss afişi ve can çubuğu bunların üstüne geliyor. Afiş tam görünürken sayılar onun altında kalıyor.
+- [x] Veteran denemesinde görülen karışıklık, ekran görüntüsünün afiş solarken alınmasından kaynaklanıyordu. Afiş gelirken ve giderken yaklaşık 0,3 saniye yarı saydam oluyor. Aynı denemede tam görünür can çubuğunun ("Charge in 2.5s") üstünde sayı yoktu. Bu kısa geçiş için kod eklemeye değmez.
+
 ## Gamepad gezinme yedeği daraltıldı (Claude)
 
 - [x] Önceki turda eklenen yedek kuralı ("açı içinde düğme yoksa o yöndeki en yakın düğme") bütün ekranlarda tarandı. Bu kural yalnızca eskiden hiçbir şey yapmayan tuş basışlarını etkiliyor.
