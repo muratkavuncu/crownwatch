@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Ses ayarlarının kalıcılığı kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Sesi kapatma (M tuşu ve hoparlör butonu), Music ve Effects kaydırıcıları değiştiği anda `storePrefs()` ile kaydediliyor. Bu fonksiyon hem ayarları hem de ses kapalı bilgisini localStorage'a yazıyor. Oyun açılırken ikisi de geri okunuyor.
+- [x] M tuşu ve ayarlardaki hoparlör butonu aynı fonksiyonu (`control.mute`) çağırıyor, bu yüzden her zaman aynı durumu gösteriyorlar. Oyunu duraklatmak ya da yeni oyun başlatmak `muted` değerini değiştirmiyor.
+- [x] Not: Önizleme sayfayı `data:` adresiyle açtığı için localStorage burada kapalı. Bu yüzden sayfayı yenileyerek deneme yapılamadı; kontrol koddan yapıldı. Telefonda gerçek denemede sayfayı yenileyip ses ayarlarının korunduğuna bakılabilir.
+
 ## Endless zorluk eğrisi ölçüldü, değişiklik gerekmedi (Claude)
 
 - [x] Yöntem: Bu makinede Node yok, Codex'te de yok. Bu yüzden `qa/endless.cjs`'deki akıllı botu (aynı tohumlar: i×7919, okul i%4) tarayıcıdaki oyuna taşıdım. Bot 30. dalgayı kazanınca Endless'a devam ediyor ve kaybedene kadar oynuyor. 10 koşu yapıldı, her biri yaklaşık 2 saniye sürdü.
