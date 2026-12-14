@@ -54,7 +54,7 @@ Work loop rules:
 - [x] (af5fe9d) Range ring feedback: after buying Range (and while hovering the Range card on desktop), draw the tower's attack radius as a soft gold ring on the battlefield for about 1.5 s, so the upgrade's effect is visible. No balance change.
 - [x] (cf2fce1) Boss bar half-health marker: draw a small notch at 50% on the boss health bar, since every boss changes behaviour there (counsel text already says so). Flash the notch when the boss crosses it.
 - [x] (a6e7d02) Gamepad support (desktop): left stick or d-pad moves a focus highlight across buttons, A presses, B goes back/pauses, LB/RB cast Rally and Frost Bell, Start pauses. Use the Gamepad API with polling in the main loop; no effect when no pad is connected.
-- [ ] Restart from the pause menu: next to Main menu, a "Restart" button (two-tap confirm) that starts the same mode and seal again, so a bad opening does not need a trip through the menus.
+- [x] (0c7994d) Restart from the pause menu: next to Main menu, a "Restart" button (two-tap confirm) that starts the same mode and seal again, so a bad opening does not need a trip through the menus.
 - [ ] Low keep heartbeat: while the keep is under 30% health, play a soft synthesized heartbeat every ~0.9 s (through the existing sound helpers, respects the effects volume and mute), speeding up under 15%.
 - [ ] Wave timer in the HUD on desktop: a small "0:42" since the wave started next to the wave number at w≥700, to help players judge their clear speed in Endless.
 
