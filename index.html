@@ -381,7 +381,7 @@ class Tower{
  constructor(){this.hp=C.upgrades.hp[5];this.weapon=new Weapon()}
  tick(dt){this.hp=Math.min(val('hp'),this.hp+val('regen')*dt);this.weapon.tick(dt);game.strikeCd=Math.max(0,(game.strikeCd||0)-dt);
  let on=lastStand();if(on&&!standOn)ui.message('Last Stand   ◆   volleys +'+Math.round(game.relic('stand')*100)+'%');standOn=on}
- hurt(d,source){ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');buzz(18);pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
+ hurt(d,source){game.wave.hurt=true;ui.hurt(source);let n=Math.max(1,(d-val('armor'))*(1-game.relic('ward')));this.hp-=n;ui.taken=(ui.taken||0)+n;sound.play('wall');buzz(18);pop(171,335,'−'+Math.round(n),prefs.safe?safeColors.hurt:'#ff9777',24);burst(221,418,'#edd098',7)}
 }
 class Game{
  constructor(){this.veteran=false;this.aim=0;this.strikeCd=0;this.counted=0;this.played=0;this.timed=0;this.winCounted=false;this.runId=0;this.relics=[];this.offer=[];this.timers={rally:0,frost:0};this.tower=new Tower();this.up=new UpgradeSystem();this.wave=new WaveManager();this.enemies=[];this.shots=[];this.gold=C.gold;this.stats={kills:0,earned:0,hit:0};this.time=0;this.id=0;this.state='playing'}
@@ -622,7 +622,7 @@ function scouts(n){
 }
 class WaveManager{
  constructor(){this.num=0;this.rest=0;this.left=0;this.timer=0;this.endless=false;this.begin()}
- begin(){this.num++;this.elapsed=0;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num);
+ begin(){this.num++;this.elapsed=0;this.hurt=false;this.left=waveSize(this.num);this.total=this.left;this.timer=0;this.rest=0;this.roster=rosterFor(this.num);
  // Both Start and the break timer reach here, as does the initial wave.
  const bit=1<<25;
  if(this.num>1&&game.state==='playing'&&!(prefs.tips&bit)){
@@ -652,7 +652,7 @@ class WaveManager{
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
  let income=C.waveGold+C.waveGrowth*this.num+interest();game.earn(income);
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
- track('wave');{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
+ track('wave');if(!this.hurt)game.stats.flawless=(game.stats.flawless||0)+1;{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
  pop(130,400,'+'+income+'g','#ffdf66',26);
  if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
  }}
@@ -4471,7 +4471,7 @@ class UI{
  let key=w.num*2+(w.rest?1:0);
  if(this.eventKey===key)return;
  this.eventKey=key;this.eventAt=this.clock;
- this.eventName=w.rest?'Wave '+w.num+' cleared':endlessMod(w.num)?'Wave '+w.num+'  ·  '+endlessMod(w.num)[0]:w.num%10===0?C.phase.names[C.bosses[(w.num/10-1)%3]]:C.assault.waves.includes(w.num)?'Assault wave '+w.num:officer(w.num)?officer(w.num)[1]:'Wave '+w.num+'  ·  '+C.regions[province(w.num)][1];
+ this.eventName=w.rest?'Wave '+w.num+' cleared'+(w.hurt?'':'  ·  Flawless'):endlessMod(w.num)?'Wave '+w.num+'  ·  '+endlessMod(w.num)[0]:w.num%10===0?C.phase.names[C.bosses[(w.num/10-1)%3]]:C.assault.waves.includes(w.num)?'Assault wave '+w.num:officer(w.num)?officer(w.num)[1]:'Wave '+w.num+'  ·  '+C.regions[province(w.num)][1];
  if(!w.rest&&this.callReward){
  this.eventName+='    +'+this.callReward+'g';this.callReward=0
  }

@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Hasarsız dalga: "Flawless" (Claude)
+
+- [x] Kale hiç hasar almadan temizlenen dalgada, mola kartındaki yazı "Wave 1 cleared · Flawless" oluyor.
+- [x] Yalnızca bir bilgi notu; ek ödül yok, oyun dengesi değişmiyor.
+- [x] Kale her hasar aldığında o dalga "hasarlı" olarak işaretleniyor; işaret her dalganın başında sıfırlanıyor.
+- [x] Bir sonraki madde (Records'ta Flawless sayısı) için oyun içinde `game.stats.flawless` sayacı da tutulmaya başlandı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1. dalga hasarsız bitti: "Wave 1 cleared · Flawless" yazdı ve sayaç 1 oldu.
+- [x] 2. dalgada kaleye 5 hasar verildi: yazı "Wave 2 cleared" oldu, sayaç 1'de kaldı.
+- [x] Yazı 568×320 ve 1440×900 boyutlarında kartın içine sığdı. Konsolda hata yok.
+- [x] Not: 844×390'da kontrol edilmedi.
+
 ## Sonuç ekranında Enter (Claude)
 
 - [x] Listeye üç yeni madde eklendi:
