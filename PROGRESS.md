@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Boss dalgalarında ipucu kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] İpuçları yalnızca 1–8. dalgalarda var. Boss dalgaları olan 10, 20 ve 30 için ipucu tanımlı değil, bu yüzden boss çubuğunun bir ipucunu gizlemesi mümkün değil.
+- [x] Boss, dalga başladıktan sonra 10. dalgada 8,7 s, 20. dalgada 9,6 s, 30. dalgada 7,8 s'de çıkıyor. İpucu şeridi ise yaklaşık 6,8 s'de kayboluyor. Yani ileride boss dalgalarına ipucu eklense bile, boss çubuğu belirmeden önce ipucu ekrandan çıkmış olur.
+
 ## İpucu şeridi ve mola kartı aynı anda çıkmıyor, değişiklik gerekmedi (Claude)
 
 - [x] Dalga ipucu şeridi, dalga başladıktan yaklaşık 1,7 saniye sonra çıkıyor ve 6,8 saniyede kayboluyor. Mola kartı ise ancak dalga bittiğinde açılıyor.
