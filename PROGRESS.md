@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Yeniden başlatınca dalga ipucu kaybolmuyor, değişiklik gerekmedi (Claude)
+
+- [x] Yeni bir oyun başlarken çağrılan `ui.reset()`, ipucu durumunu (`tipWave`, `pendingTip`) zaten sıfırlıyor. 120. turda listeye eklenen bu madde yanlış bir gözleme dayanıyordu.
+- [x] Kontrol: 1. dalga ipucu çıkmadan önce oyun yeniden başlatıldı. İpucu durumu temizlendi ve 1. dalga ipucu yeniden, dalga başladıktan 1,72 saniye sonra çıkacak şekilde ayarlandı.
+
 ## Hızlandırılmış oyunda ipuçları kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] İpucu şeridi ve vuruş nişangâhının süresi oyun zamanına değil gerçek zamana bağlı. Bu yüzden oyun 2× ya da 3× hızda oynanırken de şerit 5,1 saniye, nişangâh 2,2 saniye ekranda kalıyor.
