@@ -82,7 +82,7 @@ Work loop rules:
 - [x] (6630ab0) Balance snapshot: run the seeded bot sim (10 seeds, Standard and Veteran) on the current build and record where runs end. Report only; flag any wave where deaths cluster as a new item.
 - [x] (7ca4113, partial: real rAF frames not measured, pane hidden) Frame-time check: many rounds of features have landed since 9505178. Re-measure frame time at 3× with a crowded late wave and confirm the adaptive caps still hold under 16 ms.
 - [x] (cc176b6) Flawless chime: a short, quiet synthesized chime when a wave clears flawless (through the existing sound switch, respecting the effects volume), so the feat is heard as well as read.
-- [ ] Daily quest rollover check: simulate a new day (court.day changes) mid-session and in a saved file; confirm progress resets, crowns and honors stay, and the Quests tab redraws.
+- [x] (1a4d1e2) Daily quest rollover check: simulate a new day (court.day changes) mid-session and in a saved file; confirm progress resets, crowns and honors stay, and the Quests tab redraws.
 - [ ] First-run playtest at 568×320: fresh save, play waves 1–3 as a new player would (taps only), and note every moment of confusion as new items.
 - [ ] Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
 
