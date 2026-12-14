@@ -1,5 +1,12 @@
 # Crownwatch
 
+## Üçüncü deneme oyunu: 11–20. dalgalar, 1440×900 (Claude)
+
+- [x] Kod değişikliği yok. Kademe alan ve yetenekleri kullanan bir oyuncu, fare ve klavyeyle 20. dalgaya kadar oynatıldı. 10. ve 15. dalga sonrasındaki kalıntı seçimleri ekranda incelendi.
+- [x] İyi çalışanlar: Kademe 3 (9. dalga) ve kademe 4 (16. dalga) zamanında alındı. Ateşli oklar kademe 3'ten sonra satın alınabildi. 11–20. dalgalar hasarsız geçti. Kalıntı kartları büyük ekranda okunaklı.
+- [x] Bulunan hata: Kalıntı seçim ekranında 1–3 tuşları kart seçmiyor, oyun hızını değiştiriyor. 3'e basınca oyun sessizce 3× hıza geçti. Klavyeyle kalıntı seçmenin de bir yolu yok. Yapılacaklar listesine en üste eklendi.
+- [x] Konsoldaki iki `navigator.vibrate` uyarısı testten kaynaklanıyor (bu sayfa yüklemesinde titreşim taklit edilmemişti); oyunun hatası değil.
+
 ## Endless artık kademeli bitiyor (Codex, Claude inceledi)
 
 - [x] Değişiklik yalnızca Endless modunu, yani 30. dalgadan sonrasını etkiliyor. Her düşmanın bir vuruşu, saldırı aralığının her saniyesi için en fazla 55 hasarla sınırlandı. Koçbaşları dalga başına daha hızlı yürüyor (en fazla 3 kat). Ayarlar `C.endlessDps`, `C.endlessRamSpeed` ve `C.endlessRamMax` olarak eklendi. Kod Codex'e yazdırıldı; farkı Claude inceledi ve açıklama satırını netleştirdi.
