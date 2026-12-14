@@ -1,5 +1,15 @@
 # Crownwatch
 
+## İlk taç ödülü açıklanıyor (Claude)
+
+- [x] Bir dalga temizlenip ilk kez taç kazanıldığında (dalga arası kartında "+1 crown") bir kerelik ipucu çıkıyor: "Crowns carry over: spend them in the Royal court". Böylece yeni oyuncu tacın oyun sonrasına kalan bir ödül olduğunu ve nerede harcanacağını öğreniyor.
+- [x] Ekranda başka bir bildirim (ör. "Unlocked · Sea Glass") varken ipucu bekliyor, o bildirim bitince çıkıyor. Kalıntı seçimi, yükseltme paneli ya da duraklatma açıkken çıkmıyor. Bir kez gösterilince tekrarlanmıyor. Ayarlardaki "Reset tips" ile sıfırlanıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 5. dalga sonunda ipucu önce bekledi (kalıntı seçimi ve "Unlocked" bildirimi vardı), ardından çıktı.
+- [x] 568×320: tek satır, nişangâhın sağında. 844×390 ve 1440×900: ortada, okunaklı. İkinci kez çıkmadı. Konsolda hata yok.
+
 ## Sonraki kademe için altın biriktirme ipucu (Claude)
 
 - [x] Dalga arasında şu durum oluşunca bir kez ipucu çıkıyor: sonraki silah kademesinin seviye şartı tamam ama altın yetmiyor. Metin: "Crossbow is ready: save 171 more gold to unlock it" (kademe adı ve eksik altın o anki duruma göre yazılıyor). İpucu 5 saniye ekranda kalıyor.

@@ -3803,6 +3803,10 @@ class UI{
  const tb=1<<26,nx=C.tiers[game.up.tier+1];
  if(nx&&game.state==='playing'&&game.wave.rest>0&&!game.offer.length&&!this.sheet&&this.hall<0&&!paused&&!(prefs.tips&tb)&&!(this.notice&&this.clock<this.until)&&game.up.points>=nx[1]&&game.gold<nx[2]){
  this.message(nx[0]+' is ready: save '+(nx[2]-game.gold)+' more gold to unlock it');this.until=performance.now()+5000;this.wake(this.until);prefs.tips|=tb;storePrefs()}
+ // One-time cue on the first crown earned at a clear: say what crowns are for.
+ const cb=1<<27;
+ if(this.purse>0&&game.state==='playing'&&game.wave.rest>0&&!game.offer.length&&!this.sheet&&this.hall<0&&!paused&&!(prefs.tips&cb)&&!(this.notice&&this.clock<this.until)){
+ this.message('Crowns carry over: spend them in the Royal court');this.until=performance.now()+5000;this.wake(this.until);prefs.tips|=cb;storePrefs()}
  if(this.hall>=0||this.sheet||!this.notice||this.clock>=this.until||this.settings||this.help||paused||game.offer.length||game.state!=='playing')return;
  let a=this.bad,s=compact?1:1.3,wide=Math.min(W-20,300*s),h=36*s;
  let x=(W-wide)/2,y=compact?H-100:545;
