@@ -2853,7 +2853,8 @@ function buzz(ms){if(!prefs.buzz||!canBuzz&&!padRumble())return;let t=performanc
 function padRumble(){try{return pad.index>=0&&navigator.getGamepads()[pad.index]?.vibrationActuator||null}catch{return null}}
 // Mirror phone vibration on the pad: the on-times of a pattern add up to one short dual-rumble pulse.
 function rumble2(ms){let a=padRumble();if(!a)return;let d=Array.isArray(ms)?ms.reduce((s,v,i)=>i%2?s:s+v,0):ms;try{a.playEffect('dual-rumble',{duration:Math.min(400,d),strongMagnitude:.6,weakMagnitude:.4})?.catch?.(()=>{})}catch{}}
-function applyPalette(){C.schools.forEach((s,i)=>s.color=prefs.safe?safeColors.schools[i]:baseSchools[i])}
+// Seal icons and status glows are painted once in the school colours, so redraw them when the palette flips.
+function applyPalette(){C.schools.forEach((s,i)=>s.color=prefs.safe?safeColors.schools[i]:baseSchools[i]);if(atlas.has('seal0')){for(let i=0;i<4;i++){atlas.delete('runeGlow'+i);atlas.delete('seal'+i)}schoolArt()}}
 applyPalette();
 function reduced(){return prefs.reduce??!!motionQuery?.matches}
 function storePrefs(){try{localStorage.setItem(settingsKey,JSON.stringify(prefs));localStorage.setItem(key+'mute',+muted)}catch{}}

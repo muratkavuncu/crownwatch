@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Renk körlüğü modu açılınca mühür ve durum ışıkları da renk değiştiriyor (Claude)
+
+- [x] Hata: Ayarlar'dan "Colour-safe" açıldığında arayüz renkleri değişiyordu. Ancak mühür simgeleri ve düşmanların üzerindeki buz ve zehir ışıkları sayfa yeniden açılana kadar eski renklerinde kalıyordu. Bu görüntüler oyun açılırken bir kez çizilip saklanıyordu.
+- [x] Düzeltme: renk paleti her değiştiğinde dört okulun mühür ve ışık görüntüleri yeniden çiziliyor.
+- [x] Kontrol: ayar açılıp kapatıldığında buz ışığının rengi her iki yönde de doğru değişiyor; açıkken renk #56b4e9, kapalıyken #84efff. 844×390'da yanan düşmanlarda turuncu alev, donmuş düşmanlarda mavi ışık var ve ikisi kolayca ayırt ediliyor. Konsolda hata yok.
+
 ## Kraliyet sarayı sekmeleri büyük yazıyla kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] 568×320'de büyük yazı açıkken sarayın dört sekmesi kontrol edildi; hiçbirinde taşan ya da kesilen yazı yok:
