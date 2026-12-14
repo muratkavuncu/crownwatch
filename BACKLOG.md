@@ -62,7 +62,7 @@ Work loop rules:
 - [x] (d6fdf35) Fastest wave in the run summary: track the quickest cleared wave (number and time, from the new wave timer) and show it on the result screen and in Copy result.
 - [x] (7e81e38) Pause when the gamepad disconnects: if the pad in use goes away mid-battle, pause the game and say why, so a flat battery does not cost the keep.
 - [x] (0816a79) Enter label on the early-call button (desktop): show a small "Enter" key tag on the break card's early-call button at W≥700, like the card key labels.
-- [ ] All-time fastest wave in Records: keep the quickest wave clear across runs in the court save and show it as a Records row.
+- [x] (662d611) All-time fastest wave in Records: keep the quickest wave clear across runs in the court save and show it as a Records row.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
