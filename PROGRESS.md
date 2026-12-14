@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Endless boss canları incelendi, değişiklik gerekmedi (Claude)
+
+- [x] Önceki turda eklenen maddenin varsayımı ölçümle doğrulanmadı. Endless boss'ları dalgalara göre öteki düşmanlardan daha yavaş güçleniyor (geç dalga büyümesi onlara uygulanmıyor). Bir dalgadaki toplam düşman canının da küçük bir kısmını oluşturuyorlar: 40. dalgada 3,7 milyonun 0,5 milyonu, 50. dalgada 32 milyonun 2,7 milyonu. 41–49 ve 51–53. dalgalarda boss hiç yok.
+- [x] Bot koşuları 45, 49, 51 ve 52 gibi boss'suz dalgalarda bitiyor. Endless'ı bitiren boss'lar değil, düşmanların toplam canının her dalga yaklaşık %16 artması; bu da modun amacına uygun. 7,7 milyon canlı kral 50. dalgada yok, o dalganın boss'u ejderha.
+- [x] Liste boşaldığı için oyunu ve önceki incelemeleri temel alarak dört yeni madde eklendi.
+
 ## Endless'a geçişte hasar artık yumuşak düşüyor (Claude)
 
 - [x] Endless hasar sınırı artık 31–35. dalgalar boyunca yavaş yavaş devreye giriyor (`C.endlessEase`). Önceden bir koçbaşı vuruşu 30. dalgada 600'ken 31. dalgada birden 165'e düşüyordu. Şimdi 30. dalgadan itibaren 600 → 551 → 400 → 165 şeklinde azalıyor; 31. dalga artık 30. dalgadan hafif vurmuyor.
