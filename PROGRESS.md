@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Diğer süreli mesajlar incelendi, değişiklik gerekmedi (Claude)
+
+- [x] Ekranın altında beliren bildirimler Upgrades ekranı açıkken de görünüyor. Upgrades ekranı, o an geçerli bildirimi kendi alt kısmında gösteriyor. Bu yüzden geliştirme alırken gelen "Gold left unspent" gibi uyarılar kaybolmuyor.
+- [x] 5 saniyelik kademe ve kaptan ipuçları yalnızca Upgrades ekranı kapalıyken ve oyun duraklatılmamışken çıkıyor. Tek seferlik ipuçları (4 saniye) oyun olaylarıyla tetikleniyor ve oyun duraklatılmışken bu olaylar yaşanmıyor.
+- [x] Geriye yalnızca 1,45 saniyelik kısa bildirimler ve 1,64 saniyelik dalga afişi kalıyor. Bunlar ancak oyuncu tam o anda oyunu kendisi duraklatırsa kaçırılabilir; bu kabul edilebilir. Dalga ipucundaki gibi oyuncunun haberi olmadan tükenen bir öğretici mesaj yok.
+
 ## Endless rekorları kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Records ekranında "Best Endless wave" satırı var. Bu değer, oyunu kaydeden `save()` fonksiyonunda güncelleniyor. `save()` her dalga başında, her yetenek kullanımında ve oyun duraklatıldığında çağrılıyor. Bu yüzden pause menüsünden çıkılsa bile en iyi Endless dalgası kaybolmuyor. Standart rekor da aynı yerde güncelleniyor.
