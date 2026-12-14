@@ -100,7 +100,8 @@ Work loop rules:
 - [x] (df4b9b1) Third playtest, waves 11–20 at 1440×900 with mouse and keyboard only: note anything unclear about tiers 3–4, fire arrows, and the second relic draft, and file findings.
 - [x] (f3fd964) Large text setting: turn on the large-text option and check the shop, break card, result screen, and Records at 568×320 for clipped or overlapping text.
 - [x] (2bccad7) Resume a saved run: on a local server, reload mid-wave and mid-break; confirm wave, gold, HP, relics, seal, upgrades, and the flawless streak come back as they were.
-- [ ] Endless boss and wave-31 step: the Endless hit cap also applies to bosses (wave 40 ogre hits for 110) and drops a ram's hit from 600 at wave 30 to 165 at wave 31. Consider exempting bosses from the cap or easing the cap in over waves 31–35; check with the Endless sim that the gradual ending stays.
+- [x] (4f1dbfd) Endless boss and wave-31 step: the Endless hit cap also applies to bosses (wave 40 ogre hits for 110) and drops a ram's hit from 600 at wave 30 to 165 at wave 31. Consider exempting bosses from the cap or easing the cap in over waves 31–35; check with the Endless sim that the gradual ending stays.
+- [ ] Endless boss health: Endless bosses skip the late-wave growth cap and reach 7.7M HP (king, wave 50) against about 20k damage per second, so a boss wave is lost by waiting it out rather than by fighting. Look at boss health past wave 30 (for example the same growth as other foes, or a kill-or-pass timer) and check with qa/endless.cjs that runs still end gradually.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
