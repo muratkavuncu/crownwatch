@@ -4957,7 +4957,7 @@ function pollPad(now){
  if(press)sound.init();
  pad.visible=true;let b=focused(),battle=ui.screen==='battle'&&!ui.keys;
  if(press&PAD.B){if(ui.keys)ui.keys=false;else goBack()}
- else if(press&PAD.START){if(battle||!ui.keys&&ui.screen==='pause')paused=!paused}
+ else if(press&PAD.START){if(battle||!ui.keys&&ui.screen==='pause')paused=!paused;else if(!ui.keys&&(ui.screen==='won'||ui.screen==='lost')){sound.play('click');ui.primary()}}
  else if(press&PAD.A){
  if(b){mx=b.x+b.w/2;my=b.y+b.h/2;sound.play(b.id==='aim'?'aim':'click');b.fn();mx=my=-1}
  }else{

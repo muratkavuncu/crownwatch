@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Gamepad: sonuç ekranında Start (Claude)
+
+- [x] Oyun sonu ekranında gamepad'in Start tuşu artık büyük düğmeye basıyor: kale düştüyse "Try again", oyun kazanıldıysa "Endless mode". Klavyedeki Enter da aynı işi yapıyor.
+- [x] Savaşta ve duraklatma ekranında Start eskisi gibi duraklatıp devam ettiriyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sahte bir gamepad ile 844×390'da denendi. Veteran modda kale düşürüldü; Start'a basılınca oyun 1. dalgadan yine Veteran modda başladı.
+- [x] Savaş sırasında Start'a ikinci kez basılınca oyun normal şekilde duraklatıldı. Konsolda hata yok.
+- [x] Not: Ekranda görsel bir değişiklik olmadığı için öteki ekran boyutlarına bakılmadı. Gerçek bir gamepad ile denenmedi.
+
 ## Rehber kitapta Flawless (Claude)
 
 - [x] Rehber kitabın "Relics" sayfasındaki yeni sistemler listesine bir satır eklendi: "Flawless: clear a wave with no keep damage. Shown in Records; no reward."
