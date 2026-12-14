@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Kalıntı seçimi ve dalga ipucu çakışmıyor, değişiklik gerekmedi (Claude)
+
+- [x] Kalıntı seçimi, 5. dalga bitip mola başladığında açılıyor (molanın 12 saniyesi kalmışken). 6. dalganın ipucu ise ancak 6. dalga başlayınca sıraya giriyor, yani seçim kapandıktan sonra. Bu yüzden ipucu kalıntı kartlarının altında kalmıyor.
+- [x] 5. dalganın ipucu o sırada hâlâ ekranda olsaydı bile süresi bekletilirdi, çünkü seçim ekranı savaş ekranı sayılmıyor (122. turdaki düzeltme).
+- [x] Liste boşaldığı için yeni maddeler eklendi.
+
 ## Vuruş nişangâhı dersi de Upgrades/pause arkasında bekliyor (Claude)
 
 - [x] Hata: Vuruş nişangâhı dersi yaklaşık 2,2 saniye sürüyor ve süresi gerçek zamana göre işliyordu. Ders başladıktan hemen sonra Upgrades ekranı açılırsa (ya da oyun duraklatılırsa) süre arkada dolmaya devam ediyordu. Oyuncu savaş ekranına dönünce ders, gösterilmeden "görüldü" olarak işaretleniyordu ve bir daha çıkmıyordu.
