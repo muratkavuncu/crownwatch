@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Günlük görevlerin yapılabilirliği kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Görev havuzunda altı görev var: 45 düşman, 5 dalga, 4 yetenek, 10 geliştirme, 2 silah kademesi, 2 kaptan. Her gün üç görev seçiliyor. Görevlerdeki ilerleme gün boyunca oyunlar arasında korunuyor, her oyunda sıfırlanmıyor.
+- [x] En zor görev "Defeat 2 captains". Kaptanlar yalnızca 5., 15. ve 25. dalgalarda çıkıyor. Yine de 5. dalgayı geçemeyen yeni bir oyuncu bile iki oyunda bu görevi bitirebilir. Kademe 2 ve 3 önceki denemelerde 4. ve 9. dalgada alındı, diğer görevler de erken bir oyunda tamamlanıyor. Bir oyuncunun hiç bitiremeyeceği bir görev yok.
+
 ## Kalıntı açıklamaları kodla karşılaştırıldı, değişiklik gerekmedi (Claude)
 
 - [x] 17 kalıntının kartlarındaki sayılar, kodun gerçekte uyguladığı değerlerle tek tek karşılaştırıldı. Hepsi birebir uyuyor:
