@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Büyük yazı ayarında sonuç ekranı düzeltildi (Claude)
+
+- [x] Büyük yazı açıkken 568×320'de mağaza, dalga arası kartı, sonuç ekranı ve Rekorlar kontrol edildi. Mağaza, dalga arası kartı ve Rekorlar sığıyordu.
+- [x] Sonuç ekranında iki çakışma vardı, ikisi de düzeltildi:
+  - "Waves cleared" yazısı yanındaki "1 flawless" notunun üstüne biniyordu. Satırda yan not (hasarsız dalga, en hızlı dalga, yeni rekor) varsa etiketin genişliği artık o notun başladığı yere kadar sınırlı.
+  - Sağ paneldeki "First relic after wave 5" satırı, altındaki "Tap for damage by source" ipucuna değiyordu. İpucu gösterildiğinde üstteki iki satır biraz yukarı kaydırılıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sonuç ekranı 568×320, 844×390 ve 1440×900'de büyük yazıyla çakışmasız. Konsolda hata yok.
+
 ## Kalıntı klavyeyle seçilebiliyor (Claude)
 
 - [x] Kalıntı seçim ekranında 1, 2 ve 3 tuşları o sıradaki kartı seçiyor, Enter seçili kalıntıyı alıyor. Bu ekranda sayı tuşları artık oyun hızını değiştirmiyor. Başka her yerde hız tuşları eskisi gibi çalışıyor.
