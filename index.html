@@ -4557,6 +4557,11 @@ class UI{
  bottom-=small?24:36;
  type(info,w/2,bottom+(small?14:20),small?13:15,win?U.text:U.warning,w-28)
  }
+ else if(this.padLostAt===game.time){
+ // Paused by a lost controller; game time has not moved since, so this is still that pause.
+ bottom-=small?24:36;
+ type('Controller disconnected  ·  Reconnect it, then Resume',w/2,bottom+(small?14:20),small?13:15,U.warning,w-28)
+ }
  else if(game.oath){
  // While paused, the daily quests: how many are done and the next one's progress.
  refreshDay();let done=[0,1,2].filter(i=>court.progress[i]>=goal(i)[1]).length,next=[0,1,2].find(i=>court.progress[i]<goal(i)[1]);
@@ -4918,7 +4923,10 @@ function pollPad(now){
  try{pads=navigator.getGamepads()}catch{pads=[]}
  let p;
  for(let a of pads)if(a&&a.connected!==false&&a.mapping==='standard'){p=a;break}
- if(!p){let dirty=pad.visible;pad.poll=pad.visible=false;pad.index=-1;return dirty}
+ if(!p){let dirty=pad.visible,lost=pad.index>=0&&game.state==='playing'&&!paused&&!portrait;pad.poll=pad.visible=false;pad.index=-1;
+ // The pad in use went away mid-battle (battery, cable): pause so the keep is not left undefended.
+ if(lost){paused=true;ui.padLostAt=game.time;dirty=true}
+ return dirty}
  if(pad.index!==p.index){pad.index=p.index;pad.held=pad.dir=0;pad.id=null}
  let held=0;
  for(let i=0;i<16;i++)if(p.buttons[i]?.pressed)held|=1<<i;

@@ -1,5 +1,22 @@
 # Crownwatch
 
+## Kumanda bağlantısı kopunca oyunun durması (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Kumanda bağlantısı kopunca oyunun durması.
+  - Erken çağırma düğmesinde "Enter" etiketi.
+  - Records ekranında tüm zamanların en hızlı dalgası.
+- [x] Kullanılan kumandanın bağlantısı savaş sırasında koparsa (pil biterse, kablo çıkarsa) oyun kendiliğinden duruyor. Böylece kale korumasız kalmıyor.
+- [x] Duraklatma ekranında, uyarı renginde "Controller disconnected · Reconnect it, then Resume" yazısı çıkıyor. Oyun devam ettirildiğinde bu yazı kayboluyor; sonraki duraklatmalarda görünmüyor.
+- [x] Bağlantı kopunca kumanda takibi duruyor, bu yüzden oyun tekrar tekrar durdurulmuyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sahte bir kumandayla denendi: kumanda kaldırılınca oyun durdu ve yazı göründü.
+- [x] Oyun devam ettirilip yeniden duraklatıldığında yazı görünmedi. Kumanda olmadan da oyun tekrar durmadı.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında yazı sığdı. Konsolda hata yok.
+- [x] Gerçek bir kumandayla henüz denenmedi.
+
 ## Oyun sonu özetinde en hızlı dalga (Claude)
 
 - [x] Oyun boyunca, en kısa sürede temizlenen dalganın numarası ve süresi kaydediliyor. Süre, yeni dalga sayacından alınıyor.
