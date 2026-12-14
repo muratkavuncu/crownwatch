@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Records'ta en uzun Flawless serisi (Claude)
+
+- [x] Listeye dört yeni madde eklendi:
+  - En uzun Flawless serisi.
+  - Sonuç ekranında Flawless sayısı.
+  - Rehber kitapta Flawless açıklaması.
+  - Gamepad'deki Start düğmesinin sonuç ekranında büyük düğmeye basması.
+- [x] Çevrimdışı çalışmayı sağlayan dosya (`sw.js`) zaten her açılışta önce internetten güncel sürümü alıyor. Bu yüzden "güncelleme hazır" uyarısı listeye eklenmedi.
+- [x] Oyunlar arası en uzun Flawless serisi `court.rec.streak` alanında tutuluyor. Mevcut kayıt doğrulaması bu alanı da kontrol ediyor.
+- [x] Records ekranına yeni satır eklenmedi. Seri, mevcut satırın değerine yazılıyor ("128 · best ×12"). Satır adı da sığması için "Flawless waves" olarak kısaltıldı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Üç dalga hasarsız, dördüncüsü hasarlı oynandı. Kayıt iki kez yapıldı. Sonuç: toplam 3, en uzun seri 3; ikinci kayıt sayıları artırmadı.
+- [x] Değerler büyükken (128 · best ×12) satır adının eski uzun hali 568×320'de değerle çakışıyordu. Kısaltılınca 568×320, 844×390 ve 1440×900'de sığdı. Konsolda hata yok.
+
 ## Records kayıtları sayfa yenilenince korunuyor mu? (Claude)
 
 - [x] Kod değişikliği yok; yalnızca test.

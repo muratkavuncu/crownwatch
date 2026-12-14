@@ -209,7 +209,7 @@ let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
 // Build label for bug reports: the page's own last-modified date (the deploy date on GitHub Pages).
 const BUILD=(()=>{let d=new Date(document.lastModified);return isNaN(d)?'':'Build '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0,flawless:0},dmg:{},casts:{},fast:null,runs:[]};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0,flawless:0,streak:0},dmg:{},casts:{},fast:null,runs:[]};
 const castKeys=['rally','frost','strike'];
 let courtDirty=false;
 try{
@@ -652,7 +652,7 @@ class WaveManager{
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
  let income=C.waveGold+C.waveGrowth*this.num+interest();game.earn(income);
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
- track('wave');if(!this.hurt)game.stats.flawless=(game.stats.flawless||0)+1;game.stats.streak=this.hurt?0:(game.stats.streak||0)+1;{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
+ track('wave');if(!this.hurt)game.stats.flawless=(game.stats.flawless||0)+1;game.stats.streak=this.hurt?0:(game.stats.streak||0)+1;game.stats.bestStreak=Math.max(game.stats.bestStreak||0,game.stats.streak);{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
  pop(130,400,'+'+income+'g','#ffdf66',26);
  if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
  }}
@@ -3360,7 +3360,7 @@ function save(){
  let casts=st.casts||{},counted=game.castsCounted||(game.castsCounted={});
  for(let k of castKeys){let add=Math.floor(casts[k]-(counted[k]||0));if(add>0&&Number.isFinite(add)){court.casts[k]=(court.casts[k]||0)+add;counted[k]=(counted[k]||0)+add;courtDirty=true}}
  // Flawless waves join the lifetime total once: only the ones not added yet.
- {let add=(st.flawless||0)-(game.flawCounted||0);if(add>0){r.flawless+=add;game.flawCounted=st.flawless}}
+ {let add=(st.flawless||0)-(game.flawCounted||0);if(add>0){r.flawless+=add;game.flawCounted=st.flawless}r.streak=Math.max(r.streak,st.bestStreak|0)}
  if(st.fast){let t=Math.max(1,Math.round(st.fast[1]*10));if(!court.fast||t<court.fast.t){court.fast={w:st.fast[0],t};courtDirty=true}}
  // A finished campaign enters the recent list once; an Endless loss after a win updates the same entry.
  if(game.state==='won'||game.state==='lost'){
@@ -4292,7 +4292,7 @@ class UI{
  rows.push(['Top damage'+(dm[0]?' · '+SOURCE_NAMES[dm[0][0]]:''),share(0)],['Second damage'+(dm[1]?' · '+SOURCE_NAMES[dm[1][0]]:''),share(1)]);
  let uses=castKeys.map(k=>[k,court.casts[k]||0]).sort((a,b)=>b[1]-a[1]),[fav,count]=uses[0],name=fav==='strike'?'Strike':C.skills[fav].name;
  rows.push(['Abilities used, all runs',uses.reduce((t,e)=>t+e[1],0)],['Favourite ability'+(count?' · '+name:''),count||'—']);
- rows.push(['Flawless waves, all runs',r.flawless],['Fastest wave clear',court.fast?'W'+court.fast.w+' · '+clockText(court.fast.t/10):'—']);
+ rows.push(['Flawless waves',r.flawless+(r.streak>1?' · best ×'+r.streak:'')],['Fastest wave clear',court.fast?'W'+court.fast.w+' · '+clockText(court.fast.t/10):'—']);
  let cols=w<460?1:2,per=Math.ceil(rows.length/cols),cw=(w-40-(cols-1)*12)/cols,rh=Math.min(64,(h-top-48)/per);
  rows.forEach(([name,val],i)=>{
  let c=Math.floor(i/per),x=20+c*(cw+12),y=top+(i%per)*rh;
