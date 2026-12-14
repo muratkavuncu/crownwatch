@@ -1,5 +1,10 @@
 # Crownwatch
 
+## "Start now" bonusu kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Mola kartındaki "Start now +X" sayısı ve verilen altın aynı hesaptan (`callGold()`) geliyor. Butona basıldığı anda gösterilen sayı neyse o veriliyor.
+- [x] Kontrol: 2.–4. dalgalarda molanın 10, 8 ve 6 saniyesi kalmışken basıldı. Gösterilen bonus 20/20/18, kazanılan altın da 20/20/18 oldu. Kalan süre azaldıkça bonus da azalıyor.
+
 ## Hiç geliştirme almadan kaybedene doğru ipucu (Claude)
 
 - [x] Sorun: Hiç geliştirme almayan kule 5. dalgada kaybediyor. Kayıp ekranı ise yalnızca son vuran düşmana göre ipucu veriyordu (örneğin "Upgrade damage to break through knight armor"). Yeni oyuncunun asıl eksiği altını hiç harcamamış olmasıydı.
