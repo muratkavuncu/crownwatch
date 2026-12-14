@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Kare süresi ölçümü (Claude) — kısmi
+
+- [x] Kodda değişiklik yok, yalnızca ölçüm yapıldı.
+- [x] Ölçüm 1440×900'de, 27. dalgada, 3× hızda yapıldı. Kale hasar almayacak şekilde ayarlandı. Ekranda aynı anda en fazla 36 düşman ve 234 efekt vardı.
+- [x] Oyun hesaplamaları çok hafif: 3 adım (3× hızda bir kare) ortalama 0,17 ms, en kötü %5'lik dilimde (p95) 0,3 ms sürdü.
+- [x] Çizim süresi ortalama 7,95 ms. Bu 16 ms sınırının altında; bu yüzden efekt azaltma modu (`perf.lean`) devreye girmedi.
+- [x] p95 34 ms, en yüksek değer 110 ms çıktı. Bu ani sıçramalar, karelerin gizli bir pencerede peş peşe ve beklemeden çizilmesinden kaynaklanıyor olabilir.
+- [x] Efekt azaltma eşiği kendi başına da denendi. Sürekli 22 ms'lik karelerle 26 karede açıldı, 4 ms'lik karelerle 18 karede kapandı. Yani mekanizma beklendiği gibi çalışıyor.
+- [ ] Gerçek kare aralıkları (requestAnimationFrame ile) ölçülemedi. Uygulamanın içindeki tarayıcı paneli gizliydi ve kareler hiç çalışmadı.
+- [ ] Sıçramaların gerçek olup olmadığını anlamak için oyun bir telefonda veya görünür bir tarayıcıda, 3× hızda ve geç bir dalgada oynanıp akıcılığına bakılmalı.
+- [x] Not: İlk iki deneme yanlıştı, çünkü kale ölmüştü ve oyun durmuştu. Bunlar sonuçlara katılmadı.
+
 ## Denge kontrolü: bot simülasyonu (Claude)
 
 - [x] Listeye üç yeni madde eklendi:
