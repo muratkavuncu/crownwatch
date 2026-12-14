@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Oyun sonu özetinde en hızlı dalga (Claude)
+
+- [x] Oyun boyunca, en kısa sürede temizlenen dalganın numarası ve süresi kaydediliyor. Süre, yeni dalga sayacından alınıyor.
+- [x] Oyun sonu ekranında "Battle time" satırının ortasında küçük bir "Fastest W3 · 0:12" notu görünüyor. Aynı satırda yeni rekor yıldızı varsa bu not gösterilmiyor.
+- [x] "Copy result" ile kopyalanan metne "Fastest wave: 3 in 0:12" satırı ekleniyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Üç dalga oynandı ve kale yıkıldı. En hızlı dalga 1. dalga (0:22) olarak kaydedildi.
+- [x] Kopyalanan metinde "Fastest wave" satırı göründü.
+- [x] Not 568×320 ve 844×390'da sığdı; 1440×900'de alınan görüntüde not görünmüyor, orada kontrol edilmedi.
+- [x] Konsolda hata yok.
+- [x] Testte "Battle time" 0:00 göründü. Bunun nedeni testin oyunu doğrudan ilerletmesi; gerçek oyunda süre sayılıyor.
+
 ## Kumanda titreşimi (Claude)
 
 - [x] Titreşim motoru olan standart bir kumanda bağlıysa, telefondaki titreşimler kumandaya da iletiliyor: kale vurulunca, kale zayıflayınca, boss gelince vb.

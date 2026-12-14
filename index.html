@@ -650,7 +650,7 @@ class WaveManager{
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
  let income=C.waveGold+C.waveGrowth*this.num+interest();game.earn(income);
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
- track('wave');clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
+ track('wave');{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
  pop(130,400,'+'+income+'g','#ffdf66',26);
  if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
  }}
@@ -4572,6 +4572,7 @@ class UI{
  type(names[i],25,y,15,U.soft,w*.26,'left');type(nums[i],w*.48-14,y,17,U.gold,w*.15,'right');
  let rb=game.recBase,fresh=!paused&&rb&&(i===3?rb.hit>0&&st.hit>rb.hit:i===4?rb.wave>0&&game.wave.num>rb.wave:false);
  if(fresh)type('★ New record',w*.31,y,small?11:13,'#ffd76a',w*.1);
+ else if(i===5&&st.fast)type('Fastest W'+st.fast[0]+' · '+clockText(st.fast[1]),w*.31,y,small?11:13,U.soft,w*.12);
  if(i<5)rule(24,y+row*.5,w*.48-46,'#ffc46a42')
  }
  let x=w*.74,src=Object.entries(st.src||{}).filter(e=>e[1]>=1).sort((p,q)=>q[1]-p[1]);
@@ -4624,6 +4625,7 @@ class UI{
  +(o?'\nSeal: '+C.schools[o.school].name:'')
  +(game.relics.length?'\nRelics: '+game.relics.map(k=>C.relics[k][0]).join(', '):'')
  +'\nBest hit '+game.stats.hit+'  ·  '+game.stats.kills+' foes  ·  '+game.stats.earned+'g  ·  '+clockText(game.played)
+ +(game.stats.fast?'\nFastest wave: '+game.stats.fast[0]+' in '+clockText(game.stats.fast[1]):'')
  +(()=>{let src=Object.entries(game.stats.src||{}).filter(e=>e[1]>=1).sort((p,q)=>q[1]-p[1]),all=src.reduce((t,e)=>t+e[1],0);
  let c=game.stats.casts||{},uses=[['rally',C.skills.rally.name],['frost',C.skills.frost.name],['strike','Strike']].filter(([k])=>c[k]).map(([k,n])=>n+' '+c[k]).join('  ·  ');
  return (uses?'\nAbilities: '+uses:'')+(src.length?'\nDamage: '+src.slice(0,2).map(([k,v])=>(SOURCE_NAMES[k]||k)+' '+Math.round(v/all*100)+'%').join('  ·  '):'')})()
