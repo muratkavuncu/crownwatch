@@ -75,7 +75,7 @@ Work loop rules:
 - [x] (8aba99e) Best flawless streak: remember the longest run of flawless waves across all runs and show it on the Records Flawless row ("12 · best ×4"), without adding a 15th row.
 - [x] (7c9023f) Flawless on the result screen: show the run's flawless count next to Waves cleared (e.g. "8 · 3 flawless") so it is visible without copying the result.
 - [x] (e22e27b) Guide book: mention Flawless waves (what counts, that it is cosmetic) on an existing page, so the book matches the game.
-- [ ] Gamepad on the result screen: Start presses the big button (Try again / Endless), matching Enter on the keyboard.
+- [x] (f83dd9a) Gamepad on the result screen: Start presses the big button (Try again / Endless), matching Enter on the keyboard.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
