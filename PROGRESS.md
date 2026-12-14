@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Endless rekor bildirimi kontrol edildi (Claude)
+
+- [x] Kod değişikliği yok. Kampanyadaki "New best wave!" bildirimi Endless'ta da çalışıyor. Bildirim, oyun başında kaydedilen en iyi dalgayla karşılaştırma yapıyor ve `save()` bu değeri Endless dalgalarında da güncelliyor. Bu yüzden önceki Endless rekoru 42 olan bir oyuncu 43. dalgaya geldiğinde bildirim bir kez çıkıyor (sesi ve titreşimiyle).
+- [x] Tarayıcıda denendi: 42. dalgada bildirim yok, 43. dalgada "New best wave! 43" çıktı. Rekorlar ekranında ayrıca "Best Endless wave" satırı var.
+
 ## Klavye yardım listesi 844×390'da kontrol edildi (Claude)
 
 - [x] Kod değişikliği yok. Yardım listesi 844×390'da hem normal hem büyük yazıyla açıldı; 13 satırın hepsi panele sığıyor. Büyük yazıda en uzun satır ("Call the next wave early · play again") panelin kenarına kadar uzanıyor ama taşmıyor.
