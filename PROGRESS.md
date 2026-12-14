@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Art arda Flawless: "Flawless ×N" (Claude)
+
+- [x] Art arda iki veya daha fazla dalga hasarsız temizlenirse mola kartı "Flawless ×N" diyor.
+- [x] Kale hasar aldığında seri sıfırlanıyor. Yalnızca görsel; ödül ve denge değişmiyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320'de dört dalga: "Flawless", "Flawless ×2", hasarlı dalga (yazı yok), sonra yine "Flawless". Yazı karta sığdı, konsolda hata yok.
+- [x] Not: 844×390 ve 1440×900'de ekran görüntüsü alınmadı; kart orada daha geniş.
+
 ## Copy result'ta Flawless sayısı (Claude)
 
 - [x] Listeye üç yeni madde eklendi:

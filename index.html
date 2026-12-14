@@ -652,7 +652,7 @@ class WaveManager{
  }else if(!game.enemies.length&&!game.shots.some(s=>s.hostile)){
  let income=C.waveGold+C.waveGrowth*this.num+interest();game.earn(income);
  game.tower.hp=Math.min(val('hp'),game.tower.hp+val('hp')*(C.heal+game.relic('heart')));
- track('wave');if(!this.hurt)game.stats.flawless=(game.stats.flawless||0)+1;{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
+ track('wave');if(!this.hurt)game.stats.flawless=(game.stats.flawless||0)+1;game.stats.streak=this.hurt?0:(game.stats.streak||0)+1;{let st=game.stats,t=this.elapsed||0;if(t>0&&!(st.fast&&st.fast[1]<=t))st.fast=[this.num,t]}clearReward(this.num);ui.reward=income;this.rest=C.break;if(C.milestones.includes(this.num))game.draft();
  pop(130,400,'+'+income+'g','#ffdf66',26);
  if(this.num===C.last&&!this.endless)game.state='won';sound.play(game.state==='won'?'victory':'clear');save()
  }}
@@ -4473,7 +4473,7 @@ class UI{
  let key=w.num*2+(w.rest?1:0);
  if(this.eventKey===key)return;
  this.eventKey=key;this.eventAt=this.clock;
- this.eventName=w.rest?'Wave '+w.num+' cleared'+(w.hurt?'':'  ·  Flawless'):endlessMod(w.num)?'Wave '+w.num+'  ·  '+endlessMod(w.num)[0]:w.num%10===0?C.phase.names[C.bosses[(w.num/10-1)%3]]:C.assault.waves.includes(w.num)?'Assault wave '+w.num:officer(w.num)?officer(w.num)[1]:'Wave '+w.num+'  ·  '+C.regions[province(w.num)][1];
+ this.eventName=w.rest?'Wave '+w.num+' cleared'+(w.hurt?'':'  ·  Flawless'+(game.stats.streak>1?' ×'+game.stats.streak:'')):endlessMod(w.num)?'Wave '+w.num+'  ·  '+endlessMod(w.num)[0]:w.num%10===0?C.phase.names[C.bosses[(w.num/10-1)%3]]:C.assault.waves.includes(w.num)?'Assault wave '+w.num:officer(w.num)?officer(w.num)[1]:'Wave '+w.num+'  ·  '+C.regions[province(w.num)][1];
  if(!w.rest&&this.callReward){
  this.eventName+='    +'+this.callReward+'g';this.callReward=0
  }
