@@ -53,7 +53,7 @@ Work loop rules:
 - [x] (b59c520) Desktop upgrade keys: during a break with the upgrade sheet open, keys Z X C V B N , . (Q/E/T stay abilities) buy the upgrade cards in screen order, with the key letter drawn on each card at w≥700. Add the row to the key help.
 - [x] (af5fe9d) Range ring feedback: after buying Range (and while hovering the Range card on desktop), draw the tower's attack radius as a soft gold ring on the battlefield for about 1.5 s, so the upgrade's effect is visible. No balance change.
 - [x] (cf2fce1) Boss bar half-health marker: draw a small notch at 50% on the boss health bar, since every boss changes behaviour there (counsel text already says so). Flash the notch when the boss crosses it.
-- [ ] Gamepad support (desktop): left stick or d-pad moves a focus highlight across buttons, A presses, B goes back/pauses, LB/RB cast Rally and Frost Bell, Start pauses. Use the Gamepad API with polling in the main loop; no effect when no pad is connected.
+- [x] (a6e7d02) Gamepad support (desktop): left stick or d-pad moves a focus highlight across buttons, A presses, B goes back/pauses, LB/RB cast Rally and Frost Bell, Start pauses. Use the Gamepad API with polling in the main loop; no effect when no pad is connected.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
