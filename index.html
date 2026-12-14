@@ -4641,6 +4641,7 @@ class UI{
  +(o?'\nSeal: '+C.schools[o.school].name:'')
  +(game.relics.length?'\nRelics: '+game.relics.map(k=>C.relics[k][0]).join(', '):'')
  +'\nBest hit '+game.stats.hit+'  ·  '+game.stats.kills+' foes  ·  '+game.stats.earned+'g  ·  '+clockText(game.played)
+ +(game.stats.flawless?'\nFlawless waves: '+game.stats.flawless:'')
  +(game.stats.fast?'\nFastest wave: '+game.stats.fast[0]+' in '+clockText(game.stats.fast[1]):'')
  +(()=>{let src=Object.entries(game.stats.src||{}).filter(e=>e[1]>=1).sort((p,q)=>q[1]-p[1]),all=src.reduce((t,e)=>t+e[1],0);
  let c=game.stats.casts||{},uses=[['rally',C.skills.rally.name],['frost',C.skills.frost.name],['strike','Strike']].filter(([k])=>c[k]).map(([k,n])=>n+' '+c[k]).join('  ·  ');

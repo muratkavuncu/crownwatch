@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Copy result'ta Flawless sayısı (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Copy result'ta Flawless sayısı.
+  - Art arda gelen Flawless dalgalar için "Flawless ×N" yazısı.
+  - Records kayıtlarının sayfa yenilendikten sonra korunduğunun denenmesi (yeni bir yerel test sunucusuyla).
+- [x] Oyunda en az bir Flawless dalga varsa, "Copy result" metnine "Flawless waves: N" satırı ekleniyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1. dalga hasarsız temizlendi, ardından kale yıkıldı. Kopyalanan metinde "Flawless waves: 1" satırı göründü.
+- [x] Konsolda hata yok. Yalnızca kopyalanan metin değişti, ekranda bir değişiklik olmadığı için farklı ekran boyutlarında kontrol gerekmedi.
+
 ## Records'ta toplam Flawless dalga (Claude)
 
 - [x] Records ekranına "Flawless waves, all runs" satırı eklendi. Böylece satır sayısı 14'e çıktı (iki sütun, yedişer satır).
