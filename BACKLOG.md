@@ -64,7 +64,7 @@ Work loop rules:
 - [x] (0816a79) Enter label on the early-call button (desktop): show a small "Enter" key tag on the break card's early-call button at W≥700, like the card key labels.
 - [x] (662d611) All-time fastest wave in Records: keep the quickest wave clear across runs in the court save and show it as a Records row.
 - [x] (17d0078) Tab cycles the upgrade tabs: on the battle screen (or the open shop sheet), Tab / Shift+Tab move between Weapon, Tower and Economy so the card keys reach every card without the mouse; listed in the keyboard help.
-- [ ] Gamepad LT/RT switch upgrade tabs, and the gamepad help row mentions it.
+- [x] (c10df4b) Gamepad LT/RT switch upgrade tabs, and the gamepad help row mentions it.
 - [ ] Undo a mistaken purchase: for 3 s after buying a level (and before any other purchase or wave change), show "Undo" in the notice; tapping it, or pressing Backspace, refunds the exact cost and removes the level.
 
 ## Parked
