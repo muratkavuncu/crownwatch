@@ -1,5 +1,12 @@
 # Crownwatch
 
+## Büyük yazıda kalıntı açıklamaları artık sıkışmıyor (Claude)
+
+- [x] Hata: 568×320'de büyük yazı açıkken kalıntı kartlarındaki açıklamalar yatayda sıkıştırılıyordu, bazı satırlar normal genişliğinin %73'üne iniyordu (örneğin "of shot damage per second"). Sebebi şuydu: satır bölme fonksiyonu `wrap()` metni normal boyuta göre ölçüyordu, ama metin büyütülmüş boyutta çiziliyordu. Ayrıca açıklama en fazla 2 satıra bölünebiliyordu.
+- [x] Düzeltme: `wrap()` artık metni çizileceği boyutta ölçüyor. Kalıntı kartlarında açıklama 3 satıra kadar bölünebiliyor. Diğer ekranlarda en fazla 2 satır kuralı aynen kaldı.
+- [x] Kontrol: 17 kalıntının hepsine 568×320 ve 844×390'da, normal ve büyük yazıyla bakıldı. Hiçbir açıklama sıkışmıyor. Metin kartın içinde kalıyor (yazının alt kenarı en fazla 250, kartın alt kenarı 255). Yalnızca "Headsman's Axe" başlığı %93 genişlikte, bu da önceden de böyleydi. Konsolda hata yok.
+- [x] Liste boşaldığı için yeni maddeler eklendi.
+
 ## "Start now" bonusu kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Mola kartındaki "Start now +X" sayısı ve verilen altın aynı hesaptan (`callGold()`) geliyor. Butona basıldığı anda gösterilen sayı neyse o veriliyor.

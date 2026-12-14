@@ -3450,14 +3450,16 @@ function install(){
  fit()
 }
 
-function wrap(t,x,y,w,size,c){
- ctx.font='bold '+size+'px -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif';
+function wrap(t,x,y,w,size,c,most=2){
+ // Measure at the size type() will draw, so larger text breaks lines instead of being squeezed.
+ let drawn=prefs.large&&size<22?Math.min(size*1.2,size+4):size;
+ ctx.font='bold '+drawn+'px -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif';
  let lines=[''];
  for(let word of t.split(' ')){
  let i=lines.length-1,n=(lines[i]+' '+word).trim();
- if(i===0&&ctx.measureText(n).width>w)lines.push(word);else lines[i]=n
+ if(lines[i]&&i<most-1&&ctx.measureText(n).width>w)lines.push(word);else lines[i]=n
  }
- lines.forEach((s,j)=>type(s,x,y+(j-(lines.length-1)/2)*(size+3),size,c,w))
+ lines.forEach((s,j)=>type(s,x,y+(j-(lines.length-1)/2)*(drawn+3),size,c,w))
 }
 // Values change on purchase or tier change. The desktop dock stays visible at 60 Hz.
 const valueCache=Object.create(null);
@@ -4281,7 +4283,7 @@ class UI{
  local(c,y+rh*.24,r/22);icon(ic,0,0);end();
  type(name,c,y+rh*.49,short?16:20,U.brown,ww-24,'center',true);
  type(relicType[k].toUpperCase(),c,y+rh*.62,12,'#662b21',ww-20);
- wrap(desc.replace('|',' '),c,y+rh*.82,ww-26,14,U.brown);
+ wrap(desc.replace('|',' '),c,y+rh*.82,ww-26,14,U.brown,3);
  if(sel){oval(x+ww-31,y+21,14,14,U.green);emblem('check',x+ww-31,y+21,.54)}
  }
  let k=this.chosen;
