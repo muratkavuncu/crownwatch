@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Telefondaki kısa yazılar gözden geçirildi (Claude)
+
+- [x] Telefonda kullanılan kısa yazılar tek tek okundu:
+  - "★ Record", "Assault · Iron elite", "Foes have +50% health", ipucunun ilk cümlesi, "King Aldric ◆ Ember" ve "34 units" anlamını koruyor.
+  - "W17 · 0:31" ise "Battle time" satırında ne anlama geldiği belli olmadan duruyordu.
+- [x] Düzeltme: En hızlı dalga notu artık şu sırayla kısalıyor: "Fastest W17 · 1:05", sonra "Fast W17 · 1:05", en son "Fast W17". En kısa hâlde süre düşüyor ama notun anlamı (en hızlı dalga) korunuyor.
+- [x] Kontrol: Normal ve büyük yazıyla bakıldı:
+  - 568×320: kısa sürelerde "Fast W9 · 0:31", uzun sürelerde "Fast W17".
+  - 1440×900: tam hâli "Fastest W17 · 1:05".
+- [x] Konsolda hata yok. Liste boşaldığı için yeni maddeler eklendi.
+
 ## Onay pencereleri ve görev bildirimi kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] 568×320'de normal ve büyük yazıyla şunlara bakıldı, hepsi kutularına sığıyor:
