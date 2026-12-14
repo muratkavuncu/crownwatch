@@ -1,5 +1,15 @@
 # Crownwatch
 
+## "Less motion" ayarı incelendi, değişiklik gerekmedi (Claude)
+
+- [x] Ayar açıkken ekran sallanması tamamen kapanıyor. Hasar yazıları zıplamadan çıkıyor. Boss geliş afişi atlanıp doğrudan boss çubuğu gösteriliyor. Nabız gibi yanıp sönen efektler sabit parlaklıkta kalıyor.
+- [x] Önemli uyarıların hiçbiri kaybolmuyor:
+  - Boss çubuğu ve "Charge in 2.5s" sayacı çiziliyor.
+  - Can %30'un altına düşünce can çubuğunun kırmızı çerçevesi yanıp sönmeden, sabit %85 görünürlükle kalıyor.
+  - Hasar alınınca ekranın üstündeki kırmızı şerit çiziliyor.
+- [x] 1440×900'de 10. dalgada boss (Ogre) gelmiş ve can %20'deyken ekran hatasız çizildi.
+- [x] Not: Pencere gizli olduğu için ekran görüntüsü alınamadı. Kontrol, kodu okuyarak ve ekranı çizdirip hata olup olmadığına bakarak yapıldı.
+
 ## Renk körlüğü modu açılınca mühür ve durum ışıkları da renk değiştiriyor (Claude)
 
 - [x] Hata: Ayarlar'dan "Colour-safe" açıldığında arayüz renkleri değişiyordu. Ancak mühür simgeleri ve düşmanların üzerindeki buz ve zehir ışıkları sayfa yeniden açılana kadar eski renklerinde kalıyordu. Bu görüntüler oyun açılırken bir kez çizilip saklanıyordu.
