@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Kumanda titreşimi (Claude)
+
+- [x] Titreşim motoru olan standart bir kumanda bağlıysa, telefondaki titreşimler kumandaya da iletiliyor: kale vurulunca, kale zayıflayınca, boss gelince vb.
+- [x] Telefondaki gibi çok parçalı titreşim desenleri kumandada tek ve kısa bir titreşime dönüşüyor. Süre, desendeki titreşim sürelerinin toplamı; en fazla 0,4 saniye.
+- [x] Ayarlardaki Vibration seçeneğine uyuyor. Telefon titreşimi olmayan bir masaüstünde, titreşimli bir kumanda bağlanınca bu seçenek ayarlarda görünüyor.
+- [x] Kumanda bağlı değilse hiçbir şey değişmiyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Sahte bir titreşimli kumandayla denendi:
+  - [40,60,40] deseni 80 ms'lik tek bir titreşim verdi.
+  - 12 ms'lik titreşim aynen iletildi.
+  - Vibration kapalıyken titreşim olmadı.
+- [x] Konsolda yalnızca tarayıcının "kullanıcı henüz dokunmadı" uyarısı çıktı. Bu, testte telefon titreşimi taklit edilmediği için oldu; oyunda bir hata yok.
+- [x] Gerçek bir kumandayla henüz denenmedi.
+
 ## Enter ile sonraki dalgayı erken çağırma (Claude)
 
 - [x] Listeye üç yeni madde eklendi:

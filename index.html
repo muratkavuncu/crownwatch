@@ -2834,7 +2834,11 @@ const baseSchools=C.schools.map(s=>s.color);
 // Haptics: short vibrations where the browser supports them (Android Chrome). iOS Safari has no vibrate, so nothing happens there.
 const canBuzz=typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';
 let buzzAt=0;
-function buzz(ms){if(!canBuzz||!prefs.buzz)return;let t=performance.now();if(t-buzzAt<120)return;buzzAt=t;try{navigator.vibrate(ms)}catch{}}
+function buzz(ms){if(!prefs.buzz||!canBuzz&&!padRumble())return;let t=performance.now();if(t-buzzAt<120)return;buzzAt=t;if(canBuzz)try{navigator.vibrate(ms)}catch{}rumble2(ms)}
+// The connected standard pad's rumble motor, if it has one (pad is declared with the gamepad code further down).
+function padRumble(){try{return pad.index>=0&&navigator.getGamepads()[pad.index]?.vibrationActuator||null}catch{return null}}
+// Mirror phone vibration on the pad: the on-times of a pattern add up to one short dual-rumble pulse.
+function rumble2(ms){let a=padRumble();if(!a)return;let d=Array.isArray(ms)?ms.reduce((s,v,i)=>i%2?s:s+v,0):ms;try{a.playEffect('dual-rumble',{duration:Math.min(400,d),strongMagnitude:.6,weakMagnitude:.4})?.catch?.(()=>{})}catch{}}
 function applyPalette(){C.schools.forEach((s,i)=>s.color=prefs.safe?safeColors.schools[i]:baseSchools[i])}
 applyPalette();
 function reduced(){return prefs.reduce??!!motionQuery?.matches}
@@ -4420,10 +4424,10 @@ class UI{
  let at=x+8+(ww-16)*prefs[k]/100;
  oval(at,cy,11,11,U.ink);oval(at,cy,9,9,U.gold);oval(at,cy,4,4,U.brown)
  }
- let x=half+18,bw=half-40,n=canBuzz?6:5;row=height/n;let two=row-6<44,bh=two?Math.min(48,height/Math.ceil(n/2)-8):Math.min(44,row-6);
+ let x=half+18,bw=half-40,n=canBuzz||padRumble()?6:5;row=height/n;let two=row-6<44,bh=two?Math.min(48,height/Math.ceil(n/2)-8):Math.min(44,row-6);
  // Short screens: two columns so every toggle keeps a 44px touch target.
  const slot=i=>two?[x+(i%2)*(bw/2+4),top+(Math.floor(i/2)+.5)*height/Math.ceil(n/2)-bh/2,bw/2-4,bh]:[x,top+row*(i+.5)-bh/2,bw,bh];
- if(canBuzz)this.button(...slot(5),(two?'Vibrate  ':'Vibration    ')+(prefs.buzz?'On':'Off'),()=>{prefs.buzz=!prefs.buzz;storePrefs();buzz(30)},prefs.buzz?'on':'plain',15);
+ if(canBuzz||padRumble())this.button(...slot(5),(two?'Vibrate  ':'Vibration    ')+(prefs.buzz?'On':'Off'),()=>{prefs.buzz=!prefs.buzz;storePrefs();buzz(30)},prefs.buzz?'on':'plain',15);
  this.button(...slot(3),(two?'Big text  ':'Larger text    ')+(prefs.large?'On':'Off'),()=>{prefs.large=!prefs.large;storePrefs()},prefs.large?'on':'plain',15);
  this.button(...slot(4),(two?'Colour-safe  ':'Colour-safe    ')+(prefs.safe?'On':'Off'),()=>{prefs.safe=!prefs.safe;applyPalette();storePrefs()},prefs.safe?'on':'plain',15);
  this.button(...slot(0),(two?'Shake  ':'Screen shake    ')+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
