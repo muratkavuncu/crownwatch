@@ -4475,7 +4475,7 @@ class UI{
  this.button(...slot(0),(two?'Shake  ':'Screen shake    ')+(reduced()?'Disabled':prefs.shake?'On':'Off'),reduced()?null:()=>{prefs.shake=!prefs.shake;storePrefs()},prefs.shake?'on':'plain',15);
  this.button(...slot(1),(two?'Less motion  ':'Reduced motion    ')+(reduced()?'On':'Off'),()=>{prefs.reduce=!reduced();storePrefs()},reduced()?'on':'plain',15);
  this.button(...slot(2),this.resetUntil>this.clock?'Tips reset  ✓':two?'Reset tips':'Reset tutorial tips',()=>{
- prefs.tips=0;storePrefs();this.tipWave=0;this.eventKey=-1;this.resetUntil=performance.now()+1600;this.wake(this.resetUntil)
+ prefs.tips=0;storePrefs();this.tipWave=0;this.eventKey=-1;this.strikeHintAt=0;this.resetUntil=performance.now()+1600;this.wake(this.resetUntil)
  },'plain',15);
  if(!small)type(muted?'All audio muted. Tap the speaker to turn sound on.':'Sound may be muted when your iPhone is in Silent Mode.',half,h-17,14,U.soft,w-(BUILD&&w>=700?300:30));
  if(BUILD&&(small||w>=700))type(BUILD,small?half:w-16,small?top-7:h-17,small?11:13,U.soft,140,small?'center':'right');

@@ -1,5 +1,12 @@
 # Crownwatch
 
+## "Reset tips" vuruş nişangâhı ipucunu da yeniden gösteriyor (Claude)
+
+- [x] Kontrol: Ayarlar'daki "Reset tips" düğmesi tüm ipucu işaretlerini sıfırlıyor (`prefs.tips=0`). Buna dalga ipuçları, Upgrades parıltısı, vuruş nişangâhı, altın uyarısı ve kademe/kaptan ipuçları dahil.
+- [x] Hata: Nişangâhın ne zaman başladığını tutan sayaç sıfırlanmıyordu. Bu yüzden aynı oturumda ipuçları sıfırlansa bile nişangâh "zaten gösterildi" sayılıyor ve ilk karede kendini kapatıyordu; ancak sayfa yeniden açılınca tekrar çıkıyordu.
+- [x] Düzeltme: Sıfırlama artık bu sayacı da temizliyor. Kontrol edildi: düğmeye basınca hem işaretler hem sayaç sıfırlandı. Konsolda hata yok.
+- [x] Liste boşaldığı için yeni maddeler eklendi.
+
 ## Vuruş nişangâhı artık dalga ipucuyla aynı anda çıkmıyor (Claude)
 
 - [x] Sorun: 2. dalgada iki öğretici ipucu birbirine biniyordu. Vuruş nişangâhı (en öndeki düşmanın üstünde yanıp sönen işaret) dalga başladıktan 0,34 saniye sonra çıkıp 2,2 saniye kalıyordu. Rally ipucu şeridi ise 1,75 saniyede başlıyordu. Böylece yaklaşık 0,8 saniye boyunca oyuncuya aynı anda iki şey öğretiliyordu.
