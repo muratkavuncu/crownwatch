@@ -1,5 +1,10 @@
 # Crownwatch
 
+## "Harcanmamış altın" uyarısının yeri kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] "Gold left unspent" uyarısı, 2. dalgadan itibaren altın en ucuz geliştirmenin 3 katını aştığında dalga başında bir kez çıkıyor ve 4 saniye kalıyor. Uyarı ekranın altındaki bildirim kutusunda gösteriliyor: telefonda alttan 100 piksel yukarıda, masaüstünde y=545'te.
+- [x] Dalga afişi ve ipucu şeridi ekranın üstünde, y≈63–106 arasında duruyor, bu yüzden uyarıyla çakışamıyorlar. Uyarı kutusu sol alttaki vuruş halkasıyla sağdaki kalıntı simgelerinin arasına yerleşiyor.
+
 ## Dalga ipuçları artık dalga afişinin altında kalmıyor (Claude)
 
 - [x] Sorun: Yeni oyuncuya her dalgada bir kez gösterilen ipucu şeridi, dalga başladıktan 1,18 saniye sonra çıkıyordu. Ama "Wave N · Bölge" afişi aynı yükseklikte 1,64 saniye ekranda kalıyor. Bu yüzden afiş, kayarak çıkarken yaklaşık yarım saniye ipucunun üstünü kapatıyordu.
