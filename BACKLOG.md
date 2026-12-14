@@ -140,6 +140,9 @@ Work loop rules:
 - [x] (19ff5e6) Other wrap() users with large text: wrap() now measures at the drawn size. Check the Upgrades footer description and the shop row descriptions at 568×320 with large text for squeezed second lines, and allow a third line where there is room.
 - [x] (19ff5e6, all screens at 3 sizes) Squeezed labels sweep: run the fillText width check (text width vs maxWidth) over the menu, court tabs, pause and loss screens at 568×320 with large text, and fix any label drawn below 85% of its natural width.
 - [x] (19ff5e6, titles now shrink instead) Long relic names: "Headsman's Axe" draws at 93% width on 568 cards. Check whether a slightly smaller title size on narrow cards keeps every relic name unsqueezed.
+- [ ] Frame cost of the text fit check: type() now measures every label that has a max width. Time ui.draw on a busy late wave at 1440×900 and 568×320 before and after that change, and cache widths if it costs more than about 0.5 ms a frame.
+- [ ] Endless and boss text at 568×320: the text sweep did not cover the Endless break card (modifier names and effects) or the boss health bar and charge text. Run the same width check on them with normal and large text.
+- [ ] Results screen after a win: run the width check on the victory screen and the Endless "carry relics" line at 568×320 with large text.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
