@@ -1,5 +1,12 @@
 # Crownwatch
 
+## Yükseltme kartı açıklamaları, 568×320 (Claude)
+
+- [x] Kod değişikliği yok; yalnızca kontrol. Küçük ekranda bir yükseltme kartına dokununca açıklaması panelin altındaki şeritte çıkıyor. Üç sekmedeki 14 yükseltmenin (Weapon, Tower, Economy) açıklamaları tek tek açılıp ölçüldü.
+- [x] 8 açıklama tek satıra sığıyor. 6 açıklama (Range, Multi-shot, Crit damage, Fire arrows, Max HP, Armor) iki satıra kayıyor. En uzunu olan Range ("Attack distance from the wall. The gold marker shows your current reach.") ekran görüntüsünde iki satır olarak tam görünüyor. Diğer beşi daha kısa olduğu için onlar da sığıyor.
+- [x] Hepsi yükseltmenin ne yaptığını sade bir dille anlatıyor; değiştirilecek bir metin bulunmadı.
+- [x] Not: Büyük ekranlarda (844×390 ve üstü) açıklamalar bu şerit yerine kartın yanındaki ipucu kutusunda gösteriliyor. Bu madde yalnızca 568×320'yi kapsadığı için diğer boyutlar denenmedi. Konsolda hata yok.
+
 ## Kalıntı simgesi ve ipucu kutusu çakışması (Claude)
 
 - [x] Kontrol: Savaş ekranının sağ altındaki kalıntı simgesine dokununca kalıntının adı ve etkisi zaten gösteriliyordu (ör. "Rowan Heart ◆ Restore an extra 12% of max HP after each wave"). Bu yüzden bu konuda yeni bir şey eklenmedi.
