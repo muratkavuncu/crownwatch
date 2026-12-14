@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Sonraki kademe için altın biriktirme ipucu (Claude)
+
+- [x] Dalga arasında şu durum oluşunca bir kez ipucu çıkıyor: sonraki silah kademesinin seviye şartı tamam ama altın yetmiyor. Metin: "Crossbow is ready: save 171 more gold to unlock it" (kademe adı ve eksik altın o anki duruma göre yazılıyor). İpucu 5 saniye ekranda kalıyor.
+- [x] İpucu yalnızca savaş ekranında, dalga arasında gösteriliyor. Kalıntı seçimi, yükseltme paneli, duraklatma ya da başka bir ipucu açıkken çıkmıyor. Bir kez gösterilince tekrar çıkmıyor. Ayarlardaki "Reset tips" ile sıfırlanıyor.
+- [x] Neden: 4–10. dalga deneme oyununda her altını en ucuz yükseltmeye harcayan oyuncu Crossbow'u hiç alamadı ve 10. dalgada tam candan kaybetti. Kademe alındığında üç denemenin üçü 10. dalgayı geçti.
+- [x] Oyun kuralı değişmedi, yalnızca ipucu eklendi. Bu yüzden bot simülasyonu çalıştırılmadı. Backlog maddesindeki "Upgrades düğmesini işaretle" kısmı yapılmadı; bu oyuncu ipucu çıktığında zaten tüm altınını harcamış oluyor, asıl gereken mesaj.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Her altını harcayan test oyuncusunda ipucu 2. dalganın arasında çıktı (6 silah seviyesi, 9 altın).
+- [x] 568×320: tek satıra sığıyor, nişangâhın sağında. 844×390 ve 1440×900: ortada, okunaklı.
+- [x] İkinci kez çıkmıyor. Yükseltme paneli açıkken tetiklenmiyor. Konsolda hata yok.
+
 ## İkinci deneme oyunu: 4–10. dalgalar, 844×390 (Claude)
 
 - [x] Kod değişikliği yok. Yeni oyuncuyu taklit eden basit bir oyuncu kullanıldı: her arada en ucuz yükseltmeyi alıyor, yetenek kullanmıyor. İlk kalıntı seçimi (5. dalga sonrası) dokunarak yapıldı.

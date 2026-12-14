@@ -3798,6 +3798,11 @@ class UI{
  if(k==='tier'){this.selected=this.sheet?'tier':null;this.reveal=-1}
  }
  toast(){
+ // One-time cue: the next tier's weapon levels are met but gold is short. Players who spend
+ // every coin on cheap upgrades otherwise never notice they must save for it.
+ const tb=1<<26,nx=C.tiers[game.up.tier+1];
+ if(nx&&game.state==='playing'&&game.wave.rest>0&&!game.offer.length&&!this.sheet&&this.hall<0&&!paused&&!(prefs.tips&tb)&&!(this.notice&&this.clock<this.until)&&game.up.points>=nx[1]&&game.gold<nx[2]){
+ this.message(nx[0]+' is ready: save '+(nx[2]-game.gold)+' more gold to unlock it');this.until=performance.now()+5000;this.wake(this.until);prefs.tips|=tb;storePrefs()}
  if(this.hall>=0||this.sheet||!this.notice||this.clock>=this.until||this.settings||this.help||paused||game.offer.length||game.state!=='playing')return;
  let a=this.bad,s=compact?1:1.3,wide=Math.min(W-20,300*s),h=36*s;
  let x=(W-wide)/2,y=compact?H-100:545;
