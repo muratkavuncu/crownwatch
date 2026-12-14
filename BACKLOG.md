@@ -115,7 +115,10 @@ Work loop rules:
 - [x] (0af1cd7, already announced) Endless playtest, waves 31–40 at 844×390: check that each Endless modifier wave (Iron Tide, Wolf Moon, Quickstep, Gilded Host) is announced on the break card before it starts, and that the keep loses HP gradually rather than all at once.
 - [x] (6d2d218, fits) Large text on Settings at 568×320: turn on large text and check every Settings row, slider label and button for clipping or overlap.
 - [x] (cc2d372, fits) Large text on the pause screen at 568×320: check the daily quest line ("Quests 1/3 · ...") and the stat rows with the longest quest name.
-- [ ] Large text on the Royal court tabs (Talents, Map, Quests, Regalia) at 568×320: Records was checked; check the other four tabs for clipped text.
+- [x] (0c833eb, fits) Large text on the Royal court tabs (Talents, Map, Quests, Regalia) at 568×320: Records was checked; check the other four tabs for clipped text.
+- [ ] Colour-safe mode in battle: turn on Colour-safe and check at 844×390 that burning, chilled, poisoned and captain foes still look different from each other, and that the HP bar's low-health colour is still easy to tell apart.
+- [ ] Less motion setting: turn on Less motion and play a boss wave at 1440×900. Check that screen shake, the boss banner and hit pops calm down, and that nothing important (boss charge warning, low HP warning) disappears.
+- [ ] First-run flow at 568×320 with cleared storage: start a new game from the menu and follow the tutorial hints through wave 3. Check that each hint appears once, points at the right button, and does not cover the button it explains.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
