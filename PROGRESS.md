@@ -1,5 +1,12 @@
 # Crownwatch
 
+## Yazı sığdırma kontrolünün kare süresine etkisi ölçüldü, değişiklik gerekmedi (Claude)
+
+- [x] 130. turda `type()` her kare, genişlik sınırı olan etiketleri ölçmeye başladı. Bunun oyunu yavaşlatıp yavaşlatmadığına bakmak için 18. dalgada `ui.draw` süresi 150 karenin ortalaması alınarak ölçüldü. Karşılaştırma için ölçme işlemi geçici olarak devre dışı bırakıldı.
+- [x] 1440×900: karede 51 ölçüm yapılıyor. Kare süresi kontrolle 3,9–4,25 ms, kontrolsüz 3,9–4,05 ms; fark yaklaşık 0,1 ms.
+- [x] 568×320: karede 11 ölçüm yapılıyor. Kare süresi kontrolle 2,9–3,4 ms, kontrolsüz 2,75–2,9 ms; fark ölçüm hatası sınırında.
+- [x] İki boyutta da fark 0,5 ms sınırının çok altında, bu yüzden genişlikleri önbelleğe almaya gerek yok. Konsolda hata yok.
+
 ## Sığmayan yazılar artık önce küçülüyor, sonra sıkışıyor (Claude)
 
 - [x] Sorun: Bir yazı kendi kutusuna sığmadığında tarayıcı onu yalnızca yatayda sıkıştırıyordu. Harfler incelip okunması zorlaşıyordu. 568×320'deki örnekler:
