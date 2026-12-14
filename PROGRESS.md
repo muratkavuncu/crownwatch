@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Yardım listesinde Enter = "play again" (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Yardım metni.
+  - Erase progress'in yeni alanları silip silmediğinin kontrolü.
+  - Son oyunlar (Recent runs) listesinde Flawless sayısı; Codex'e uygun bir iş.
+- [x] Klavye listesindeki Enter satırı artık "Call the next wave early · play again" diyor.
+- [x] Gamepad satırına "Start pause" de eklendi, fakat satır sığmak için küçüldü ve zor okunur oldu. Bu yüzden o değişiklik geri alındı. Start ile duraklatma zaten alışılmış bir kullanım.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Enter satırı 568×320, 844×390 ve 1440×900'de sığdı. Konsolda hata yok.
+
 ## Gamepad: sonuç ekranında Start (Claude)
 
 - [x] Oyun sonu ekranında gamepad'in Start tuşu artık büyük düğmeye basıyor: kale düştüyse "Try again", oyun kazanıldıysa "Endless mode". Klavyedeki Enter da aynı işi yapıyor.
