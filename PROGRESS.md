@@ -1,5 +1,9 @@
 # Crownwatch
 
+## Ayarlar ekranı büyük yazıyla kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] 568×320'de büyük yazı açıkken Ayarlar ekranındaki her şey sığıyor; taşan ya da üst üste binen yazı yok. Kontrol edilenler: başlık, sürüm satırı, Music ve Effects & UI kaydırıcıları (yüzdeleriyle), altı düğme, alttaki iPhone uyarısı. "Less motion Off" ve "Colour-safe Off" düğmeleri yatayda biraz sıkıştırılarak sığdırılıyor ama okunuyor.
+
 ## Endless 31–40. dalgalar kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Endless'ta her beşinci dalganın özel bir kuralı var. Kural, dalga başlamadan önceki mola kartında adı ve etkisiyle yazıyor. Örneğin 844×390'da 34. dalgadan sonra kartta "Next in 10s · Iron Tide · Foes have +50% health" çıktı. Diğer kurallar:
