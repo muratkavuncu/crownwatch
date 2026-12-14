@@ -77,7 +77,7 @@ Work loop rules:
 - [x] (e22e27b) Guide book: mention Flawless waves (what counts, that it is cosmetic) on an existing page, so the book matches the game.
 - [x] (f83dd9a) Gamepad on the result screen: Start presses the big button (Try again / Endless), matching Enter on the keyboard.
 - [x] (f8c5544) Help text for the new result keys (Enter row only; the gamepad row got too small): the Enter row and the gamepad row should mention that Enter / Start also play again on the result screen.
-- [ ] Erase progress check: confirm "Erase progress" clears the fields added recently (fast, rec.flawless, rec.streak) and that Records shows dashes or zeros afterwards.
+- [x] (585a3ba) Erase progress check: confirm "Erase progress" clears the fields added recently (fast, rec.flawless, rec.streak) and that Records shows dashes or zeros afterwards.
 - [ ] Recent runs: store each run's flawless count in the run history and show it in the Recent runs list (a good self-contained item for Codex).
 
 ## Parked
