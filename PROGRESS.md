@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Erase progress yeni kayıtları da siliyor mu? (Claude)
+
+- [x] Kodda değişiklik yok, yalnızca test yapıldı.
+- [x] "Erase progress" düğmesi tüm kayıt dosyasını (`crownwatch_court_v1`) siliyor. Bu yüzden yakın zamanda eklenen alanlar da siliniyor: `fast`, `rec.flawless`, `rec.streak`.
+- [x] Silme sonrasında ayarlar ve ses kapalı tercihi bilerek korunuyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Test geçici bir yerel sunucuda (port 8811) yapıldı. Kayıttaki değerler: Flawless 3, en uzun seri 2, en hızlı dalga 1. dalga. "Erase progress" düğmesine iki kez basıldı ve sayfa yeniden yüklendi.
+- [x] Silme sonrasında değerler 0, 0 ve boş (null) oldu. Records ekranında 568×320'de "Flawless waves 0" ve "Fastest wave clear —" göründü.
+- [x] localStorage'da yalnızca `crownwatch_preferences` (ayarlar), `crownwatch_v1mute` (ses tercihi) ve yeni oluşturulmuş boş kayıt kaldı.
+- [x] Konsoldaki tek hata, uygulamanın kendi tarayıcısındaki bilinen servis çalışanı (`sw.js`) hatası. Test bitince sunucu kapatıldı.
+
 ## Yardım listesinde Enter = "play again" (Claude)
 
 - [x] Listeye üç yeni madde eklendi:
