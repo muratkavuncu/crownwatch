@@ -93,7 +93,7 @@ Work loop rules:
 - [x] (57ee59b) Explain "+1 crown" the first time: the break card shows "+1 crown" with no word on what crowns are. On the first crown, show a one-time hint that crowns are kept between runs and spent in the Royal court.
 - [x] (7667c89) Relic icon in battle: check that tapping the small relic icon at the bottom right says what the relic does; if it does nothing, make it open the relic's one-line description.
 - [x] (604fa57) Upgrade card details at 568×320: tap each upgrade card in every shop tab and check that its explanation fits and says what the upgrade does in plain words.
-- [ ] Hidden tab: confirm the game pauses and sound stops when the tab or app goes to the background (visibilitychange), and resumes cleanly with no time jump.
+- [x] (3fc0d3b) Hidden tab: confirm the game pauses and sound stops when the tab or app goes to the background (visibilitychange), and resumes cleanly with no time jump.
 - [ ] Endless curve check: run the seeded bot sim into Endless (waves 31–50) and note where runs end; file a balance item only if the curve has a cliff.
 
 ## Parked
