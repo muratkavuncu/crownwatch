@@ -1,5 +1,13 @@
 # Crownwatch
 
+## Nişan artık otomatik, satın alma geri alma kaldırıldı (Codex + Claude, sahibinin isteği)
+
+- [x] Sahibinin isteği: "nişanı elle seçme kötü olmuş, undo da kötü".
+- [x] Nişan: Üst çubuktaki "Aim · First/Strong/Fast" butonu kaldırıldı. Kule hedefini kendisi seçiyor: menzilde kaptan ya da boss varsa önce onu, yoksa kaleye en yakın düşmanı vuruyor. Sekme atışları ve kulenin dönüşü de aynı kuralı kullanıyor. Eski kayıtlardaki `aim` değeri yok sayılıyor.
+- [x] Undo: Satın aldıktan sonra çıkan 3 saniyelik "Undo +Xg" penceresi, Backspace kısayolu ve ilgili mesajlar kaldırıldı. Satın alma anında gerçekleşiyor.
+- [x] Kontrol (Claude): 15. dalgada 12 düşmanın arasında Banner Lord menzile girince ilk hedef oldu. 568×320'de hız ve duraklatma butonları sağa yaslanmış, boşluk ya da çakışma yok. 1024 genişlikte de doğru. Konsolda hata yok.
+- [x] Not: Hedef seçimi dengeyi biraz etkileyebilir, çünkü kaptan artık daha önce vuruluyor. Bot simülasyonu bu turda çalıştırılmadı; bir sonraki uygun turda bakılacak.
+
 ## Önerilen geliştirme artık kaptanı hesaba katıyor (Codex + Claude)
 
 - [x] Hata: Mola kartı, önerilen geliştirmeyi (counter) düşmanların temel canına göre seçiyordu ve kaptanın fazladan canını saymıyordu. Bu yüzden Banner Lord dalgalarında (kalkanlı kaptan) Piercing yerine Power öneriliyordu.
