@@ -4587,6 +4587,7 @@ class UI{
  type(names[i],25,y,15,U.soft,w*.26,'left');type(nums[i],w*.48-14,y,17,U.gold,w*.15,'right');
  let rb=game.recBase,fresh=!paused&&rb&&(i===3?rb.hit>0&&st.hit>rb.hit:i===4?rb.wave>0&&game.wave.num>rb.wave:false);
  if(fresh)type('★ New record',w*.31,y,small?11:13,'#ffd76a',w*.1);
+ else if(i===0&&st.flawless)type(st.flawless+' flawless',w*.31,y,small?11:13,U.soft,w*.12);
  else if(i===5&&st.fast)type('Fastest W'+st.fast[0]+' · '+clockText(st.fast[1]),w*.31,y,small?11:13,U.soft,w*.12);
  if(i<5)rule(24,y+row*.5,w*.48-46,'#ffc46a42')
  }

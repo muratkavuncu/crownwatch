@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Sonuç ekranında Flawless sayısı (Claude)
+
+- [x] Oyunda en az bir hasarsız (Flawless) dalga varsa, sonuç ekranındaki "Waves cleared" satırının ortasında "N flawless" notu çıkıyor.
+- [x] Not, "Battle time" satırındaki "Fastest" notuyla aynı yerde ve aynı küçük, soluk yazıyla gösteriliyor. Sağdaki sayı sütunu değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] İki dalga hasarsız oynandı, sonra kale düşürüldü. Sonuç ekranında "2 flawless" notu göründü.
+- [x] 568×320, 844×390 ve 1440×900'de not satıra sığdı ve sayıyla çakışmadı. Konsolda hata yok.
+
 ## Records'ta en uzun Flawless serisi (Claude)
 
 - [x] Listeye dört yeni madde eklendi:
