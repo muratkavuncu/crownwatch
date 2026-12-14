@@ -86,7 +86,7 @@ Work loop rules:
 - [x] (f84de5a) First-run playtest at 568×320: fresh save, play waves 1–3 as a new player would (taps only), and note every moment of confusion as new items.
 - [x] (e5a1b4b) Damage card decimals: the Damage card shows "18 → 22.32" and "22.32 → 26.64". Show damage with at most one decimal (or whole numbers) on the cards, so a new player reads it at a glance. Display only; no balance change.
 - [x] (15fe2e3) Hint pill over the strike ring: at 568×320 the "Gold left unspent" hint pill sits on top of the strike crosshair at the bottom left. Move the pill or the ring so neither covers the other.
-- [ ] Break card says it twice: a flawless break card reads "Flawless" in the title and "No damage taken" in the recap line. Drop the recap's "No damage taken" when the title already says Flawless, and label the recap gold ("88g earned") so it is not confused with the clear reward.
+- [x] (6fead7c) Break card says it twice: a flawless break card reads "Flawless" in the title and "No damage taken" in the recap line. Drop the recap's "No damage taken" when the title already says Flawless, and label the recap gold ("88g earned") so it is not confused with the clear reward.
 
 - [ ] Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
 ## Parked
