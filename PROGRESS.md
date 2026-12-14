@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Endless'a geçişte hasar artık yumuşak düşüyor (Claude)
+
+- [x] Endless hasar sınırı artık 31–35. dalgalar boyunca yavaş yavaş devreye giriyor (`C.endlessEase`). Önceden bir koçbaşı vuruşu 30. dalgada 600'ken 31. dalgada birden 165'e düşüyordu. Şimdi 30. dalgadan itibaren 600 → 551 → 400 → 165 şeklinde azalıyor; 31. dalga artık 30. dalgadan hafif vurmuyor.
+- [x] Boss'lara daha yüksek bir sınır (2× ve 3×) denendi ama geri alındı. Endless boss'ları öldürülemeyecek kadar dayanıklı: 50. dalgada kralın 7,7 milyon canı var. Bu yüzden sonucu yalnızca boss'un saniye başına hasarı belirliyor. Daha yüksek sınırla bir koşu 50. dalgada tam candan tek dalgada bitti; önceki adımda giderilen ani bitişin aynısı. Boss'lar sıradan düşmanlarla aynı sınırı kullanmaya devam ediyor.
+- [x] Endless boss canlarının oyunu belirlemesi için yapılacaklar listesine yeni bir madde eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] `qa/endless.cjs` (Codex çalıştırdı, sadece okuma izniyle; bu makinede Node yok): 10 Endless koşusunun bitiş dalgaları ve dalga başı can değerleri HEAD ile birebir aynı. Kampanyanın 20 tohumlu sonuçları ve 1–30. dalga düşman değerleri de değişmedi (Standard 10/10, Veteran 9/10).
+- [x] Tarayıcıda hasar değerleri ölçüldü: koçbaşı 30. dalgada 600, 31'de 551, 33'te 400, 35'ten sonra 165. Ogre 31'de 501, 35'ten sonra 110. Ekran değişmediği için üç boyutta kontrol gerekmedi.
+
 ## Kayıtlı oyuna devam etme kontrolü (Claude)
 
 - [x] Kod değişikliği yok. Oyun yerel bir sunucuda (127.0.0.1:8811) açıldı ve üç farklı anda sayfa yenilenip "Continue" ile devam edildi:

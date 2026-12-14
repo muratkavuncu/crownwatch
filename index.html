@@ -202,7 +202,7 @@ const CONFIG={
  unlock:[1,3,1,5,6,3,8,9,11,1,12,13],bosses:['ogre','dragon','king'],
  count:5,countGrowth:1.18,interval:1.65,intervalDecay:.043,minInterval:.42,
  lateGrowth:1.17,lateStart:20,healthGrowth:1.156,attackGrowth:1.078,speedGrowth:.013, waveGold:24,waveGrowth:4,
- endlessDps:55,endlessRamSpeed:.15,endlessRamMax:3,
+ endlessDps:55,endlessEase:5,endlessRamSpeed:.15,endlessRamMax:3,
  enemyShot:490,openingGap:120,spawn:1480,last:30
 };
 const C=CONFIG,canvas=document.querySelector('canvas');let ctx=canvas.getContext('2d');const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -471,9 +471,13 @@ function enemyProfile(kind,n,id){
  if(C.assault.waves.includes(n)){e.max*=C.assault.health;e.v*=C.assault.speed}
  if(game.veteran){e.max*=C.veteran.health;e.d*=C.veteran.damage}
  // Endless only: cap each foe's damage to endlessDps per second of its attack delay, and let
- // rams march faster. The keep then wears down over several waves instead of falling to two ram hits.
+ // rams march faster. Bosses share the cap: an Endless boss outlasts the keep anyway, so a higher
+ // cap only ends the run at full HP. The keep then wears down over several waves
+ // instead of falling to two ram hits. The cap eases in over endlessEase waves, so wave 31 does not
+ // hit softer than wave 30.
  if(n>C.last){
- e.d=Math.min(e.d,C.endlessDps*delay);
+ let cap=C.endlessDps*delay,t=Math.min(1,(n-C.last)/C.endlessEase);
+ if(e.d>cap)e.d+=(cap-e.d)*t;
  if(kind==='ram')e.v*=Math.min(C.endlessRamMax,1+C.endlessRamSpeed*(n-C.last))
  }
  e.hp=e.max;e.boss=C.bosses.includes(kind);return e
