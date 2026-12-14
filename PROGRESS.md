@@ -1,5 +1,11 @@
 # Crownwatch
 
+## İpucu şeridi ve mola kartı aynı anda çıkmıyor, değişiklik gerekmedi (Claude)
+
+- [x] Dalga ipucu şeridi, dalga başladıktan yaklaşık 1,7 saniye sonra çıkıyor ve 6,8 saniyede kayboluyor. Mola kartı ise ancak dalga bittiğinde açılıyor.
+- [x] 1–10. dalgalarda düşmanlar 8,1 saniye ile 18,5 saniye boyunca geliyor (1. dalga 8,1 s, 10. dalga 18,5 s). Son düşman gelmeden dalga bitemeyeceği için, ipucu şeridi ekrandayken mola kartının açılması mümkün değil.
+- [x] Liste boşaldığı için yeni maddeler eklendi.
+
 ## Masaüstünde 1. dalga ipucu kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Masaüstünde (1440×900) 1. dalga ipucu "Use the cards below" diyor. Savaş ekranının altında gerçekten geliştirme kartları var: y=602, 674 ve 784'te üç sıra düğme. İpucu görünen bir şeyi gösteriyor.
