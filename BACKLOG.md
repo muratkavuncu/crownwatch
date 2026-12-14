@@ -71,7 +71,7 @@ Work loop rules:
 - [x] (f980f81) Flawless waves in Records: count flawless waves across runs in the court save and show the total as a Records row.
 - [x] (e2b9fc6) Flawless count in Copy result: add "Flawless waves: N" to the shared run summary when N > 0.
 - [x] (96af4e1) Flawless streak: when two or more waves in a row are flawless, the cleared banner reads "Flawless ×N" (cosmetic only).
-- [ ] Records reload check: serve D:\Crownwatch on a fresh local port for testing (without touching D:\.claude) and confirm the court fields added this session (fast, flawless) survive a page reload.
+- [x] (13ba05f) Records reload check: serve D:\Crownwatch on a fresh local port for testing (without touching D:\.claude) and confirm the court fields added this session (fast, flawless) survive a page reload.
 
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
