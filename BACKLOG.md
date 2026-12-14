@@ -67,7 +67,7 @@ Work loop rules:
 - [x] (c10df4b) Gamepad LT/RT switch upgrade tabs, and the gamepad help row mentions it.
 - [x] (de9ddee) Undo a mistaken purchase: tap-to-undo already exists (da46957); add Backspace as the keyboard shortcut and list it in the keyboard help.
 - [x] (b340673) Enter on the result screen: when the keep has fallen or the campaign is won, Enter does the primary button (Try again / Endless mode), with an "Enter" tag on that button for mouse-type pointers.
-- [ ] Flawless wave notice: when a wave is cleared without the keep losing health, add "Flawless" to the cleared banner (no reward change, so no balance effect).
+- [x] (05b54f7) Flawless wave notice: when a wave is cleared without the keep losing health, add "Flawless" to the cleared banner (no reward change, so no balance effect).
 - [ ] Flawless waves in Records: count flawless waves across runs in the court save and show the total as a Records row.
 
 ## Parked
