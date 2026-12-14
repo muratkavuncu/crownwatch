@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Oynadıkça gelişen oyun: Ranks merdiveni (Codex + Claude, sahibinin isteği)
+
+- [x] Sahibinin isteği: "Progressive bir oyun olsun, oynadıkça gelişen."
+- [x] Önceden olanlar: kalıcı taç (crown) parası, iade edilebilen yetenekler, komutanlar, mühürler, regalia, Veteran modu, rekorlar ve günlük görevler.
+- [x] Eklenen ödül: Biten her oyun, kazanılsa da kaybedilse de, 1 taç ve ayrıca her 4 temizlenen dalga için 1 taç kazandırıyor. Sonuç ekranında "+N crowns" olarak görünüyor. Endless'ta yalnızca 30. dalgadan sonrası sayılıyor. Ödül oyun başına bir kez veriliyor.
+- [x] Ranks merdiveni: Royal Court'ta yeni bir "Ranks" sekmesi var. 8 kalıcı basamak sırayla satın alınıyor, toplam 75 taç:
+  - 1–4: +5 başlangıç altını (2), +20 kale canı (4), +10 menzil (6), +%1 kritik şansı (8).
+  - 5–8: +5 başlangıç altını (10), +%5 kritik hasarı (12), +25 kale canı (15), +%3 temel hasar (18).
+- [x] Ana menü: Sıradaki basamak ve ilerleme hep görünüyor, ör. "Next: +5 starting gold · 3/2 crowns ✓". Hemen altındaki "Royal court" butonu doğrudan Ranks sekmesini açıyor.
+- [x] İlk oyun bugünkü gibi. Basamaklar yalnızca yeni başlayan oyunlara uygulanıyor; eski kayıtlar açılmaya devam ediyor.
+- [x] Kontrol (Claude): 568×320 ve 1440×900'de 10. dalgada kaybedince +3 taç geldi. Menü kartı ve Ranks ekranındaki yazılar sığıyor. İlk iki basamak alınınca başlangıç altını 70'ten 75'e çıktı. Konsolda hata yok.
+- [x] Açık konu: Basamakların ne hızda açıldığı gerçek oyunla denenmeli. Bonuslar bilerek küçük tutuldu.
+
 ## Kaldığın yerden devam (Codex + Claude, sahibinin isteği)
 
 - [x] Sahibinin isteği: "Tekrar girip kaldığın yerden devam etmeli."

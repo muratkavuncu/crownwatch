@@ -136,7 +136,14 @@ const CONFIG={
  daily:[['kill',45,'Defeat 45 enemies','power'],['wave',5,'Clear 5 waves','range'],
  ['skill',4,'Use 4 abilities','rate'],['buy',10,'Buy 10 upgrades','bounty'],
  ['tier',2,'Advance 2 weapon tiers','pierce'],['captain',2,'Defeat 2 captains','armor']],
- court:{daily:1,every:5,normal:1,major:2,costs:[1,2,3],tree:[
+ court:{daily:1,every:5,normal:1,major:2,costs:[1,2,3],
+ // Permanent ranks in purchase order: stat, bonus, label, crown cost.
+ ladder:[
+ ['gold',5,'+5 starting gold',2],['hp',20,'+20 tower HP',4],
+ ['range',10,'+10 range',6],['crit',1,'+1% crit chance',8],
+ ['gold',5,'+5 starting gold',10],['boost',5,'+5% crit damage',12],
+ ['hp',25,'+25 tower HP',15],['power',.03,'+3% base damage',18]
+ ],tree:[
  ['power',.06,'+6% base damage'],['crit',2,'+2% crit chance'],['boost',15,'+15% crit damage'],
  ['hp',40,'+40 tower HP'],['regen',1,'+1 HP per second'],['armor',2,'+2 armor'],
  ['bounty',4,'+4% kill gold'],['range',30,'+30 range'],['interest',1,'+1% interest']
@@ -210,7 +217,8 @@ let game,ui,sound,fx=[],shake=0,standOn=false;
 const courtKey='crownwatch_court_v1';
 // Build label for bug reports: the page's own last-modified date (the deploy date on GitHub Pages).
 const BUILD=(()=>{let d=new Date(document.lastModified);return isNaN(d)?'':'Build '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-const court={unseen:false,honors:0,style:[0,3,6],crowns:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0,flawless:0,streak:0},dmg:{},casts:{},fast:null,runs:[]};
+const court={unseen:false,honors:0,style:[0,3,6],crowns:0,rank:0,perks:0,day:-1,progress:[0,0,0],rec:{hit:0,relics:0,kills:0,endless:0,winsS:0,winsV:0,secs:0,flawless:0,streak:0},dmg:{},casts:{},fast:null,runs:[]};
+function validRank(n){return Number.isInteger(n)&&n>=0&&n<=C.court.ladder.length}
 const castKeys=['rally','frost','strike'];
 let courtDirty=false;
 try{
@@ -224,6 +232,7 @@ try{
  court.day=d.day;court.progress=d.progress
  }
  if(Number.isSafeInteger(d?.crowns)&&d.crowns>=0)court.crowns=d.crowns;
+ if(validRank(d?.rank))court.rank=d.rank;
  if(Number.isInteger(d?.perks)&&d.perks>=0&&d.perks<512)court.perks=d.perks;
  for(let k in court.rec){let v=d?.rec?.[k];if(Number.isSafeInteger(v)&&v>=0)court.rec[k]=v}
  // Lifetime damage by source: whole numbers for the known sources only.
@@ -252,18 +261,25 @@ function clearReward(n){
  earnCrowns(ui.purse)
  }
 }
+function buyRank(i){
+ if(i!==court.rank||!C.court.ladder[i])return;
+ let cost=C.court.ladder[i][3];
+ if(court.crowns<cost)return;
+ court.crowns-=cost;court.rank++;storeCourt();sound.play('buy')
+}
 function perkCost(i){return C.court.costs[i%3]}
 function unlock(i){
  let bit=1<<i,cost=perkCost(i);
  if(court.perks&bit)return;
- if(i%3&&!(court.perks&(bit>>1))||court.crowns<cost){sound.play('deny');ui.message(court.crowns<cost?'Earn more crowns at waves 5, 10, 15, 20, 25 and 30':'Unlock the previous talent in this row first',true);return}
+ if(i%3&&!(court.perks&(bit>>1))||court.crowns<cost){sound.play('deny');ui.message(court.crowns<cost?'Earn crowns from runs, milestones and daily quests':'Unlock the previous talent in this row first',true);return}
  court.crowns-=cost;court.perks|=bit;storeCourt();sound.play('buy');ui.message('Learned for new campaigns')
 }
 function refund(){
  for(let i=0;i<C.court.tree.length;i++)if(court.perks&(1<<i))court.crowns+=perkCost(i);
- court.perks=0;storeCourt();sound.play('coin');ui.message('All spent crowns returned')
+ court.perks=0;storeCourt();sound.play('coin');ui.message('Talent crowns returned')
 }
-const courts=['Talents','Map','Quests','Regalia','Records'];
+const courts=['Talents','Map','Quests','Regalia','Records','Ranks'];
+const ranksTab=courts.indexOf('Ranks');
 function earned(i){return i%3===0||!!(court.honors&(1<<i))}
 function heraldry(i){
  if(!game.oath||earned(i))return;
@@ -322,16 +338,18 @@ setInterval(()=>{
 // Royal Court. Running campaigns snapshot their bonuses, so changing the court
 // or loading a pre-Court save cannot silently alter combat in progress.
 function enlist(hero,school){
- game.oath={hero,school,perks:court.perks};
+ game.oath={hero,school,perks:court.perks,rank:court.rank};
+ game.gold+=benefit('gold');
  game.tower.hp=val('hp')
 }
 function validOath(o){
- return o===undefined||o&&Number.isInteger(o.hero)&&!!C.leaders[o.hero]&&Number.isInteger(o.school)&&!!C.schools[o.school]&&Number.isInteger(o.perks)&&o.perks>=0&&o.perks<512
+ return o===undefined||o&&(o.rank===undefined||validRank(o.rank))&&Number.isInteger(o.hero)&&!!C.leaders[o.hero]&&Number.isInteger(o.school)&&!!C.schools[o.school]&&Number.isInteger(o.perks)&&o.perks>=0&&o.perks<512
 }
 function benefit(k){
  const o=game.oath;if(!o)return 0;
  const chief=C.leaders[o.hero];
  let n=chief.stat===k?chief.amount:0;
+ for(let i=0;i<o.rank;i++)if(C.court.ladder[i][0]===k)n+=C.court.ladder[i][1];
  if(o.perks)for(let i=0;i<C.court.tree.length;i++)if((o.perks&(1<<i))&&C.court.tree[i][0]===k)n+=C.court.tree[i][1];
  return n
 }
@@ -3350,6 +3368,7 @@ function validTimers(d){return d.timers===undefined||Object.keys(C.skills).every
 if(!validRun(resume))resume=null;
 if(!Number.isSafeInteger(best)||best<0)best=0;
 if(!Number.isSafeInteger(veteranBest)||veteranBest<0)veteranBest=0;
+function wavesCleared(){return game.wave.num-(game.wave.rest?0:1)}
 function save(checkpoint=false){
  if(erasing)return;
  if(courtDirty)storeCourt();
@@ -3375,6 +3394,12 @@ function save(checkpoint=false){
  if(st.fast){let t=Math.max(1,Math.round(st.fast[1]*10));if(!court.fast||t<court.fast.t){court.fast={w:st.fast[0],t};courtDirty=true}}
  // A finished campaign enters the recent list once; an Endless loss after a win updates the same entry.
  if(game.state==='won'||game.state==='lost'){
+ // Results may be saved again on return home. Endless pays only for its own stretch.
+ if(game.finishCrowns===undefined){
+ let cleared=wavesCleared()-(game.wave.endless?C.last:0);
+ game.finishCrowns=1+Math.floor(Math.max(0,cleared)/4);
+ earnCrowns(game.finishCrowns)
+ }
  if(!game.runId)game.runId=Math.max(Date.now(),...court.runs.map(x=>x.id+1));
  let entry={id:game.runId,v:game.veteran?1:0,s:game.oath?game.oath.school:-1,w:game.wave.num,won:game.winCounted?1:0,r:game.relics.length,f:game.stats.flawless||0};
  let i=court.runs.findIndex(x=>x.id===entry.id);
@@ -3871,12 +3896,13 @@ class UI{
  type(area+'    ◆    '+gear+'    ·    '+shortGold(resume.gold)+'g',x,y+h-16,compact?13:16,U.soft,bw)
  }
  }
- if(court.crowns>0){
- let cx=compact?12+Math.min(194,W*.283)/2:183,cy=H-(compact?77:138),s=compact?1:1.45;
- box(cx-66*s,cy-14*s,132*s,28*s,U.ink,14*s,U.line);
- crown(cx-42*s,cy,.45*s,U.gold);type(court.crowns+(court.crowns===1?' crown':' crowns'),cx+12*s,cy,14*s,U.gold,92*s)
- }
- this.button(compact?12:42,H-(compact?56:108),compact?Math.min(194,W*.283):282,compact?44:69,'Royal court',()=>this.hall=0,'plain',compact?16:24,'book');
+ let left=compact?12:42,cw=compact?Math.min(194,W*.283):282,cx=left+cw/2,cy=H-(compact?87:155),s=compact?1:1.45;
+ let next=C.court.ladder[court.rank],ready=next&&court.crowns>=next[3];
+ box(left,cy-24*s,cw,48*s,U.ink,10*s,ready?U.gold:U.line);
+ type(next?'Next: '+next[2]:'All ranks earned ✓',cx,cy-10*s,13*s,U.text,cw-12);
+ crown(left+18*s,cy+10*s,.42*s,U.gold);
+ type(court.crowns+(next?'/'+next[3]:'')+' crowns'+(ready?' ✓':''),cx+8*s,cy+10*s,14*s,ready?'#97f0b5':U.gold,cw-36*s);
+ this.button(left,H-(compact?56:108),cw,compact?44:69,'Royal court',()=>this.hall=ranksTab,'plain',compact?16:24,'book');
  if(court.unseen)jewel(compact?5+Math.min(194,W*.283):317,H-(compact?51:101),7,U.gold);
  let side=compact?44:60;this.audio(small?5:12,small?5:12,side);this.button(small?W-side-5:20+side,small?5:12,side,side,'',()=>this.settings=true,'plain',16,'gear')
  }
@@ -4282,12 +4308,28 @@ class UI{
  this.button(w*.26,h-55,w*.48,46,k?'Take '+C.relics[k][0]:'Select a card',k?()=>{game.choose(k);this.chosen=null}:null,'cta',16)
  }
  courtView(){
- let w=this.vw,h=this.vh,tw=(w-(h<261?236:186))/courts.length,top=h<290?54:66;
+ let w=this.vw,h=this.vh,tw=(w-(h<261&&this.hall===0?236:150))/courts.length,top=h<290?54:66;
  this.button(w-52,5,44,44,'',()=>{this.hall=-1;this.notice=''},'plain',16,'close');
  crown(w-113,28,.55,U.gold);type(court.crowns,w-85,27,18,U.gold,47);
  for(let i=0;i<courts.length;i++)this.button(8+i*tw,5,tw-5,44,courts[i],()=>{this.hall=i;this.region=null;this.notice='';if(i===3){court.unseen=false;storeCourt()}},this.hall===i?'on':'plain',15);
  if(court.unseen)jewel(3+4*tw-4,10,6,'#ffab39');
- if(this.hall===4)this.runsView?this.recentRuns(w,h,top):this.records(w,h,top);else if(this.hall===3)this.collection(w,h,top);else if(this.hall===2)this.quests(w,h,top);else if(this.hall===1)this.route(w,h,top);else this.tree(w,h,top);
+ if(this.hall===ranksTab)this.ranks(w,h,top);
+ else if(this.hall===4)this.runsView?this.recentRuns(w,h,top):this.records(w,h,top);else if(this.hall===3)this.collection(w,h,top);else if(this.hall===2)this.quests(w,h,top);else if(this.hall===1)this.route(w,h,top);else this.tree(w,h,top);
+ }
+ ranks(w,h,top){
+ let row=(h-top-34)/4,width=(w-36)/2,small=w<680||row<60;
+ C.court.ladder.forEach(([,,label,cost],i)=>{
+ let x=12+i%2*(width+12),y=top+Math.floor(i/2)*row,bh=row-6,m=y+bh/2;
+ let owned=i<court.rank,next=i===court.rank,ready=next&&court.crowns>=cost;
+ let active=this.area(x,y,width,bh,ready?()=>buyRank(i):null);
+ bevel(x,y,width,bh,ready?'go':next?'plain':'off');
+ if(next)box(x,y,width,bh,active?'#ffcd6225':'#0000',8,U.gold,2);
+ let color=owned?'#97f0b5':next?U.gold:U.soft;
+ type(owned?'✓':i+1,x+21,m,small?16:20,color,26);
+ type(label,x+40,m,small?14:17,owned||next?U.text:U.soft,width*.58-40,'left');
+ type(owned?'Earned':(ready?'Buy · ':'')+cost+' crowns',x+width-13,m,small?13:16,color,width*.42-19,'right')
+ });
+ type('Permanent for new runs   ◆   Win or lose, earn 1 crown + 1 per 4 waves cleared',w/2,h-18,small?13:15,U.gold,w-24)
  }
  collection(w,h,top){
  let tw=(w-20)/3,rh=(h-top-29)/3,small=rh<60;
@@ -4398,8 +4440,8 @@ class UI{
  type(text,a,m-bh*.18,small?13:16,U.text,width*.74);
  type(on?'Learned   ✓':!open?'Locked   ·   '+cost+' crowns':cost+(cost===1?' crown':' crowns'),a,m+bh*.19,small?12:14,on||open?U.gold:U.soft,width*.76)
  }
- type(this.notice&&this.clock<this.until?this.notice:'New runs only. Earn crowns every 5 waves through wave 30.',14,h-(short?14:28),14,this.clock<this.until&&this.bad?U.warning:U.soft,w-(short?28:186),'left');
- this.button(short?w-226:w-163,short?5:h-50,short?78:153,44,short?'Refund':'Refund all',court.perks?refund:null,'plain',short?13:15)
+ type(this.notice&&this.clock<this.until?this.notice:'New runs only. Refunds return talent costs and keep ranks.',14,h-(short?14:28),14,this.clock<this.until&&this.bad?U.warning:U.soft,w-(short?28:186),'left');
+ this.button(short?w-226:w-163,short?5:h-50,short?78:153,44,short?'Refund':'Refund talents',court.perks?refund:null,'plain',short?13:15)
  }
 
  seals(){
@@ -4597,7 +4639,10 @@ class UI{
  if(!paused){
  let info=win?(this.newHonor===8?'High Sovereign unlocked! Your relics carry into Endless mode.':'The Dark King is defeated. Keep your relics in Endless mode.'):this.advice();
  bottom-=small?24:36;
- type(info,w/2,bottom+(small?14:20),small?13:15,win?U.text:U.warning,w-28)
+ let y=bottom+(small?14:20),purse=w*.22;
+ crown(27,y,.48,U.gold);
+ type('+'+game.finishCrowns+' crowns',46,y,small?14:16,U.gold,purse-52,'left');
+ type(info,(w+purse)/2,y,small?13:15,win?U.text:U.warning,w-purse-28)
  }
  else if(this.padLostAt===game.time){
  // Paused by a lost controller; game time has not moved since, so this is still that pause.
@@ -4613,7 +4658,7 @@ class UI{
  let row=(bottom-top)/6;
  slab(10,top,w*.48-8,bottom-top,false);slab(w*.48+12,top,w*.52-23,bottom-top,false);
  const names=['Waves cleared','Enemies defeated','Gold earned','Highest hit','Best wave','Battle time'];
- const nums=[game.wave.num-(game.wave.rest?0:1),st.kills,st.earned,st.hit,game.veteran?veteranBest:best,clockText(game.played)];
+ const nums=[wavesCleared(),st.kills,st.earned,st.hit,game.veteran?veteranBest:best,clockText(game.played)];
  for(let i=0;i<6;i++){
  let y=top+row*(i+.5);
  // A side note (flawless, fastest wave, new record) sits from w*.25; keep the name clear of it.
@@ -4840,7 +4885,7 @@ class UI{
  }
  primary(){
  if(paused)paused=false;
- else if(game.state==='won'){game.state='playing';game.wave.endless=true;game.wave.begin();sound.play('horn')}
+ else if(game.state==='won'){delete game.finishCrowns;game.state='playing';game.wave.endless=true;game.wave.begin();sound.play('horn')}
  else start(null,game.veteran,game.oath?.hero,game.oath?.school)
  }
  home(){save();this.reset();game=new Game();game.state='menu';paused=false;fx=[];flourishes=[];coins=[]}
