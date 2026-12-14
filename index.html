@@ -4853,7 +4853,10 @@ class UI{
  this.rangeHover=!compact&&this.tab===0&&(this.tip==='range'||this.buttons.some(b=>b.fn===this.control.range&&inside(b)));
  // The hint ribbon is only drawn on the battle view, so while pause, the Upgrades sheet or any other
  // screen hides it, its timers wait instead of running down.
- {let now=performance.now();if(this.which()!=='battle'&&this.pendingTip&&this.clock&&now>this.clock&&(this.tipEnd?this.clock<this.tipEnd:true)){let d=now-this.clock;this.tipAt+=d;if(this.tipEnd)this.tipEnd+=d}}
+ {let now=performance.now(),d=now-this.clock;if(this.which()!=='battle'&&this.clock&&d>0){
+ if(this.pendingTip&&(this.tipEnd?this.clock<this.tipEnd:true)){this.tipAt+=d;if(this.tipEnd)this.tipEnd+=d}
+ // The strike crosshair lesson (about 2.2 s) holds the same way.
+ if(this.strikeHintAt&&!(prefs.tips&1<<24))this.strikeHintAt+=d}}
  this.clock=performance.now();ctx.setTransform(pixelX,0,0,pixelY,0,0);this.buttons.length=0;
  let s=this.which();if(this.screen!==s){this.entered=this.clock;this.wake(this.clock+680);this.screen=s;this.down=null}
  let menu=s==='menu'||s==='confirm';

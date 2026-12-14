@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Vuruş nişangâhı dersi de Upgrades/pause arkasında bekliyor (Claude)
+
+- [x] Hata: Vuruş nişangâhı dersi yaklaşık 2,2 saniye sürüyor ve süresi gerçek zamana göre işliyordu. Ders başladıktan hemen sonra Upgrades ekranı açılırsa (ya da oyun duraklatılırsa) süre arkada dolmaya devam ediyordu. Oyuncu savaş ekranına dönünce ders, gösterilmeden "görüldü" olarak işaretleniyordu ve bir daha çıkmıyordu.
+- [x] Düzeltme: Dalga ipucunu bekleten kod artık nişangâhın süresini de bekletiyor. Savaş ekranı dışında geçen süre derse sayılmıyor.
+- [x] Kontrol: Ders başladı, Upgrades 2,5 saniye açık kaldı. Dönüşte dersin yalnızca 1 ms'si geçmişti ve ders hâlâ tamamlanmamıştı. Savaş ekranında normal 2,2 saniyesini doldurunca tamamlandı. Konsolda hata yok.
+
 ## Diğer süreli mesajlar incelendi, değişiklik gerekmedi (Claude)
 
 - [x] Ekranın altında beliren bildirimler Upgrades ekranı açıkken de görünüyor. Upgrades ekranı, o an geçerli bildirimi kendi alt kısmında gösteriyor. Bu yüzden geliştirme alırken gelen "Gold left unspent" gibi uyarılar kaybolmuyor.
