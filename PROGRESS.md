@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Masaüstünde 1. dalga ipucu kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] Masaüstünde (1440×900) 1. dalga ipucu "Use the cards below" diyor. Savaş ekranının altında gerçekten geliştirme kartları var: y=602, 674 ve 784'te üç sıra düğme. İpucu görünen bir şeyi gösteriyor.
+- [x] Telefonda ipucu "Open Upgrades" diyor ve orada da alt çubukta Upgrades düğmesi bulunuyor.
+
 ## Telefonda sıkışan iki dalga ipucu kısaltıldı (Claude)
 
 - [x] Ölçüm: 568×320'de ipucu şeridine en fazla 400 piksel genişliğinde yazı sığıyor. Daha uzun yazılar yatayda sıkıştırılıyor. İpuçlarının çoğu %95–100 genişlikte kalıyor, yani neredeyse hiç sıkışmıyor. Ancak iki ipucu belirgin biçimde daralıyordu:
