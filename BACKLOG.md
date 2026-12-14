@@ -84,11 +84,11 @@ Work loop rules:
 - [x] (cc176b6) Flawless chime: a short, quiet synthesized chime when a wave clears flawless (through the existing sound switch, respecting the effects volume), so the feat is heard as well as read.
 - [x] (1a4d1e2) Daily quest rollover check: simulate a new day (court.day changes) mid-session and in a saved file; confirm progress resets, crowns and honors stay, and the Quests tab redraws.
 - [x] (f84de5a) First-run playtest at 568×320: fresh save, play waves 1–3 as a new player would (taps only), and note every moment of confusion as new items.
-- [ ] Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
 - [ ] Damage card decimals: the Damage card shows "18 → 22.32" and "22.32 → 26.64". Show damage with at most one decimal (or whole numbers) on the cards, so a new player reads it at a glance. Display only; no balance change.
 - [ ] Hint pill over the strike ring: at 568×320 the "Gold left unspent" hint pill sits on top of the strike crosshair at the bottom left. Move the pill or the ring so neither covers the other.
 - [ ] Break card says it twice: a flawless break card reads "Flawless" in the title and "No damage taken" in the recap line. Drop the recap's "No damage taken" when the title already says Flawless, and label the recap gold ("88g earned") so it is not confused with the clear reward.
 
+- [ ] Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
   - The old bot never cast abilities, because `game.cast` refuses while paused. The fixed bot is in `qa/botsim.js` (local only, since `qa/` is excluded from git).
