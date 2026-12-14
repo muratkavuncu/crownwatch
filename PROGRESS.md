@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Records'ta toplam Flawless dalga (Claude)
+
+- [x] Records ekranına "Flawless waves, all runs" satırı eklendi. Böylece satır sayısı 14'e çıktı (iki sütun, yedişer satır).
+- [x] Toplam `court.rec.flawless` alanında tutuluyor. Mevcut kayıt doğrulaması `rec` alanlarını zaten kontrol ettiği için yükleme sırasında da denetleniyor.
+- [x] Kaydetme fonksiyonu her seferinde yalnızca henüz eklenmemiş Flawless dalgaları ekliyor (`game.flawCounted`), bu yüzden tekrar tekrar kaydetmek sayıyı ikiye katlamıyor.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 1. dalga hasarsız bitti; üç kez kaydedildi ve toplam 1'de kaldı.
+- [x] 2. dalga da hasarsız bitince toplam 2 oldu.
+- [x] 568×320, 844×390 ve 1440×900 boyutlarında 14 satır sığdı. Konsolda hata yok.
+- [x] Not: Sayfa yenilendikten sonra toplamın korunması denenmedi; 8799 portundaki sunucu güncel dosyayı sunmuyor.
+
 ## Hasarsız dalga: "Flawless" (Claude)
 
 - [x] Kale hiç hasar almadan temizlenen dalgada, mola kartındaki yazı "Wave 1 cleared · Flawless" oluyor.
