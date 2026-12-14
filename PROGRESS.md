@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Hızlandırılmış oyunda ipuçları kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] İpucu şeridi ve vuruş nişangâhının süresi oyun zamanına değil gerçek zamana bağlı. Bu yüzden oyun 2× ya da 3× hızda oynanırken de şerit 5,1 saniye, nişangâh 2,2 saniye ekranda kalıyor.
+- [x] Tek risk, dalganın ipucu bitmeden sona ermesiydi. 1–4. dalgalar 1× hızda 22,7–30,1 oyun saniyesi sürüyor. 3× hızda bu 7,6–10 gerçek saniye ediyor. Şerit ise dalga başladıktan 1,7 ile 6,8 saniye arasında ekranda olduğu için dalga bitmeden kayboluyor.
+
 ## Oyun duraklatılınca dalga ipucu artık kaybolmuyor (Claude)
 
 - [x] Hata: İpucu şeridinin 5,1 saniyelik süresi gerçek zamana göre işliyordu. İpucu ekrandayken oyun duraklatılınca pause ekranı ipucunu kapatıyor ama süre akmaya devam ediyordu. 5 saniyeden uzun bir duraklatmadan sonra ipucu oyuncu hiç görmeden bitiyordu.
