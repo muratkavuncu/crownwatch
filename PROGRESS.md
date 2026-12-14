@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Sonuç ekranında Enter (Claude)
+
+- [x] Listeye üç yeni madde eklendi:
+  - Sonuç ekranında Enter.
+  - Kale hiç hasar almadan temizlenen dalgalar için "Flawless" yazısı.
+  - Records ekranında toplam Flawless dalga sayısı.
+- [x] Kale düştüğünde ya da oyun kazanıldığında Enter, ekrandaki büyük düğmeye basmakla aynı işi yapıyor: Try again ya da (zaferden sonra) Endless mode.
+- [x] Fare kullanılan geniş ekranlarda bu düğmenin sağ üst köşesinde küçük bir "Enter" etiketi görünüyor. Duraklatma ekranındaki Resume düğmesinde etiket yok.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Veteran modda Storm mührüyle oynanan bir oyunda kale düşürüldü. Enter'a basılınca oyun 1. dalgadan aynı mod ve aynı mühürle yeniden başladı.
+- [x] Dalga sürerken basılan ikinci Enter bir şey yapmadı.
+- [x] 844×390 ve 1440×900 boyutlarında etiket düğmenin içinde göründü. Konsolda hata yok.
+- [x] Not: 568×320'de yalnızca tuş denendi, ekran görüntüsü alınmadı.
+
 ## Backspace ile yükseltmeyi geri alma (Claude)
 
 - [x] Yükseltmeyi 3 saniye içinde karta dokunarak geri alma özelliği zaten vardı (da46957). Listedeki madde buna göre daraltıldı ve yalnızca klavye kısayolu eklendi.

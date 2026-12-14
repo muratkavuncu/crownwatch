@@ -4622,6 +4622,7 @@ class UI{
  type(desc.replace('|',' '),x+14,y+h1*.2,13,U.text,w*.5-56)
  }}
  this.button(14,h-57,w*.48-14,46,paused?'Resume':win?'Endless mode':'Try again',()=>this.primary(),'cta',18);
+ if(!paused&&keyHints&&W>=700){ctx.save();ctx.globalAlpha=.72;type('Enter',w*.48-38,h-45,10,U.text,40,'center',true);ctx.restore()}
  let half=(w*.51-20)/2;
  // Restart the same mode and seal; the first tap arms it for 3 s so a stray tap cannot end the run.
  if(paused){let armed=this.restartUntil>this.clock;
@@ -5031,6 +5032,8 @@ window.onkeydown=e=>{
  if(e.code==='KeyT'&&game.state==='playing'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){sound.play('aim');ui.control.aim();ui.draw();return}
  if(e.code===MUTE_KEY&&!e.repeat&&!e.ctrlKey&&!e.metaKey){ui.control.mute();ui.draw();return}
  if(ui.hall>=0||ui.plan&&e.code==='Escape'||ui.settings){if(e.code==='Escape'){goBack();ui.draw()}return}
+ // On the result screen Enter does the big button: Try again, or Endless mode after a victory.
+ if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(ui.which()==='won'||ui.which()==='lost')){e.preventDefault();sound.play('click');ui.primary();ui.draw();return}
  if(!e.repeat)for(let k of skills)if(e.code==='Key'+C.skills[k].key)game.cast(k);
  if((e.code==='Space'||e.code==='Escape')&&!e.repeat&&game.state==='playing'){
  if(ui.sheet||ui.help)ui.closePanels();else if(!portrait)paused=!paused;
