@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Üst üste yetenek yazıları incelendi, değişiklik gerekmedi (Claude)
+
+- [x] Yetenek adı (örneğin "Rally") yalnızca yetenek kullanıldığında çıkıyor ve bekleme süresi dolmadan yetenek tekrar kullanılamıyor. Ölçüm: yazı 0,77 saniyede kayboluyor, Rally'nin bekleme süresi 31 saniye. Normal oyunda aynı yazı üst üste binemez.
+- [x] Veteran denemesinde görülen çift "Rally" yazısı, testin kendisinden kaynaklanıyordu. Birçok dalga tek bir komutta oynatıldı ve tarayıcı paneli gizli olduğu için ekran yenilenmedi. Yazıların süresi ekran yenilendikçe azaldığından, önceki yazılar silinmeden kaldı.
+- [x] Liste boşaldığı için üç yeni madde eklendi.
+
 ## Boss afişi ve uçuşan sayılar incelendi, değişiklik gerekmedi (Claude)
 
 - [x] Çizim sırası kontrol edildi: Önce savaş alanı ve uçuşan altın/hasar sayıları çiziliyor, boss afişi ve can çubuğu bunların üstüne geliyor. Afiş tam görünürken sayılar onun altında kalıyor.
