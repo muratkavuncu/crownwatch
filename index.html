@@ -3677,7 +3677,8 @@ function scoutReport(n){
  const counts=scouts(n),boss=C.bosses.find(k=>counts[k]),assault=C.assault.waves.includes(n);
  const names={wolf:'rider',militia:'militia',shield:'shield',archer:'archer',ram:'ram',knight:'knight'};
  // Weigh each foe by its total health toward its counter (rams answer to Frost Bell); first match wins ties.
- const hp=k=>(counts[k]||0)*C.enemies[k][0];
+ const captain=officer(n); // One counted foe gains the captain's extra HP.
+ const hp=k=>((counts[k]||0)+(captain?.[0]===k?captain[2]-1:0))*C.enemies[k][0];
  let counter=null,best=0;
  for(const [k,total] of Object.entries({pierce:hp('shield'),range:hp('archer')+hp('dragon'),rate:hp('wolf'),power:hp('knight')+hp('ogre')+hp('king')}))if(total>best){counter=k;best=total}
  return {n,boss,assault,counter,threat:officer(n)?.[1]||(eliteType(n)==='iron'?'Iron elite   ·   extra HP':eliteType(n)?'Swift elite   ·   +48% speed':''),list:Object.keys(counts).filter(k=>!C.bosses.includes(k)).map(k=>counts[k]+' '+names[k]+(k!=='militia'&&counts[k]>1?'s':'')).join('   ·   ')}

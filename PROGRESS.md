@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Önerilen geliştirme artık kaptanı hesaba katıyor (Codex + Claude)
+
+- [x] Hata: Mola kartı, önerilen geliştirmeyi (counter) düşmanların temel canına göre seçiyordu ve kaptanın fazladan canını saymıyordu. Bu yüzden Banner Lord dalgalarında (kalkanlı kaptan) Piercing yerine Power öneriliyordu.
+- [x] Düzeltme (kodu Codex yazdı, Claude inceledi): `scoutReport` içinde kaptanın türüne, kaptanın fazladan canı kadar ağırlık ekleniyor. Değişiklik 2 satır; denge değişmedi.
+- [x] Kontrol: Önerilenler 5: Power, 15: Piercing, 25: Power, 35: Power, 45: Piercing, 55: Power. Yalnızca Banner Lord dalgaları değişti. Konsolda hata yok.
+
 ## Endless mola kartı artık dönen kaptanı da gösteriyor (Claude + Codex)
 
 - [x] Analiz (Codex, salt okunur): Kaptanlar Endless'ta her 30 dalgada bir geri dönüyor. 45. dalgadaki Banner Lord'un canı yaklaşık 2,8 milyon; bu, aynı dalgadaki normal kalkanlı düşmanın 11,3 katı. Bu fark, kaptan canının 25. dalgaya kadar 2,1 katına çıkacak şekilde tasarlanmış artışından geliyor. Endless kuralları ise kaptana ayrıca ek bir çarpan eklemiyor. Bu yüzden denge değiştirilmedi.
