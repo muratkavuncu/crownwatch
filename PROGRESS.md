@@ -1,5 +1,17 @@
 # Crownwatch
 
+## Kalıntı simgesi ve ipucu kutusu çakışması (Claude)
+
+- [x] Kontrol: Savaş ekranının sağ altındaki kalıntı simgesine dokununca kalıntının adı ve etkisi zaten gösteriliyordu (ör. "Rowan Heart ◆ Restore an extra 12% of max HP after each wave"). Bu yüzden bu konuda yeni bir şey eklenmedi.
+- [x] Bulunan sorun: 568×320'de 3 veya daha fazla kalıntı varken simge satırı sola doğru uzuyor ve ipucu kutusu ilk simgenin üstüne biniyordu. Dört kalıntıyla kalp simgesi kutunun altında kalıyordu.
+- [x] Düzeltme: Küçük ekranlarda ipucu kutusu artık nişangâh ile kalıntı satırı arasına yerleşiyor. Aradaki boşluk kutuya yetmezse kutu bir sıra yukarı, savaş alanının üstüne kayıyor. Büyük ekran düzeni değişmedi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320, 4 kalıntı: kutu simgelerin üstünde, dört simge de açıkta. 2 kalıntıyla yerleşim eskisi gibi; boşluk hesapla doğrulandı (308 ≥ 300 px), ekran görüntüsü alınmadı.
+- [x] 844×390, 5 kalıntı: kutu kendi sırasında, simgelerle çakışmıyor. 1440×900, 5 kalıntı: düzen değişmedi.
+- [x] Konsolda hata yok.
+
 ## İlk taç ödülü açıklanıyor (Claude)
 
 - [x] Bir dalga temizlenip ilk kez taç kazanıldığında (dalga arası kartında "+1 crown") bir kerelik ipucu çıkıyor: "Crowns carry over: spend them in the Royal court". Böylece yeni oyuncu tacın oyun sonrasına kalan bir ödül olduğunu ve nerede harcanacağını öğreniyor.
