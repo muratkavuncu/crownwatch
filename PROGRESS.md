@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Hiç geliştirme almadan kaybedene doğru ipucu (Claude)
+
+- [x] Sorun: Hiç geliştirme almayan kule 5. dalgada kaybediyor. Kayıp ekranı ise yalnızca son vuran düşmana göre ipucu veriyordu (örneğin "Upgrade damage to break through knight armor"). Yeni oyuncunun asıl eksiği altını hiç harcamamış olmasıydı.
+- [x] Düzeltme: Standart oyunda hiç geliştirme alınmadan kaybedilirse ipucu artık önce bunu söylüyor: "Spend gold in Upgrades between waves; your tower never grew stronger." Tek bir geliştirme bile alınmışsa eski, düşmana göre ipucu gösteriliyor.
+- [x] Kontrol: Boş kule 5. dalgada kaybetti ve yeni ipucu çıktı. Bir hasar geliştirmesi alınınca şövalye ipucuna döndü. 568×320'de metin 540 piksellik alanın 516'sını kaplıyor. Konsolda hata yok.
+
 ## Kalıntı seçimi ve dalga ipucu çakışmıyor, değişiklik gerekmedi (Claude)
 
 - [x] Kalıntı seçimi, 5. dalga bitip mola başladığında açılıyor (molanın 12 saniyesi kalmışken). 6. dalganın ipucu ise ancak 6. dalga başlayınca sıraya giriyor, yani seçim kapandıktan sonra. Bu yüzden ipucu kalıntı kartlarının altında kalmıyor.

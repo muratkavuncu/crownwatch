@@ -4490,6 +4490,8 @@ class UI{
  this.damageUntil=performance.now()+400;this.source=source
  }
  advice(){
+ // A tower that never bought an upgrade needs that lesson before any foe-specific one.
+ if(!game.veteran&&game.wave.num<=C.last&&!Object.values(game.up.level).some(v=>v>0))return 'Spend gold in Upgrades between waves; your tower never grew stronger.';
  switch(this.source){
  case 'ram':return 'Slow the ram with Frost Bell before it reaches the gate.'
  case 'dragon':case 'archer':return 'Extend your range to hit ranged attackers before they stop.'
