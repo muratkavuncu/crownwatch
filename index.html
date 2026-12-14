@@ -2877,7 +2877,7 @@ const ensemble={
 // Short, locally synthesized instruments. Each sound is painted into a mono
 // buffer on first use. A busy volley only needs one source and one gain node.
 const strikeNames=['bow','crossbow','ballista','catapult','magic'];
-const sounds=new Set([...strikeNames,'coin','buy','forge','relic','click','deny','aim','midas','chop','boom','wall','clear','horn','rally','frost','victory','defeat','rupture','hit','death']);
+const sounds=new Set([...strikeNames,'coin','buy','forge','relic','click','deny','aim','midas','chop','boom','wall','clear','horn','rally','frost','victory','defeat','rupture','hit','death','heart']);
 function compose(ac,name,kind,seed){
  const rate=24000,full=new Float32Array(rate*(name==='victory'||name==='defeat'?3:2));
  let used=0;
@@ -3009,6 +3009,7 @@ function compose(ac,name,kind,seed){
  for(let i=0;i<5;i++)chime(.035+i*.069,(a?[659,988,1318,1760,1976]:[440,554,659,880,1318])[i]*k,.075-i*.009,.87);
  string(0,a?330:220*k,.075,.81);break
  }
+ case 'heart':rumble(0,.16,.11);rumble(.17,.11,.12);break;
  case 'aim':wood(0,560,.07);metal(.004,2640,.022);air(.002,.05,.05,3100,1200);break;
  case 'midas':
  metal(0,2093,.04);for(let i=0;i<4;i++)chime(.03+i*.055,[1568,1976,2349,3136][i],.05-i*.007,.4);
@@ -3850,6 +3851,8 @@ class UI{
  // Low keep: a red pulse on the bar, and one warning per wave so there is still time to react.
  if(ratio<.3&&ratio>0&&game.state==='playing'){
  ctx.save();ctx.globalAlpha=reduced()?.85:.7+.3*Math.sin(this.clock/150);box(x-2,y-2,w+4,h+4,'#0000',9,'#ff4a3d',4);ctx.restore();
+ // A soft heartbeat while the keep is failing; it quickens below 15%.
+ if(!paused&&this.clock>=(this.beatAt||0)){sound.play('heart');this.beatAt=this.clock+(ratio<.15?600:900)}
  if(this.lowWave!==game.wave.num&&!game.wave.rest){this.lowWave=game.wave.num;this.message('The keep is failing!  Rally and Frost Bell can turn the tide',true);buzz([40,60,40])}
  }
  // Passing the previous best wave earns one gold notice per run.

@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Kale zayıflayınca kalp atışı sesi (Claude)
+
+- [x] Kalenin canı %30'un altına düştüğünde, ekrandaki kırmızı uyarıya ek olarak yumuşak, iki vuruşlu bir kalp atışı sesi çalıyor. Ses 0,9 saniyede bir tekrarlanıyor; can %15'in altına inince aralık 0,6 saniyeye düşüyor.
+- [x] Ses mevcut ses motoruyla üretiliyor; efekt sesi ayarına ve sessiz moda uyuyor. Oyun duraklatılınca çalmıyor.
+- [x] Görsel bir değişiklik yapılmadı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Can %50'deyken 1 saniyede 0 vuruş duyuldu.
+- [x] Can %25'teyken 2 saniyede 3 vuruş duyuldu.
+- [x] Can %10'dayken vuruşlar daha sık geldi.
+- [x] Oyun duraklatılınca vuruş duyulmadı.
+- [x] Konsolda hata yok.
+
 ## Duraklatma menüsünde yeniden başlatma (Claude)
 
 - [x] Listeye üç yeni madde eklendi: duraklatma ekranında yeniden başlatma, kale canı azalınca kalp atışı sesi ve masaüstünde dalga sayacı.
