@@ -232,6 +232,7 @@ try{
  if(Number.isSafeInteger(d?.fast?.w)&&d.fast.w>0&&Number.isSafeInteger(d.fast.t)&&d.fast.t>0)court.fast={w:d.fast.w,t:d.fast.t};
  // Recent campaigns: at most five, each a small record of safe integers.
  if(Array.isArray(d?.runs))court.runs=d.runs.filter(r=>r&&['id','v','s','w','won','r'].every(k=>Number.isSafeInteger(r[k]))&&r.s>=-1&&r.s<4&&r.w>=0).slice(-5);
+ for(let r of court.runs)if(!Number.isSafeInteger(r.f)||r.f<0)delete r.f;
 }catch{}
 let erasing=false;
 function storeCourt(){
@@ -3365,7 +3366,7 @@ function save(){
  // A finished campaign enters the recent list once; an Endless loss after a win updates the same entry.
  if(game.state==='won'||game.state==='lost'){
  if(!game.runId)game.runId=Math.max(Date.now(),...court.runs.map(x=>x.id+1));
- let entry={id:game.runId,v:game.veteran?1:0,s:game.oath?game.oath.school:-1,w:game.wave.num,won:game.winCounted?1:0,r:game.relics.length};
+ let entry={id:game.runId,v:game.veteran?1:0,s:game.oath?game.oath.school:-1,w:game.wave.num,won:game.winCounted?1:0,r:game.relics.length,f:game.stats.flawless||0};
  let i=court.runs.findIndex(x=>x.id===entry.id);
  if(i<0)court.runs=[...court.runs,entry].slice(-5);else court.runs[i]=entry;
  courtDirty=true;storeCourt()
@@ -4316,8 +4317,9 @@ class UI{
  let y=top+i*rh;slab(20,y,w-40,rh-6,false);
  if(r.s>=0)stamp('seal'+r.s,46,y+(rh-6)/2,rh<44?.26:.33);
  let mode=r.v?'Veteran':'Standard',school=r.s>=0?C.schools[r.s].name:'No seal';
- type(mode+'  ·  '+school,72,y+(rh-6)/2,rh<44?14:17,U.text,w*.42,'left');
- type((r.won?(r.w>C.last?'Won · Endless '+r.w:'Victory'):'Fell at wave '+r.w)+'   ◆   '+r.r+' relic'+(r.r===1?'':'s'),w-36,y+(rh-6)/2,rh<44?14:17,r.won?'#97f0b5':U.gold,w*.46,'right')
+ let short=r.f>0&&w<720,result=r.won?(r.w>C.last?(short?'Won · W':'Won · Endless ')+r.w:'Victory'):(short?'Fell at W':'Fell at wave ')+r.w;
+ type(mode+'  ·  '+school,72,y+(rh-6)/2,rh<44?14:17,U.text,w*.5-120,'left');
+ type(result+(short?' · ':'   ◆   ')+r.r+' relic'+(r.r===1?'':'s')+(r.f>0?' · '+r.f+' flawless':''),w-36,y+(rh-6)/2,rh<44?14:17,r.won?'#97f0b5':U.gold,w*.5,'right')
  });
  this.button(w-178,h-40,166,34,'Back to records',()=>this.runsView=false,'plain',14)
  }

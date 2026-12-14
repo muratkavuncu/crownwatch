@@ -1,5 +1,19 @@
 # Crownwatch
 
+## Son oyunlar listesinde Flawless sayısı (Codex, Claude inceledi)
+
+- [x] Biten her oyunun kaydına o oyundaki Flawless dalga sayısı (`f`) ekleniyor. Listenin en fazla beş oyun tutma sınırı değişmedi.
+- [x] Kayıt yüklenirken `f` alanı yalnızca negatif olmayan bir tam sayıysa kabul ediliyor. Eski kayıtlarda bu alan yok; o oyunlar listede eskisi gibi görünüyor.
+- [x] "Recent runs" listesinde Flawless sayısı 0'dan büyükse satıra " · 3 flawless" ekleniyor. Dar ekranda yazı küçültülmüyor, yerine kısa etiketler kullanılıyor ("Won · W45", "Fell at W12").
+- [x] Bu maddeyi Codex yazdı. Değişikliği (3 yer, 6 satır) Claude satır satır inceledi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Veteran modda Storm mührüyle bir dalga hasarsız oynandı, sonra kale düşürüldü. Kayıt `f:1` ile listeye girdi.
+- [x] `f` alanı olmayan eski bir kayıt satırında fazladan bir şey görünmedi.
+- [x] Satırlar 568×320 (kısa etiketlerle), 844×390 ve 1440×900 boyutlarında sığdı. Konsolda hata yok.
+- [x] Not: Kayıt yüklenirken yapılan doğrulama tarayıcıda denenmedi, çünkü `data:` sayfasında localStorage çalışmıyor. Kod incelemesiyle kontrol edildi.
+
 ## Erase progress yeni kayıtları da siliyor mu? (Claude)
 
 - [x] Kodda değişiklik yok, yalnızca test yapıldı.
