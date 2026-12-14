@@ -3801,6 +3801,8 @@ class UI{
  if(this.hall>=0||this.sheet||!this.notice||this.clock>=this.until||this.settings||this.help||paused||game.offer.length||game.state!=='playing')return;
  let a=this.bad,s=compact?1:1.3,wide=Math.min(W-20,300*s),h=36*s;
  let x=(W-wide)/2,y=compact?H-100:545;
+ // Compact: keep the pill clear of the strike ring at the bottom left.
+ if(compact)x=Math.min(Math.max(x,W*.216+49),W-10-wide);
  if(a&&!reduced()&&this.failedUntil>this.clock)x+=5*sin((this.failedUntil-this.clock)*.06);
  ctx.save();ctx.globalAlpha=clamp((this.until-this.clock)/155);
  box(x,y,wide,h,a?'#7b1823':'#103e37',18,a?'#ffa79a':U.gold,2);

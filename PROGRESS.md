@@ -1,5 +1,16 @@
 # Crownwatch
 
+## İpucu kutusu nişangâhın üstüne binmiyor (Claude)
+
+- [x] Küçük ekranlarda kısa ipucu kutusu (ör. "Gold left unspent…") artık sol alttaki atış nişangâhının sağından başlıyor. Ekran yeterince genişse kutu yine ortada duruyor; sağ kenardan 10 piksel içeride kalıyor.
+- [x] Büyük ekran düzeni değişmedi; orada kutu zaten nişangâhtan uzakta.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] 568×320: kutu nişangâhın hemen sağında, ikisi de tamamen görünüyor.
+- [x] 844×390: kutu ortada, nişangâhla arasında boşluk var.
+- [x] 1440×900: değişiklik yok, kutu ortada. Konsolda hata yok.
+
 ## Hasar kartında tek ondalık (Claude)
 
 - [x] Silah sekmesindeki Damage kartı artık değeri en fazla bir ondalıkla gösteriyor: "22.32 → 26.64" yerine "22.3 → 26.6", tam sayılarda "→ 31". Yalnızca görünüm değişti; denge ve hesaplama aynı.
