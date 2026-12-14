@@ -4511,7 +4511,7 @@ class UI{
  if(!w.rest)this.waveStart={n:w.num,kills:game.stats.kills,earned:game.stats.earned,taken:this.taken||0};
  else this.recap=this.waveStart?.n===w.num?{kills:game.stats.kills-this.waveStart.kills,gold:game.stats.earned-this.waveStart.earned,taken:Math.round((this.taken||0)-this.waveStart.taken)}:null;
  if(!w.rest&&w.num!==this.tipWave){
- this.tipWave=w.num;this.tipAt=this.clock+1180;this.tipEnd=0;
+ this.tipWave=w.num;this.tipAt=this.clock+WAVE_BANNER_IN_MS+WAVE_BANNER_HOLD_MS+WAVE_BANNER_OUT_MS+80;this.tipEnd=0; // after the wave banner, which uses the same strip
  this.pendingTip=hintText[w.num]&&!(prefs.tips&(1<<w.num))?hintText[w.num]:null
  }
  }

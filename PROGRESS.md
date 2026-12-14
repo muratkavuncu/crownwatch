@@ -1,5 +1,12 @@
 # Crownwatch
 
+## Dalga ipuçları artık dalga afişinin altında kalmıyor (Claude)
+
+- [x] Sorun: Yeni oyuncuya her dalgada bir kez gösterilen ipucu şeridi, dalga başladıktan 1,18 saniye sonra çıkıyordu. Ama "Wave N · Bölge" afişi aynı yükseklikte 1,64 saniye ekranda kalıyor. Bu yüzden afiş, kayarak çıkarken yaklaşık yarım saniye ipucunun üstünü kapatıyordu.
+- [x] Düzeltme: İpucu artık afişin süresi kadar bekliyor ve ekstra 80 ms sonra çıkıyor. Bekleme süresi afişin sabitlerinden hesaplanıyor, böylece afişin süresi değişirse ipucu da kendiliğinden ona uyuyor.
+- [x] Kontrol: İlk dört dalganın ipuçları afiş kaybolduktan sonra (yaklaşık 1,72 saniyede) birer kez çıktı ve her biri tekrar gösterilmemek üzere işaretlendi. İpucu şeridi ekranın üst kısmında, alttaki düğmelerden uzakta duruyor. Konsolda hata yok.
+- [x] Not: Pencere gizli olduğu için ekran görüntüsü alınamadı. Zamanlama ve konumlar koddan ölçüldü.
+
 ## "Less motion" ayarı incelendi, değişiklik gerekmedi (Claude)
 
 - [x] Ayar açıkken ekran sallanması tamamen kapanıyor. Hasar yazıları zıplamadan çıkıyor. Boss geliş afişi atlanıp doğrudan boss çubuğu gösteriliyor. Nabız gibi yanıp sönen efektler sabit parlaklıkta kalıyor.
