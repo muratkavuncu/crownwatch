@@ -111,7 +111,7 @@ Work loop rules:
 - [x] (bb51e7f, no change: test artifact, labels fade in 0.8 s and cooldowns are 31 s+) Stacked skill labels: casting Rally or Frost Bell again soon after shows "Rally" twice on top of each other near the bow. Check how the cast labels are spawned and keep one label per skill at a time.
 - [x] (726573e, already shown: mode and wave sit above Continue) Continue button detail: on the main menu, check whether Continue says which wave and mode the saved run is at (for example "Continue · Wave 7 Veteran"). If not, add it where space allows at 568×320.
 - [x] (ca0fc17, all match) Relic text matches code: for every relic in C.relics, compare the number in its card text (for example "Take 32% less damage", "Restore an extra 12% of max HP") with the value the code actually applies. Fix any text that drifted from a later balance change.
-- [ ] Daily quest goals are reachable: list the quest goal pool and check that no goal can be rolled that a new player cannot finish in one run (for example a tier or wave they cannot reach yet). Adjust the roll or the goal if one is impossible.
+- [x] (2e286e8, all reachable) Daily quest goals are reachable: list the quest goal pool and check that no goal can be rolled that a new player cannot finish in one run (for example a tier or wave they cannot reach yet). Adjust the roll or the goal if one is impossible.
 - [ ] Endless playtest, waves 31–40 at 844×390: check that each Endless modifier wave (Iron Tide, Wolf Moon, Quickstep, Gilded Host) is announced on the break card before it starts, and that the keep loses HP gradually rather than all at once.
 
 ## Parked
