@@ -31,7 +31,7 @@
 
 ### Doğrulama · 14 Aralık 2026
 
-- [x] Dört rune (relic) ile sayfada dokuz satır vardı; 568×320, 844×390 ve 1440×900'de hepsi sığdı. Konsolda hata yok.
+- [x] Dört relic ile sayfada dokuz satır vardı; 568×320, 844×390 ve 1440×900'de hepsi sığdı. Konsolda hata yok.
 
 ## Sonuç ekranında Flawless sayısı (Claude)
 
