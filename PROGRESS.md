@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Klavye yardım listesi 844×390'da kontrol edildi (Claude)
+
+- [x] Kod değişikliği yok. Yardım listesi 844×390'da hem normal hem büyük yazıyla açıldı; 13 satırın hepsi panele sığıyor. Büyük yazıda en uzun satır ("Call the next wave early · play again") panelin kenarına kadar uzanıyor ama taşmıyor.
+- [x] Gamepad satırı bu boyutta gösterilmiyor. Kod onu yalnızca geniş ve en az 502 piksel yüksek ekranlarda gösteriyor, yani bu bilinçli bir tercih. Konsolda hata yok.
+
 ## Veteran denemesi: 1–10. dalgalar, 568×320 (Claude)
 
 - [x] Kod değişikliği yok. Veteran modunda, her molada en ucuz geliştirmeyi ve parası yettiğinde kademeyi alan, kalabalıkta yetenekleri kullanan bir oyuncu oynatıldı. 1–9. dalgalar hasarsız geçti, kademe 3 dokuzuncu dalgada alındı.
