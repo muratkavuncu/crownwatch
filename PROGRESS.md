@@ -1,5 +1,15 @@
 # Crownwatch
 
+## Endless mola kartı artık dönen kaptanı da gösteriyor (Claude + Codex)
+
+- [x] Analiz (Codex, salt okunur): Kaptanlar Endless'ta her 30 dalgada bir geri dönüyor. 45. dalgadaki Banner Lord'un canı yaklaşık 2,8 milyon; bu, aynı dalgadaki normal kalkanlı düşmanın 11,3 katı. Bu fark, kaptan canının 25. dalgaya kadar 2,1 katına çıkacak şekilde tasarlanmış artışından geliyor. Endless kuralları ise kaptana ayrıca ek bir çarpan eklemiyor. Bu yüzden denge değiştirilmedi.
+- [x] Hata: 35., 45. ve 55. dalgalarda Endless kuralı ile kaptan aynı dalgaya denk geliyor. Mola kartı yalnızca kuralı gösteriyor, kaptanın adını gizliyordu. Bu yüzden 45. dalgada oyuncu Banner Lord'un geleceğinden habersizdi.
+- [x] Düzeltme: Mola kartı artık kaptanı da yazıyor:
+  - Geniş ekranda: "Quickstep · Foes march 30% faster · Banner Lord".
+  - Telefonda kısa biçim: "Quickstep · Banner Lord".
+- [x] Kontrol: 35–55 arası dalgalar 568×320'de ve 1440×900'de, normal ve büyük yazıyla tarandı. Bütün satırlar %96–100 genişlikte. Konsolda hata yok.
+- [x] Yeni madde: Codex'e göre mola kartının önerdiği geliştirme kaptanı hesaba katmıyor. Bu yüzden 45. dalgada Piercing yerine Power öneriliyor. Bu madde listeye eklendi.
+
 ## Gamepad ile erken dalga başlatma kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] Gamepad'in A tuşu yalnızca o anki ekranın butonlarından seçili olana basıyor. "Start now" butonu (`early-call`) 568×320'de de 1440×900'de de yalnızca savaş ekranında bu listede yer alıyor. Upgrades, kalıntı seçimi ve pause ekranlarında listede yok.

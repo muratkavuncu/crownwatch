@@ -4030,10 +4030,11 @@ class UI{
  let f=reduced()?1:ease((this.clock-this.eventAt)/225);
  type(this.eventName+(this.reward?'   +'+this.reward+'g':'')+(this.purse?'   +'+this.purse+(this.purse===1?' crown':' crowns'):''),x+16*s,y+(20+5*(1-f))*s,(15+2*f)*s,U.gold,width-b-40*s,'left',true);
  // On narrow screens tighten the spacing, then use a short form: the Endless rule's effect without its
- // name (the wave banner shows it), the assault's elite, or a hint's first sentence.
- let head='Next in '+secondsLeft(w.rest)+'s   •   ',mod=endlessMod(n),what=mod?mod[0]+'   ·   '+mod[1]:r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed'+(r.threat?'   ·   '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':''):r.threat||cardHints[n]||'Wave '+n;
+ // name (the wave banner shows it) or, on a captain wave, the rule and the captain; the assault's elite;
+ // or a hint's first sentence. Endless rule waves 35/45/55 bring back the captains, so name them too.
+ let head='Next in '+secondsLeft(w.rest)+'s   •   ',mod=endlessMod(n),what=mod?mod[0]+'   ·   '+mod[1]+(r.threat?'   ·   '+r.threat:''):r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed'+(r.threat?'   ·   '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':''):r.threat||cardHints[n]||'Wave '+n;
  let full=head+what,tight=full.replace(/ {3}/g,' '),space=width-b-45*s;
- let short=mod?mod[1]:r.assault&&r.threat?'Assault · '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':r.assault?'Assault · 2× HP, faster':what.split('. ')[0]+(what.includes('. ')?'.':'');
+ let short=mod?(r.threat?mod[0]+' · '+r.threat:mod[1]):r.assault&&r.threat?'Assault · '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':r.assault?'Assault · 2× HP, faster':what.split('. ')[0]+(what.includes('. ')?'.':'');
  type(fitting([full,tight,'Next in '+secondsLeft(w.rest)+'s • '+short],14*s,space),x+16*s,y+44*s,14*s,U.text,space,'left');
  const bx=x+width-b-10*s;
  this.button(bx,y+9*s,b,44*s,'',this.control.skip,'cta',15*s,null,'early-call');
