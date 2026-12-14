@@ -1,5 +1,14 @@
 # Crownwatch
 
+## Endless zorluk eğrisi ölçüldü, değişiklik gerekmedi (Claude)
+
+- [x] Yöntem: Bu makinede Node yok, Codex'te de yok. Bu yüzden `qa/endless.cjs`'deki akıllı botu (aynı tohumlar: i×7919, okul i%4) tarayıcıdaki oyuna taşıdım. Bot 30. dalgayı kazanınca Endless'a devam ediyor ve kaybedene kadar oynuyor. 10 koşu yapıldı, her biri yaklaşık 2 saniye sürdü.
+- [x] Sonuç: Bütün koşular 45 ile 52. dalgalar arasında bitti.
+  - Iron Tide (35) ve Wolf Moon (40) adil: Bütün koşular bu dalgaları neredeyse tam canla geçti.
+  - 3 koşu tam 45. dalgada (Quickstep) öldü. Biri bu dalgaya %84 canla başlayıp tek dalgada kaybetti.
+- [x] Neden: Quickstep etkisi +%20'ye indirildiğinde de, tamamen kapatıldığında da aynı 3 koşu 45'te öldü. Yani sebep hız kuralı değil. 45. dalgada Banner Lord kaptanı geliyor (kalkanlı, 5,4 kat can). Bu koşuların canı zaten 43. dalgadan beri düşüyordu. Bot burada kendi sınırına ve bir kaptan dalgasına aynı anda denk geliyor.
+- [x] Endless kurallarında değişiklik gerekmedi. Kaptanın Endless'taki can artışı ayrı bir madde olarak listeye eklendi.
+
 ## Telefondaki kısa yazılar gözden geçirildi (Claude)
 
 - [x] Telefonda kullanılan kısa yazılar tek tek okundu:
