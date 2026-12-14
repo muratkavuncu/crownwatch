@@ -1,5 +1,13 @@
 # Crownwatch
 
+## Onay pencereleri ve görev bildirimi kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] 568×320'de normal ve büyük yazıyla şunlara bakıldı, hepsi kutularına sığıyor:
+  - "Daily quest complete ◆ +1 crown" bildirimi, hem savaş ekranında hem Upgrades altbilgisinde.
+  - Ana menüdeki "Replace the saved run at wave 1?" / "Start over" onayı.
+  - Records sekmesindeki iki adımlı silme butonu: "Erase progress" ve "Tap again to erase" (tam genişlikte).
+- [x] Konsolda hata yok.
+
 ## Rehber, mühür ve plan ekranlarında yazı genişliği (Claude)
 
 - [x] Kontrol: Rehberin dört sekmesi (Scouts, My keep, Tactics, Relics), 1–35 arası dalgalar ve her düşman sayfası 568×320'de normal ve büyük yazıyla tarandı. Toplam 3.734 yazı ölçüldü. Mühür ve plan ekranlarında sorun yok.
