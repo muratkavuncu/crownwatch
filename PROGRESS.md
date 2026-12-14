@@ -1,5 +1,21 @@
 # Crownwatch
 
+## Endless artık kademeli bitiyor (Codex, Claude inceledi)
+
+- [x] Değişiklik yalnızca Endless modunu, yani 30. dalgadan sonrasını etkiliyor. Her düşmanın bir vuruşu, saldırı aralığının her saniyesi için en fazla 55 hasarla sınırlandı. Koçbaşları dalga başına daha hızlı yürüyor (en fazla 3 kat). Ayarlar `C.endlessDps`, `C.endlessRamSpeed` ve `C.endlessRamMax` olarak eklendi. Kod Codex'e yazdırıldı; farkı Claude inceledi ve açıklama satırını netleştirdi.
+- [x] Sonuç: koçbaşları kaleye daha erken ulaşıyor ama iki vuruşta öldürmek yerine kaleyi dalgalar boyunca yıpratıyor. Örnek: 43. dalgada bir koçbaşı vuruşu 1594 yerine 165.
+- [x] Codex'in Node ölçümü (aynı akıllı bot, 10 tohum):
+  - Koşular eskiden 43–45. dalgada bitiyordu, şimdi 45–52'de bitiyor. Ortalama 44,0'dan 48,7'ye çıktı.
+  - Kaybedilen dalgadan önce en az iki dalga can kaybı görülen koşu sayısı: önce 0/10, şimdi 9/10.
+  - Örnek koşu: dalga başında kale canı %97 → %73 → %54 → %52, ardından kayıp.
+- [x] Kampanya değişmedi. 1–30. dalgalardaki bütün düşman değerleri ve 20 tohumlu kampanya sonuçları birebir aynı: Standard 10/10 zafer; Veteran 9/10, kayıp yine 10. dalgada.
+- [x] Bilinen yan etki: Sınır bosslara da uygulanıyor. Ayrıca 31. dalgadaki koçbaşı vuruşu (165), 30. dalgadakinden (600) düşük. Yani Endless'ın ilk dalgaları hasar bakımından kampanyanın sonundan daha yumuşak. Bunun için yapılacaklar listesine bir madde eklendi.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Tarayıcıda: 30. dalga koçbaşı 600 hasar (değişmemiş). 31, 43 ve 50. dalgalarda 165. Hız 43. dalgada 132 (önceden yaklaşık 46). Konsolda hata yok.
+- [x] Ekran değişmediği için üç boyutta kontrol gerekmedi. Codex'in ölçüm dosyası `qa/endless.cjs` yerel olarak git dışında tutuluyor, depoya eklenmedi.
+
 ## Endless zorluk eğrisi (Claude)
 
 - [x] Kod değişikliği yok; yalnızca ölçüm. Akıllı bot (`botRunSmart`, tohumlar i×7919, okul i%4) Endless modunda 60. dalgaya kadar devam edecek şekilde kopyalandı. Kopya geçici dosyada, depoya eklenmedi. Standard modda 10 koşu yapıldı.
