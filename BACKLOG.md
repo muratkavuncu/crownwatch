@@ -88,7 +88,11 @@ Work loop rules:
 - [x] (15fe2e3) Hint pill over the strike ring: at 568×320 the "Gold left unspent" hint pill sits on top of the strike crosshair at the bottom left. Move the pill or the ring so neither covers the other.
 - [x] (6fead7c) Break card says it twice: a flawless break card reads "Flawless" in the title and "No damage taken" in the recap line. Drop the recap's "No damage taken" when the title already says Flawless, and label the recap gold ("88g earned") so it is not confused with the clear reward.
 
-- [ ] Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
+- [x] (7e91d39) Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.- [ ] Second playtest, waves 4–10 at 844×390: play as a new player through the first relic draft and the first boss-style wave, and file every point of confusion as new items.
+- [ ] Upgrade card details at 568×320: tap each upgrade card in every shop tab and check that its explanation fits and says what the upgrade does in plain words.
+- [ ] Hidden tab: confirm the game pauses and sound stops when the tab or app goes to the background (visibilitychange), and resumes cleanly with no time jump.
+- [ ] Endless curve check: run the seeded bot sim into Endless (waves 31–50) and note where runs end; file a balance item only if the curve has a cliff.
+
 ## Parked
 - Ogre wall (wave 10), 13 Dec 2026, Claude:
   - The old bot never cast abilities, because `game.cast` refuses while paused. The fixed bot is in `qa/botsim.js` (local only, since `qa/` is excluded from git).
