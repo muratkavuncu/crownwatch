@@ -83,7 +83,7 @@ Work loop rules:
 - [x] (7ca4113, partial: real rAF frames not measured, pane hidden) Frame-time check: many rounds of features have landed since 9505178. Re-measure frame time at 3× with a crowded late wave and confirm the adaptive caps still hold under 16 ms.
 - [x] (cc176b6) Flawless chime: a short, quiet synthesized chime when a wave clears flawless (through the existing sound switch, respecting the effects volume), so the feat is heard as well as read.
 - [x] (1a4d1e2) Daily quest rollover check: simulate a new day (court.day changes) mid-session and in a saved file; confirm progress resets, crowns and honors stay, and the Quests tab redraws.
-- [ ] First-run playtest at 568×320: fresh save, play waves 1–3 as a new player would (taps only), and note every moment of confusion as new items.
+- [x] (f84de5a) First-run playtest at 568×320: fresh save, play waves 1–3 as a new player would (taps only), and note every moment of confusion as new items.
 - [ ] Copy result: add the run's best flawless streak ("best ×N") to the Flawless line when it is 2 or more.
 - [ ] Damage card decimals: the Damage card shows "18 → 22.32" and "22.32 → 26.64". Show damage with at most one decimal (or whole numbers) on the cards, so a new player reads it at a glance. Display only; no balance change.
 - [ ] Hint pill over the strike ring: at 568×320 the "Gold left unspent" hint pill sits on top of the strike crosshair at the bottom left. Move the pill or the ring so neither covers the other.
