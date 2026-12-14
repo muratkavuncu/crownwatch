@@ -1,5 +1,18 @@
 # Crownwatch
 
+## Harita geliştirildi: her bölgenin kendi manzarası (Codex + Claude, sahibinin isteği)
+
+- [x] Sahibinin isteği: "Haritayı geliştirelim."
+- [x] Greenmarch: geniş yapraklı ağaçlar, çimenli yol kenarları, uçuşan yapraklar.
+- [x] Sunreach: kumtaşı tepeler, katmanlı kum tepeleri, savrulan kum.
+- [x] Frostvale: karlı zirveler, buzlu yol, dönen kar.
+- [x] Ashen Crown: volkanik sırtlar, yıkık su kemerleri, çatlak zemin, kıvılcımlar.
+- [x] Bütün yollar: aşınmış kenarlar, taşlar ve çimen tutamları. Hepsi sabit yerlerde, titremiyor.
+- [x] Sabit çizimler, var olan ekran dışı tuval atlasında bölge başına bir kez çiziliyor. "Reduced motion" ayarına uyuluyor.
+- [x] Oynanış geometrisine dokunulmadı: düşman yolu, mesafeler, menzil ve sur aynı, yani denge değişmedi.
+- [x] Kontrol (Claude): 1440×900'de bir karenin çizimi dört bölgede de önceki sürümle aynı düzeyde (önce 2,7–3,4 ms, sonra 2,0–3,5 ms). Frostvale ve Ashen Crown 844×390'de ekran görüntüsüyle incelendi; düşmanlar ve can çubukları net görünüyor. Konsolda hata yok.
+- [x] Açık konu: Gerçek telefonun GPU'sundaki performans ölçülmedi.
+
 ## Oynadıkça gelişen oyun: Ranks merdiveni (Codex + Claude, sahibinin isteği)
 
 - [x] Sahibinin isteği: "Progressive bir oyun olsun, oynadıkça gelişen."

@@ -929,6 +929,16 @@ paint('peaks',1580,330,()=>{
  fir(x,base+(x<490||x>1190?-7:18),h,pal)
  }
  }
+ // Frame the river opening with broadleaf trees behind the fences.
+ for(const x of [392,488,1284,1435]){
+ local(x,201,.65+rand(x)*.43);
+ shape('M-13 0 L-5 -16 -6 -55 -29 -83 -4 -65 3 -102 5 -57 28 -80 8 -45 9 -12 17 0Z','#454f39');
+ for(const [a,b,r] of [[-25,-82,33],[23,-87,36],[0,-112,37],[-10,-93,29]]){
+ oval(a,b,r,r*.82,grad(b-r,r*1.65,'#a8bd55','#53834c','#305e48'));
+ oval(a-8,b-r*.53,r*.57,r*.21,'#c5d96d55')
+ }
+ end()
+ }
  });
  paint('lane',1500,180,()=>{
  shape('M0 47 C342 33 459 55 718 45 S1226 41 1500 46 V180 H0Z',grad(39,122,'#a8bc5d','#7c9e45','#66904a','#376043','#244438'));
@@ -938,6 +948,7 @@ paint('peaks',1580,330,()=>{
  box(-6,-30,12,39,wash(-6,0,12,0,'#cc934c','#76472b'),2);end()
  }
  shape('M0 74 Q238 69 468 74 T915 74 T1500 73 V119 Q1280 115 1072 120 T523 117 T0 118Z',grad(71,50,'#9d6734','#e8b272','#eebe7e','#cb904e','#925834'));
+ roadside(0,1500,74,118);
  for(let j=0;j<46;j++)oval(rand(j+75)*1500,79+rand(j)*31,5+rand(j+1)*17,1.35,j%2?'#9554303d':'#ffefb85f');
  for(let j=0;j<45;j++){
  const x=rand(j+21)*1500,y=j%4?128+rand(j)*33:67;
@@ -970,17 +981,71 @@ const earth=[
  ['#fcfffa','#c5f4ff','#7cafd8','#38679b','#182c59'],
  ['#f5848e','#c171a6','#805195','#482b64','#281b43']
 ];
+// Work in full lane units even when painting the half-size province tiles.
+function roadside(i,w,top,bottom){
+ const [shade,rim,blade,stone]=[
+ ['#663f26','#ffd893','#c9d95e','#a48a61'],
+ ['#934a31','#ffe397','#d6a44d','#c27242'],
+ ['#35588b','#f2ffff','#689ab1','#7aa0bc'],
+ ['#301930','#e89d75','#b46863','#64485b']
+ ][i];
+ for(let k=0;k<240;k++){
+ const x=w*rand(k+400*i),side=k%2?1:-1,y=(side>0?bottom:top)+5*rand(k+573)-2.5;
+ oval(x,y,4+rand(k+17)*17,1+rand(k+42)*2,shade+'44');
+ oval(x-4,y-side*3,3+rand(k+9)*11,1,rim+'54');
+ if(k%3)continue;
+ local(x,y+side*(6+rand(k+222)*(side>0?25:8)),.5+rand(k+151)*.74);
+ if(k%4===0){
+ shape('M-8 1 L-13 -9 -4 -3 -6 -15 1 -5 7 -12 4 -4 12 -6 6 1Z',grad(-12,14,blade,shade));
+ }else{
+ oval(2,1,10,2,shade+'65');
+ shape('M-8 0 L-4 -5 2 -6 8 -2 9 1Z',stone);
+ poly(rim+'aa',-8,0,-4,-5,2,-6,-1,-3);
+ }
+ end()
+ }
+}
+function skyline(i,p){
+ box(0,0,792,142,grad(0,142,p[1]+'00',p[1]+'b0',p[2]));
+ if(i===1){
+ // Wind-cut mesas and overlapping dunes.
+ shape('M0 94 L119 67 145 58 153 31 195 29 202 54 230 60 242 14 265 14 278 62 388 92 629 74 681 48 689 26 727 29 738 58 792 72 V130H0Z',grad(14,77,'#cf7859','#f4ba78'));
+ shape('M0 99 Q126 24 277 80 Q365 101 469 58 Q510 44 621 83 L792 59 V132H0Z',grad(54,54,'#ffdf88','#dc8346'));
+ poly('#c5653875',307,94,489,52,435,86);
+ }else if(i===2){
+ for(const [x,y,w] of [[157,30,105],[321,6,135],[411,32,105],[693,13,125]]){
+ local(x,y,w/100);
+ shape('M-110 85 L-36 27 -28 25 0 0 38 34 46 34 104 85Z',grad(0,77,'#6896bc','#c8edff'));
+ poly('#517cad',0,0,38,34,46,34,92,75,34,55,18,27,11,40);
+ shape('M-36 27 L-28 25 0 0 38 34 17 23 9 25 0 13 -12 33 -16 22Z','#f6ffff');
+ end()
+ }
+ }else{
+ // Broken aqueduct against a volcanic ridge.
+ shape('M0 99 L202 56 240 71 349 26 370 25 424 54 449 49 548 82 708 39 792 74 V128H0Z',grad(26,75,'#693954','#b96978'));
+ shape('M318 47 L349 26 370 25 393 39 367 30 374 45 357 32 347 35 352 30Z','#ffad64');
+ for(let x of [160,197,234,425,462,684]){
+ local(x,62+sin(x)*2);
+ shape('M0 45 V-6 L12 -8 20 -4 37 -6 V45 H33 V19 C33 -2 5 -2 5 19 V45Z',p[3]);end()
+ }
+ }
+}
 function regionArt(i){
  paint('land'+i,792,210,()=>{
  const p=earth[i],sand=i===1,winter=i===2;
  // The foreground and the city are tinted together at dusk.
  ctx.globalAlpha=.72;
+ skyline(i,p);
  shape('M0 85 Q122 52 240 85 T538 80 T792 76 V157 H0Z',grad(55,80,p[2],p[1]));
  for(const [x,h,w] of [[543,33,11],[569,50,15],[601,41,12],[620,65,12],[644,31,13]]){
  const y=118-h;
  box(x-w,y,w*2,h,wash(x-w,0,w*2,0,p[2],p[3]));
  if(sand)shape('M'+(x-w-2)+' '+y+' q0 -11 '+(w+2)+' -19 q'+(w+2)+' 8 '+(w+2)+' 19Z',grad(y-19,19,p[0],p[2]));
- else poly(p[4],x-w-3,y,x,y-(winter?24:36),x+w+3,y);
+ else if(winter)poly(p[4],x-w-3,y,x,y-24,x+w+3,y);
+ else{
+ for(let j=-1;j<=1;j++)box(x+j*w*.73-3,y-6,6,8,p[3]);
+ poly(p[4],x-3,y,x,y-28,x+5,y)
+ }
  box(x-5,y+6,3,9,'#ffde97',1)
  }
  ctx.globalAlpha=1;
@@ -1009,7 +1074,15 @@ function regionArt(i){
  end()
  }
  box(0,134,792,76,grad(134,64,p[1],p[2],p[3],p[4]));
- shape('M0 152 Q157 149 352 152 T792 152 V175 Q572 172 349 175 T0 175Z',grad(151,24,p[3],p[1],p[1],p[2],p[3]));
+ for(let j=0;j<100;j++){
+ const x=792*rand(j+20),y=135+rand(j+213)*58;
+ if(sand)stroke('M'+x+' '+y+' q9 -3 22 0 t17 0','#ffe89f61',.9);
+ else if(winter)oval(x,y,4+rand(j)*18,1.6,'#f3ffff62');
+ else stroke('M'+x+' '+y+' l7 -3 6 1 8 -4',j%6?'#31182d66':'#ff915983',.9)
+ }
+ const road=sand?['#a95730','#efad62','#ffd483']:winter?['#5483aa','#a9cee0','#d8f1f6']:['#462739','#926071','#bb8380'];
+ shape('M0 152 Q157 149 352 152 T792 152 V175 Q572 172 349 175 T0 175Z',grad(151,24,road[0],road[1],road[2],road[1],road[0]));
+ local(0,0,.5);roadside(i,1584,303,349);end();
  for(let k=0;k<42;k++){
  let x=792*rand(k),y=155+28*rand(k+72),w=rand(k+4)*9;
  oval(x,y,w,.62,k%2?p[4]+'42':p[0]+'75');
@@ -1059,21 +1132,19 @@ function scenery(menu){
  light('aura',mx,158,4,night*.55);stamp('moon',mx,158,.88,0,night)
  }
  for(let i=0;i<3;i++)stamp('cloud'+i%3,((rand(i+4)*1930+clock*(3+i*.5))%1930)-246,87+rand(i+23)*179,.6+rand(i)*.65,0,.65-night*.48);
- put('peaks',-65+d*6,menu?156:160);
+ const biome=province((menu?menuRun():game).wave.num);
+ if(!biome)put('peaks',-65+d*6,menu?156:160);
  if(night<.6){
  ctx.globalAlpha=(1-night)*.085;
  for(let j=0;j<4;j++)poly('#fff4b8',336+j*31,155,350+j*31,155,514+j*90,468,473+j*83,468);
  ctx.globalAlpha=1
  }
  for(let i=0;i<4;i++)stamp('bird'+(Math.floor(clock*9+i)%4),1510-(clock*30+i*22)%1810,183+Math.abs(i-3)*9+sin(i+clock)*5,.5+rand(i)*.32);
- let biome=province((menu?menuRun():game).wave.num);
  if(!biome){
  put('hills',-50+d*15,125);
  put('woods',-80+d*29,300);
  put('lane',-22+d*4,445)
  }else{
- let p=earth[biome];
- box(0,208,1440,294,grad(208,262,p[1]+'00',p[1]+'b0',p[2]));
  provinceLayer(biome,d)
  }
  box(0,120,1440,406,grad(120,406,'#fff1ca00','#f9e7d62e','#feeab655','#d6e1c600'));
@@ -1090,14 +1161,24 @@ function weather(menu){
  if(biome===2||biome===1){
  for(let j=0;j<13;j++){
  let snow=biome===2,z=.7+rand(9+j)*1.9,x=(1550+rand(j)*1540-(clock*z*(snow?19:92))%1550)%1550,y=snow?(rand(j+7)*552+clock*z*47)%553:480+49*sin(j+clock);
- oval(x,y,snow?z:2*z,z,snow?'#ffffffc4':'#ffd67579')
+ if(snow)x+=12*sin(clock*1.6+j);
+ else y=490+24*sin(j+clock)+9*sin(j*3+clock*2);
+ oval(x,y,snow?z:3*z,snow?z:z*.6,snow?'#ffffffc4':'#ffdf9279')
  }return}
  let phase=biome===3?2:game.wave.num>=6&&!menu?1:0;
  for(let i=0;i<(phase===1?(compact?24:36):7);i++){
  let a=rand(i+21),x=1480-(rand(i)*1600+clock*(phase===1?115:25+a*35))%1600;
  if(phase===1)stamp('rain',x,(i*87+clock*599)%557,.54+a*.48);
- else if(phase===2)light('shine',x,548-(a*413+clock*28)%432,.14,.55+sin(i+clock*4)*.44);
- else stamp('leaf',x,325+a*216+sin(clock*1.8+i)*23,.35+rand(i)*.4,i+clock*2,.87,.5*cos(clock*2+i))
+ else if(phase===2){
+ const y=515-(a*413+clock*28)%370;
+ x+=14*sin(clock*2+i);
+ light('shine',x,y,.14,.55+sin(i+clock*4)*.44);
+ oval(x,y,1.5,2.5,'#ffac58cd')
+ }
+ else{
+ const drift=(a*216+clock*19)%207;
+ stamp('leaf',x,305+drift+sin(clock*1.8+i)*12,.35+rand(i)*.4,i+clock*2,Math.min(.87,drift/24,(207-drift)/24),.5*cos(clock*2+i))
+ }
  }
 }
 // The gate, stone and battlements share one outline. Keep the masonry
