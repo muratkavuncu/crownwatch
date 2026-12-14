@@ -61,7 +61,7 @@ Work loop rules:
 - [x] (2e10f8b) Gamepad rumble: when a standard pad with a vibration actuator is in use, mirror the existing phone vibrations (keep hit, low keep, boss arrival) as short dual-rumble pulses, respecting the Vibration setting.
 - [x] (d6fdf35) Fastest wave in the run summary: track the quickest cleared wave (number and time, from the new wave timer) and show it on the result screen and in Copy result.
 - [x] (7e81e38) Pause when the gamepad disconnects: if the pad in use goes away mid-battle, pause the game and say why, so a flat battery does not cost the keep.
-- [ ] Enter label on the early-call button (desktop): show a small "Enter" key tag on the break card's early-call button at W≥700, like the card key labels.
+- [x] (0816a79) Enter label on the early-call button (desktop): show a small "Enter" key tag on the break card's early-call button at W≥700, like the card key labels.
 - [ ] All-time fastest wave in Records: keep the quickest wave clear across runs in the court save and show it as a Records row.
 
 ## Parked
