@@ -1,5 +1,10 @@
 # Crownwatch
 
+## Duraklatma ekranı büyük yazıyla kontrol edildi, değişiklik gerekmedi (Claude)
+
+- [x] 568×320'de büyük yazı açıkken duraklatma ekranı sığıyor. İstatistik satırları, silah kartı ve alttaki üç düğme çakışmıyor.
+- [x] Görev satırı her zaman bitmemiş ilk görevi gösteriyor. En uzun görev adıyla da denendi ("Quests 2/3 · Advance 2 weapon tiers 0/2") ve satır iki panelin genişliği içinde kaldı.
+
 ## Ayarlar ekranı büyük yazıyla kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] 568×320'de büyük yazı açıkken Ayarlar ekranındaki her şey sığıyor; taşan ya da üst üste binen yazı yok. Kontrol edilenler: başlık, sürüm satırı, Music ve Effects & UI kaydırıcıları (yüzdeleriyle), altı düğme, alttaki iPhone uyarısı. "Less motion Off" ve "Colour-safe Off" düğmeleri yatayda biraz sıkıştırılarak sığdırılıyor ama okunuyor.
