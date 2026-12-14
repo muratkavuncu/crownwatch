@@ -1,5 +1,24 @@
 # Crownwatch
 
+## Kalıntı açıklamaları kodla karşılaştırıldı, değişiklik gerekmedi (Claude)
+
+- [x] 17 kalıntının kartlarındaki sayılar, kodun gerçekte uyguladığı değerlerle tek tek karşılaştırıldı. Hepsi birebir uyuyor:
+  - Wolf Fang %17 daha fazla atış hasarı veriyor.
+  - Silver Chime yetenekleri %25 daha hızlı dolduruyor.
+  - Lion Shield alınan hasarı %32 azaltıyor (zırhtan sonra uygulanıyor).
+  - Rowan Heart dalga sonunda +%12 can yeniliyor.
+  - Royal Seal öldürülen düşmandan %12 fazla altın veriyor.
+  - Hawk Eye kritik vuruş şansına +12 puan ekliyor.
+  - Briar Crown, menzilin yarısı içinde %45 fazla hasar veriyor.
+  - Giant Rune boss'lara %28 fazla hasar veriyor.
+  - Ember Stone yanma hasarına +%40 ekliyor.
+  - Split Fletching okları ikinci bir düşmana %40 hasarla sektiriyor.
+  - Last Stand, can %35'in altındayken atışları %60 hızlandırıyor.
+  - Headsman's Axe, canı %15'in altına düşen boss olmayan düşmanları bitiriyor.
+  - Midas Coin her 10 öldürmeden birinde 5 kat altın düşürüyor.
+  - Shatter, buz tutmuş düşmanlara %30 fazla hasar verdiriyor.
+- [x] Damage, Giant Rune ve Briar Crown'un yüzdeleri birbiriyle çarpılmıyor, toplanıyor. Kartlardaki "% daha fazla" ifadesi tek tek doğru.
+
 ## Üst üste yetenek yazıları incelendi, değişiklik gerekmedi (Claude)
 
 - [x] Yetenek adı (örneğin "Rally") yalnızca yetenek kullanıldığında çıkıyor ve bekleme süresi dolmadan yetenek tekrar kullanılamıyor. Ölçüm: yazı 0,77 saniyede kayboluyor, Rally'nin bekleme süresi 31 saniye. Normal oyunda aynı yazı üst üste binemez.
