@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Sekme arka plana geçince (Claude)
+
+- [x] Kod değişikliği yok; yalnızca kontrol. Sekme ya da uygulama arka plana geçince (`visibilitychange` ve `pagehide`) oyun duruyor, açık paneller kapanıyor, kayıt alınıyor ve ses bağlamı askıya alınıyor. Geri dönünce ses devam ediyor ve müzik zamanlayıcısı yeniden eşitleniyor, böylece biriken notalar bir anda çalmıyor. Oyun duraklatılmış kalıyor; oyuncu kendisi devam ettiriyor.
+- [x] Zaman atlaması yok: Sekme gizliyken simülasyon ilerlemiyor. Döndükten sonraki ilk karede eklenebilecek süre de en fazla 200 ms ile sınırlı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Tarayıcıda gizli sekme taklit edildi. Yükseltme paneli açıkken oyun duraklatıldı, panel kapandı ve duraklatma ekranı geldi. Geri dönünce oyun duraklatılmış kaldı ve oynanan süreye ekleme olmadı (0 sn).
+- [x] Ses kısmı tarayıcıda denenemedi, çünkü testte gerçek bir dokunuş olmadığından ses hiç başlamamıştı. Bu kısım kod okunarak kontrol edildi (`suspend` / `resume` ve zamanlayıcı eşitleme). Konsolda hata yok.
+- [x] Ekran düzeni değişmediği için üç boyutta kontrol gerekmedi.
+
 ## Yükseltme kartı açıklamaları, 568×320 (Claude)
 
 - [x] Kod değişikliği yok; yalnızca kontrol. Küçük ekranda bir yükseltme kartına dokununca açıklaması panelin altındaki şeritte çıkıyor. Üç sekmedeki 14 yükseltmenin (Weapon, Tower, Economy) açıklamaları tek tek açılıp ölçüldü.
