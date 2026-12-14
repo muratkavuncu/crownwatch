@@ -4851,6 +4851,8 @@ class UI{
  buildArt();if(portrait)return;
  // Read the last layout before recycling the card hit areas.
  this.rangeHover=!compact&&this.tab===0&&(this.tip==='range'||this.buttons.some(b=>b.fn===this.control.range&&inside(b)));
+ // A paused game hides the hint ribbon, so its timers wait out the pause instead of running down.
+ {let now=performance.now();if(paused&&this.pendingTip&&this.clock&&now>this.clock&&(this.tipEnd?this.clock<this.tipEnd:true)){let d=now-this.clock;this.tipAt+=d;if(this.tipEnd)this.tipEnd+=d}}
  this.clock=performance.now();ctx.setTransform(pixelX,0,0,pixelY,0,0);this.buttons.length=0;
  let s=this.which();if(this.screen!==s){this.entered=this.clock;this.wake(this.clock+680);this.screen=s;this.down=null}
  let menu=s==='menu'||s==='confirm';

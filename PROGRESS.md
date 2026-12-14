@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Oyun duraklatılınca dalga ipucu artık kaybolmuyor (Claude)
+
+- [x] Hata: İpucu şeridinin 5,1 saniyelik süresi gerçek zamana göre işliyordu. İpucu ekrandayken oyun duraklatılınca pause ekranı ipucunu kapatıyor ama süre akmaya devam ediyordu. 5 saniyeden uzun bir duraklatmadan sonra ipucu oyuncu hiç görmeden bitiyordu.
+- [x] Düzeltme: Oyun duraklatıldığı sürece ipucunun başlama ve bitiş zamanları ileri kaydırılıyor. Böylece ipucu, oyun devam edince kaldığı yerden sürüyor. Henüz çıkmamış bir ipucu da duraklatma süresi kadar sonra çıkıyor.
+- [x] Kontrol: İpucu ekrandayken oyun gerçekten 3 saniye duraklatıldı, ipucunun kalan süresi yalnızca 1 ms azaldı (5100 → 5099 ms). Oyun devam ederken süre normal hızda azalıyor. Konsolda hata yok.
+
 ## Boss dalgalarında ipucu kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] İpuçları yalnızca 1–8. dalgalarda var. Boss dalgaları olan 10, 20 ve 30 için ipucu tanımlı değil, bu yüzden boss çubuğunun bir ipucunu gizlemesi mümkün değil.
