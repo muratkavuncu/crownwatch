@@ -1,5 +1,16 @@
 # Crownwatch
 
+## Records kayıtları sayfa yenilenince korunuyor mu? (Claude)
+
+- [x] Kod değişikliği yok; yalnızca test.
+- [x] Güncel dosya, geçici bir yerel sunucuyla (port 8811) servis edildi. D:\.claude'a ve 8799'daki eski sunucuya dokunulmadı. Test bitince sunucu kapatıldı.
+
+### Doğrulama · 14 Aralık 2026
+
+- [x] Boş kayıtla başlandı. 1. dalga hasarsız ve 22,6 saniyede temizlendi, sonra kaydedildi.
+- [x] Sayfa yenilendikten sonra localStorage'da ve oyun içinde `rec.flawless = 1` ve `fast = {w:1, t:226}` duruyordu.
+- [x] Konsolda tek hata var: "An unknown error occurred when fetching the script". Bu, servis çalışanının (`sw.js`) kaydından geliyor. Sunucu `sw.js` için hiç istek almadı; doğrudan istendiğinde dosya 200 ile dönüyor. Yani hata oyundan değil, uygulamanın iç tarayıcısının servis çalışanlarını engellemesinden kaynaklanıyor. Oyun bu hatayı zaten `catch` ile yutuyor.
+
 ## Art arda Flawless: "Flawless ×N" (Claude)
 
 - [x] Art arda iki veya daha fazla dalga hasarsız temizlenirse mola kartı "Flawless ×N" diyor.
