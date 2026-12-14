@@ -3987,7 +3987,9 @@ class UI{
  // One-time teaching moment: the first time strike is ready with a foe on the field (wave 2+),
  // a pulsing crosshair sits on the foe nearest the gate for about two seconds.
  const bit=1<<24;
- if(ready&&!(prefs.tips&bit)&&game.wave.num>=2&&!game.offer.length){
+ // Wait while this wave's hint ribbon is due or showing, so only one lesson is on screen at a time.
+ let hint=this.pendingTip&&this.tipWave===game.wave.num&&(!this.tipEnd||this.clock<this.tipEnd);
+ if(ready&&!hint&&!(prefs.tips&bit)&&game.wave.num>=2&&!game.offer.length){
  let e=game.enemies.filter(u=>u.hp>0&&u.x<1400).sort((a,b)=>a.x-b.x)[0];
  if(e){
  if(!this.strikeHintAt)this.strikeHintAt=this.clock;

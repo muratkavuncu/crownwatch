@@ -1,5 +1,11 @@
 # Crownwatch
 
+## Vuruş nişangâhı artık dalga ipucuyla aynı anda çıkmıyor (Claude)
+
+- [x] Sorun: 2. dalgada iki öğretici ipucu birbirine biniyordu. Vuruş nişangâhı (en öndeki düşmanın üstünde yanıp sönen işaret) dalga başladıktan 0,34 saniye sonra çıkıp 2,2 saniye kalıyordu. Rally ipucu şeridi ise 1,75 saniyede başlıyordu. Böylece yaklaşık 0,8 saniye boyunca oyuncuya aynı anda iki şey öğretiliyordu.
+- [x] Düzeltme: O dalganın ipucu şeridi gösterilecekse ya da ekrandaysa, nişangâh başlamadan bekliyor.
+- [x] Kontrol: 2. dalgada (20–30 saniye sürüyor) nişangâh, ipucu şeridi bittikten sonra çıktı. İkisinin aynı anda göründüğü hiçbir kare olmadı. Konsolda hata yok.
+
 ## "Harcanmamış altın" uyarısının yeri kontrol edildi, değişiklik gerekmedi (Claude)
 
 - [x] "Gold left unspent" uyarısı, 2. dalgadan itibaren altın en ucuz geliştirmenin 3 katını aştığında dalga başında bir kez çıkıyor ve 4 saniye kalıyor. Uyarı ekranın altındaki bildirim kutusunda gösteriliyor: telefonda alttan 100 piksel yukarıda, masaüstünde y=545'te.
