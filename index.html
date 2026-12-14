@@ -3519,6 +3519,12 @@ function type(t,x,y,s=U.type.body,c=U.text,max=1200,align='center',display=false
  if(max<1200){let wide=ctx.measureText(String(t)).width;if(wide>max){s=Math.max(base*.85,s*max/wide);ctx.font=weight+' '+s+'px '+face}}
  ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillStyle=c;ctx.fillText(String(t),x,y,max)
 }
+// First of several wordings that fits max at type()'s smallest step-down size, else the last one.
+function fitting(list,s,max,display=false){
+ let d=prefs.large&&!display&&s<22?Math.min(s*1.2,s+4):s;
+ ctx.font='700 '+Math.max(s*.85,1)+'px '+(display?'Georgia,serif':'-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif');
+ return list.find(t=>ctx.measureText(t).width<=max)||list[list.length-1]
+}
 function rule(x,y,w,c='#d5a25280'){box(x,y,w,1,c)}
 function bevel(x,y,w,h,mode='plain',r=U.radius.md){
  let bg=mode==='cta'?U.red:mode==='go'?U.green:mode==='on'?'#385167':mode==='off'?'#1a2939':U.slate;
@@ -4023,7 +4029,12 @@ class UI{
  let b=Math.min(174*s,width*.34);
  let f=reduced()?1:ease((this.clock-this.eventAt)/225);
  type(this.eventName+(this.reward?'   +'+this.reward+'g':'')+(this.purse?'   +'+this.purse+(this.purse===1?' crown':' crowns'):''),x+16*s,y+(20+5*(1-f))*s,(15+2*f)*s,U.gold,width-b-40*s,'left',true);
- type('Next in '+secondsLeft(w.rest)+'s   •   '+(endlessMod(n)?endlessMod(n)[0]+'   ·   '+endlessMod(n)[1]:r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed'+(r.threat?'   ·   '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':''):r.threat||cardHints[n]||'Wave '+n),x+16*s,y+44*s,14*s,U.text,width-b-45*s,'left');
+ // On narrow screens tighten the spacing, then use a short form: the Endless rule's effect without its
+ // name (the wave banner shows it), the assault's elite, or a hint's first sentence.
+ let head='Next in '+secondsLeft(w.rest)+'s   •   ',mod=endlessMod(n),what=mod?mod[0]+'   ·   '+mod[1]:r.boss?C.phase.names[r.boss]:r.assault?'Assault   ·   2× HP, +50% speed'+(r.threat?'   ·   '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':''):r.threat||cardHints[n]||'Wave '+n;
+ let full=head+what,tight=full.replace(/ {3}/g,' '),space=width-b-45*s;
+ let short=mod?mod[1]:r.assault&&r.threat?'Assault · '+(eliteType(n)==='iron'?'Iron':'Swift')+' elite':r.assault?'Assault · 2× HP, faster':what.split('. ')[0]+(what.includes('. ')?'.':'');
+ type(fitting([full,tight,'Next in '+secondsLeft(w.rest)+'s • '+short],14*s,space),x+16*s,y+44*s,14*s,U.text,space,'left');
  const bx=x+width-b-10*s;
  this.button(bx,y+9*s,b,44*s,'',this.control.skip,'cta',15*s,null,'early-call');
  const by=y+(31+(this.downOn()&&!reduced()?1:0))*s;
@@ -4046,7 +4057,7 @@ class UI{
  if(showRecap)type(q.kills+(q.kills===1?' foe':' foes')+' defeated   ·   '+q.gold+'g earned'+(q.taken?'   ·   −'+q.taken+' HP':''),x+width/2+9*s,y+75*s,14*s,q.taken?U.text:'#9fe0a0',width-46*s);
  else{
  // Next wave at a glance: a small figure and a count per foe type, falling back to text if it will not fit.
- if(!figures)type(r.list,x+width/2+9*s,y+75*s,14*s,U.soft,room);
+ if(!figures)type(fitting([r.list,r.list.replace(/ {3}/g,' ')],14*s,room),x+width/2+9*s,y+75*s,14*s,U.soft,room);
  else{let cx=x+36*s+(room-foes.length*cell)/2;for(let [k,v] of foes){portraitUnit(k,cx+13*s,y+75*s,24*s,24*s);type('×'+v,cx+29*s,y+75*s,14*s,U.text,30*s,'left');cx+=cell}}
  }
  return

@@ -1,5 +1,20 @@
 # Crownwatch
 
+## Mola kartı telefonda kısa yazıya geçiyor (Claude)
+
+- [x] Sorun: 568×320'de mola kartındaki "Next in 9s" satırı sığmayınca sıkıştırılıyordu:
+  - Endless kuralları %79–87 genişliğe iniyordu (örneğin "Gilded Host · Foes carry double gold").
+  - Assault satırları %80–82'ye iniyordu.
+  - Uzun bir dalga ipucu %85'e iniyordu.
+  - Düşman listesi satırı %89'a iniyordu.
+- [x] Düzeltme: Yeni `fitting()` yardımcısı, verilen yazı seçeneklerinden kutuya ilk sığanı seçiyor. Mola satırı sırasıyla şu biçimleri deniyor:
+  - Tam metin.
+  - Aynı metin, aradaki boşluklar daraltılmış.
+  - Kısa biçim: Endless kuralında yalnızca etkisi (kuralın adını dalga afişi zaten gösteriyor), Assault'ta "Assault · Iron elite", ipucunda yalnızca ilk cümle.
+- [x] Düşman listesi gerekirse boşlukları daraltıyor.
+- [x] Kontrol: 2–60 arası tüm molalar ve 10/20/30 boss dalgaları (boss çubuğu ve hücum yazısı) 568×320, 844×390 ve 1440×900'de, normal ve büyük yazıyla tarandı. Hiçbir yazı %90'ın altına inmiyor. 844 ve 1440'ta tam metin aynen görünüyor. Konsolda hata yok.
+- [x] Not: Test sırasında kuşların çizimi hata verdi. Sebebi testte zamanı geriye sararak `frame()` çağırmamdı. Oyunda `frame()` yalnızca tarayıcı tarafından, hep ileri giden zamanla çağrıldığı için gerçek bir hata değil.
+
 ## Yazı sığdırma kontrolünün kare süresine etkisi ölçüldü, değişiklik gerekmedi (Claude)
 
 - [x] 130. turda `type()` her kare, genişlik sınırı olan etiketleri ölçmeye başladı. Bunun oyunu yavaşlatıp yavaşlatmadığına bakmak için 18. dalgada `ui.draw` süresi 150 karenin ortalaması alınarak ölçüldü. Karşılaştırma için ölçme işlemi geçici olarak devre dışı bırakıldı.
